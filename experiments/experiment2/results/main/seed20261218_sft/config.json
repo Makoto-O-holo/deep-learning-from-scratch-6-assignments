@@ -1,0 +1,33 @@
+{
+  "task": "experiment2_sft",
+  "run_id": "seed20261218_sft",
+  "group": "main",
+  "seed": 20261218,
+  "sft_iters": 500,
+  "batch_size": 32,
+  "context_len": 256,
+  "learning_rate": 0.0003,
+  "optimizer": "AdamW",
+  "init_model": "codebot/model_pretrain.pt",
+  "sft_data": "tiny_codes_sft.json minus 15 eval additions -> 1077 items",
+  "prompt_template": "### Instruction:\n{instruction}\n\n### Response:\n",
+  "removed_eval_instructions": [
+    "1+2=",
+    "1+6=",
+    "2+9=",
+    "3+1=",
+    "3+2=",
+    "3+5=",
+    "3+7=",
+    "4+2=",
+    "4+9=",
+    "5+7=",
+    "5+9=",
+    "7+2=",
+    "8+7=",
+    "8+8=",
+    "9+8="
+  ],
+  "kept_indices_count": 1077,
+  "created_at": "2026-12-22T00:56:28.849565+09:00"
+}

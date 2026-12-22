@@ -1,0 +1,134 @@
+{
+  "pretrain": {
+    "code_ood_greedy": {
+      "n": 12,
+      "syntax_valid": 8,
+      "identifier_mentioned": 0,
+      "syntax_valid_and_identifier_mentioned": 0,
+      "identifier_mentioned_rate": 0.0,
+      "syntax_valid_and_identifier_rate": 0.0
+    },
+    "code_ood_sampled": {
+      "n": 60,
+      "syntax_valid": 21,
+      "identifier_mentioned": 0,
+      "syntax_valid_and_identifier_mentioned": 0,
+      "identifier_mentioned_rate": 0.0,
+      "syntax_valid_and_identifier_rate": 0.0
+    },
+    "code_template_ood_greedy": {
+      "n": 6,
+      "target_word_mentioned": 0,
+      "target_word_rate": 0.0,
+      "syntax_valid": 0
+    },
+    "code_template_ood_sampled": {
+      "n": 30,
+      "target_word_mentioned": 0,
+      "target_word_rate": 0.0,
+      "syntax_valid": 4
+    },
+    "code_in_output14_greedy": {
+      "n": 14,
+      "expected_word_mentioned": 0,
+      "expected_word_rate": 0.0,
+      "exact_match": 0,
+      "exact_match_rate": 0.0
+    },
+    "code_in_output14_sampled": {
+      "n": 70,
+      "expected_word_mentioned": 3,
+      "expected_word_rate": 0.04285714285714286,
+      "exact_match": 0,
+      "exact_match_rate": 0.0
+    }
+  },
+  "sft": {
+    "code_ood_greedy": {
+      "n": 12,
+      "syntax_valid": 7,
+      "identifier_mentioned": 2,
+      "syntax_valid_and_identifier_mentioned": 1,
+      "identifier_mentioned_rate": 0.16666666666666666,
+      "syntax_valid_and_identifier_rate": 0.08333333333333333
+    },
+    "code_ood_sampled": {
+      "n": 60,
+      "syntax_valid": 37,
+      "identifier_mentioned": 2,
+      "syntax_valid_and_identifier_mentioned": 2,
+      "identifier_mentioned_rate": 0.03333333333333333,
+      "syntax_valid_and_identifier_rate": 0.03333333333333333
+    },
+    "code_template_ood_greedy": {
+      "n": 6,
+      "target_word_mentioned": 0,
+      "target_word_rate": 0.0,
+      "syntax_valid": 6
+    },
+    "code_template_ood_sampled": {
+      "n": 30,
+      "target_word_mentioned": 0,
+      "target_word_rate": 0.0,
+      "syntax_valid": 30
+    },
+    "code_in_output14_greedy": {
+      "n": 14,
+      "expected_word_mentioned": 14,
+      "expected_word_rate": 1.0,
+      "exact_match": 14,
+      "exact_match_rate": 1.0
+    },
+    "code_in_output14_sampled": {
+      "n": 70,
+      "expected_word_mentioned": 70,
+      "expected_word_rate": 1.0,
+      "exact_match": 70,
+      "exact_match_rate": 1.0
+    }
+  },
+  "grpo": {
+    "code_ood_greedy": {
+      "n": 12,
+      "syntax_valid": 7,
+      "identifier_mentioned": 2,
+      "syntax_valid_and_identifier_mentioned": 1,
+      "identifier_mentioned_rate": 0.16666666666666666,
+      "syntax_valid_and_identifier_rate": 0.08333333333333333
+    },
+    "code_ood_sampled": {
+      "n": 60,
+      "syntax_valid": 32,
+      "identifier_mentioned": 3,
+      "syntax_valid_and_identifier_mentioned": 3,
+      "identifier_mentioned_rate": 0.05,
+      "syntax_valid_and_identifier_rate": 0.05
+    },
+    "code_template_ood_greedy": {
+      "n": 6,
+      "target_word_mentioned": 0,
+      "target_word_rate": 0.0,
+      "syntax_valid": 6
+    },
+    "code_template_ood_sampled": {
+      "n": 30,
+      "target_word_mentioned": 0,
+      "target_word_rate": 0.0,
+      "syntax_valid": 30
+    },
+    "code_in_output14_greedy": {
+      "n": 14,
+      "expected_word_mentioned": 14,
+      "expected_word_rate": 1.0,
+      "exact_match": 14,
+      "exact_match_rate": 1.0
+    },
+    "code_in_output14_sampled": {
+      "n": 70,
+      "expected_word_mentioned": 70,
+      "expected_word_rate": 1.0,
+      "exact_match": 70,
+      "exact_match_rate": 1.0
+    }
+  }
+}

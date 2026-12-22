@@ -1,0 +1,542 @@
+[
+  {
+    "id": "code_in_0017",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "make variable y",
+    "reference_response": "y = 5",
+    "sft_index": 17,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0033",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "add five and three",
+    "reference_response": "result = 5 + 3",
+    "sft_index": 33,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0076",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "multiply six by four",
+    "reference_response": "result = 6 * 4",
+    "sft_index": 76,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0077",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create word list",
+    "reference_response": "words = ['hello','world']",
+    "sft_index": 77,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0084",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "define variable a",
+    "reference_response": "a = 1",
+    "sft_index": 84,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0091",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "set total to zero",
+    "reference_response": "total = 0",
+    "sft_index": 91,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0111",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "set variable x",
+    "reference_response": "x = 0",
+    "sft_index": 111,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0112",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "make score list",
+    "reference_response": "scores = [10,20,30]",
+    "sft_index": 112,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0114",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create variable y",
+    "reference_response": "y = 2",
+    "sft_index": 114,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0149",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "print greeting",
+    "reference_response": "print('hello')",
+    "sft_index": 149,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0150",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "generate data list",
+    "reference_response": "data = [1,2,3]",
+    "sft_index": 150,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0171",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "set variable y",
+    "reference_response": "y = 0",
+    "sft_index": 171,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0174",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create variable x",
+    "reference_response": "x = 'world'",
+    "sft_index": 174,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0175",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "build name list",
+    "reference_response": "names = ['alice','bob']",
+    "sft_index": 175,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0212",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "make shopping list",
+    "reference_response": "shopping = []",
+    "sft_index": 212,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0220",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create variable x",
+    "reference_response": "x = 10",
+    "sft_index": 220,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0239",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "make empty array",
+    "reference_response": "array = []",
+    "sft_index": 239,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0250",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create variable x",
+    "reference_response": "x = 2",
+    "sft_index": 250,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0376",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create variable y",
+    "reference_response": "y = 'hello'",
+    "sft_index": 376,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0393",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "set variable x",
+    "reference_response": "x = 5",
+    "sft_index": 393,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0396",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "set variable y",
+    "reference_response": "y = 5",
+    "sft_index": 396,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0404",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create status",
+    "reference_response": "status = 'active'",
+    "sft_index": 404,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0427",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "generate id list",
+    "reference_response": "ids = [1,2,3,4]",
+    "sft_index": 427,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0465",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create a for loop from 1 to 5",
+    "reference_response": "for i in range(1, 6):\n    print(i)",
+    "sft_index": 465,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0487",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "How do I check if a string contains a substring?",
+    "reference_response": "if 'substring' in my_string:\n    print('found')",
+    "sft_index": 487,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0491",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "count occurrences of item in list",
+    "reference_response": "count = my_list.count('item')",
+    "sft_index": 491,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0494",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "add multiple items to list",
+    "reference_response": "my_list.extend([1, 2, 3])",
+    "sft_index": 494,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0496",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "get last element of list",
+    "reference_response": "last_item = my_list[-1]",
+    "sft_index": 496,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0505",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "filter even numbers from list",
+    "reference_response": "evens = [x for x in my_list if x % 2 == 0]",
+    "sft_index": 505,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0513",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create tuple with one item",
+    "reference_response": "single_tuple = (1,)",
+    "sft_index": 513,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0514",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "swap two variables",
+    "reference_response": "a, b = b, a",
+    "sft_index": 514,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0529",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create list from string",
+    "reference_response": "char_list = list(my_string)",
+    "sft_index": 529,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0535",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "remove item from list by value",
+    "reference_response": "my_list.remove('item')",
+    "sft_index": 535,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0547",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "check if string is alphabetic",
+    "reference_response": "if my_string.isalpha():\n    print('alphabetic')",
+    "sft_index": 547,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0560",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "shuffle a list",
+    "reference_response": "import random\nrandom.shuffle(my_list)",
+    "sft_index": 560,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0590",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create inline if-else",
+    "reference_response": "value = x if x > 0 else 0",
+    "sft_index": 590,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0599",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "get every second item from list",
+    "reference_response": "every_second = my_list[::2]",
+    "sft_index": 599,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0601",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create shallow copy of list",
+    "reference_response": "copy = my_list[:]",
+    "sft_index": 601,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0620",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create function with docstring",
+    "reference_response": "def func():\n    \"\"\"This is a docstring\"\"\"\n    pass",
+    "sft_index": 620,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0658",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "add item to set",
+    "reference_response": "my_set.add('item')",
+    "sft_index": 658,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0663",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "check if item in set",
+    "reference_response": "if 'item' in my_set:\n    print('exists')",
+    "sft_index": 663,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0674",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create deque",
+    "reference_response": "from collections import deque\nd = deque([1, 2, 3])",
+    "sft_index": 674,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0680",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "parse string to date",
+    "reference_response": "from datetime import datetime\nd = datetime.strptime('2024-01-15', '%Y-%m-%d')",
+    "sft_index": 680,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0699",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "remove file",
+    "reference_response": "import os\nos.remove('file.txt')",
+    "sft_index": 699,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0700",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "check if path exists",
+    "reference_response": "import os\nexists = os.path.exists('path')",
+    "sft_index": 700,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0702",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "check if path is directory",
+    "reference_response": "import os\nis_dir = os.path.isdir('path')",
+    "sft_index": 702,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0713",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "get pi value",
+    "reference_response": "import math\npi = math.pi",
+    "sft_index": 713,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0717",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create recursive factorial",
+    "reference_response": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n-1)",
+    "sft_index": 717,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0718",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create recursive fibonacci",
+    "reference_response": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n-1) + fib(n-2)",
+    "sft_index": 718,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0774",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "find longest common prefix",
+    "reference_response": "def longest_prefix(strs):\n    if not strs:\n        return \"\"\n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix",
+    "sft_index": 774,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0841",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create private attribute",
+    "reference_response": "class MyClass:\n    def __init__(self):\n        self.__private = 42",
+    "sft_index": 841,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0845",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create property with getter and setter",
+    "reference_response": "class Person:\n    @property\n    def age(self):\n        return self._age\n\n    @age.setter\n    def age(self, value):\n        self._age = value",
+    "sft_index": 845,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0896",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "read CSV file",
+    "reference_response": "import csv\n\nwith open('data.csv', 'r') as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)",
+    "sft_index": 896,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0908",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "make POST request",
+    "reference_response": "import requests\n\nresponse = requests.post('https://api.example.com', json={'key': 'value'})",
+    "sft_index": 908,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0915",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "insert data into database",
+    "reference_response": "cursor.execute('INSERT INTO users (name, age) VALUES (?, ?)', ('John', 25))\nconn.commit()",
+    "sft_index": 915,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0948",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "create mock object",
+    "reference_response": "from unittest.mock import Mock\n\nmock_db = Mock()\nmock_db.get_user.return_value = {'name': 'John'}",
+    "sft_index": 948,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0952",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "use breakpoint",
+    "reference_response": "def my_func():\n    x = 10\n    breakpoint()  # execution pauses here\n    return x * 2",
+    "sft_index": 952,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0973",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "add type hints to function",
+    "reference_response": "def greet(name: str) -> str:\n    return f'Hello, {name}'",
+    "sft_index": 973,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_0975",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "type hint for dictionary",
+    "reference_response": "from typing import Dict\n\ndef count_words(text: str) -> Dict[str, int]:\n    pass",
+    "sft_index": 975,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_in_1007",
+    "set": "code_in_sampled60",
+    "category": "in_dist_sampled",
+    "instruction": "define __all__",
+    "reference_response": "__all__ = ['public_function', 'PublicClass']",
+    "sft_index": 1007,
+    "in_training_sft": true
+  }
+]

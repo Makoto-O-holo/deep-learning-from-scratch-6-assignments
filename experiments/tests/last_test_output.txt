@@ -1,0 +1,35 @@
+test_is_correct_answer (test_eval.TestAnswerParsing.test_is_correct_answer) ... ok
+test_parse_last_integer_like_grpo_reward (test_eval.TestAnswerParsing.test_parse_last_integer_like_grpo_reward) ... ok
+test_parse_negative_and_none (test_eval.TestAnswerParsing.test_parse_negative_and_none) ... ok
+test_parse_plain (test_eval.TestAnswerParsing.test_parse_plain) ... ok
+test_parse_with_whitespace_and_eos_newline (test_eval.TestAnswerParsing.test_parse_with_whitespace_and_eos_newline) ... ok
+test_strict_answer (test_eval.TestAnswerParsing.test_strict_answer) ... ok
+test_ast_valid_and_invalid (test_eval.TestCodeMetrics.test_ast_valid_and_invalid) ... ok
+test_extract_fenced_python (test_eval.TestCodeMetrics.test_extract_fenced_python) ... ok
+test_extract_fenced_without_language (test_eval.TestCodeMetrics.test_extract_fenced_without_language) ... ok
+test_extract_plain (test_eval.TestCodeMetrics.test_extract_plain) ... ok
+test_syntax_error_not_silently_accepted (test_eval.TestCodeMetrics.test_syntax_error_not_silently_accepted) ... ok
+test_addition_in81_is_exact_grid (test_eval.TestDatasets.test_addition_in81_is_exact_grid) ... ok
+test_addition_ood_is_outside_range_and_disjoint (test_eval.TestDatasets.test_addition_ood_is_outside_range_and_disjoint) ... ok
+test_counts (test_eval.TestDatasets.test_counts) ... ok
+test_in_distribution_sets_are_in_sft (test_eval.TestDatasets.test_in_distribution_sets_are_in_sft) ... ok
+test_manifest_hashes_match_files (test_eval.TestDatasets.test_manifest_hashes_match_files) ... ok
+test_ood_code_leakage (test_eval.TestDatasets.test_ood_code_leakage) ... ok
+test_ood_template_words_unseen (test_eval.TestDatasets.test_ood_template_words_unseen) ... ok
+test_reference_responses_fit_context (test_eval.TestDatasets.test_reference_responses_fit_context) ... ok
+test_fixed_seed_reproducible_and_greedy_seed_independent (test_eval.TestGeneration.test_fixed_seed_reproducible_and_greedy_seed_independent) ... ok
+test_greedy_matches_official_generate (test_eval.TestGeneration.test_greedy_matches_official_generate) ... ok
+test_sampling_matches_official_generate_under_same_seed (test_eval.TestGeneration.test_sampling_matches_official_generate_under_same_seed) ... ok
+test_stop_reason_and_token_count (test_eval.TestGeneration.test_stop_reason_and_token_count) ... ok
+test_encode_sft_example_matches_official_dataset (test_eval.TestLossImplementation.test_encode_sft_example_matches_official_dataset) ... ok
+test_response_loss_matches_manual_single_item_and_padding_invariance (test_eval.TestLossImplementation.test_response_loss_matches_manual_single_item_and_padding_invariance) ... ok
+test_summarize_item_losses (test_eval.TestLossImplementation.test_summarize_item_losses) ... ok
+test_tinycodes_window_losses_matches_manual (test_eval.TestLossImplementation.test_tinycodes_window_losses_matches_manual) ... ok
+test_bootstrap_ci_contains_mean (test_eval.TestStats.test_bootstrap_ci_contains_mean) ... ok
+test_mean_std (test_eval.TestStats.test_mean_std) ... ok
+test_wilson_interval_reference (test_eval.TestStats.test_wilson_interval_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 5.106s
+
+OK

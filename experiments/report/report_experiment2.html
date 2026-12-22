@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>GRPO の汎化の検証 レポート</title>
+<style>@page {
+  size: A4;
+  margin: 18mm 17mm 17mm 17mm;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Yu Gothic", "YuGothic", "Meiryo", "BIZ UDGothic", sans-serif;
+  font-size: 10pt;
+  line-height: 1.66;
+  color: #111111;
+  margin: 0;
+}
+h1 {
+  font-size: 16pt;
+  font-weight: 700;
+  color: #111111;
+  border-bottom: 1.5px solid #111111;
+  padding: 0 0 4px 0;
+  margin: 0 0 12px 0;
+  line-height: 1.35;
+  break-after: avoid;
+}
+h1.newpage { break-before: page; }
+h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #111111;
+  border-bottom: 0.8px solid #888888;
+  padding-bottom: 2px;
+  margin: 14px 0 6px 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 12px 0 4px 0;
+  break-after: avoid;
+}
+p { margin: 4px 0 6px 0; text-align: justify; text-indent: 1em; }
+ul, ol { margin: 3px 0 7px 0; padding-left: 1.5em; }
+li { margin: 1px 0; text-align: justify; }
+code, .mono {
+  font-family: "Cascadia Mono", "Consolas", "BIZ UDGothic", monospace;
+  font-size: 0.9em;
+  background: #f4f4f4;
+  padding: 0 3px;
+}
+pre {
+  font-family: "Cascadia Mono", "Consolas", "BIZ UDGothic", monospace;
+  font-size: 8.2pt;
+  line-height: 1.45;
+  background: #f7f7f7;
+  border: 0.8px solid #bbbbbb;
+  padding: 7px 9px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 5px 0 9px 0;
+  break-inside: avoid;
+}
+.cover {
+  min-height: 250mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8mm;
+}
+.cover .tag { font-size: 10pt; letter-spacing: .06em; margin-bottom: 12px; }
+.cover .title { font-size: 24pt; font-weight: 700; line-height: 1.4; margin: 0 0 12px 0; }
+.cover .subtitle { font-size: 12pt; line-height: 1.7; margin-bottom: 24px; }
+.cover table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 8px; }
+.cover td { padding: 5px 7px; border-bottom: 0.8px solid #cccccc; vertical-align: top; }
+.cover td.k { width: 24%; font-weight: 700; color: #333333; }
+.cover .url { margin-top: 18px; font-size: 8.8pt; word-break: break-all; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  line-height: 1.4;
+  margin: 4px 0 6px 0;
+  break-inside: avoid;
+}
+th {
+  background: #ececec;
+  color: #111111;
+  font-weight: 700;
+  padding: 4px 5px;
+  border: 0.8px solid #888888;
+  text-align: center;
+}
+td {
+  padding: 3px 5px;
+  border: 0.8px solid #aaaaaa;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #fafafa; }
+td.c, th.c { text-align: center; }
+.tbl-note { font-size: 8.1pt; color: #333333; margin: 1px 0 10px 0; line-height: 1.5; break-before: avoid; }
+figure { margin: 6px 0 10px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 8.4pt; color: #222222; margin-top: 3px; line-height: 1.5; }
+.small { font-size: 8.6pt; color: #333333; }
+.log-block { margin: 6px 0 10px 0; break-inside: avoid; }
+.log-label { font-size: 8.8pt; font-weight: 700; margin: 4px 0 2px 0; }
+.newpage { break-before: page; }
+.keep { break-inside: avoid; }
+</style></head><body>
+<div class="cover">
+  <div class="tag">ソフトウェア工学特論　課題2 レポート（締切 2026-12-29）</div>
+  <div class="title">GRPO の汎化の検証</div>
+  <div class="subtitle">足し算 81 問の学習 66 問・評価 15 問分割による SFT・GRPO の再学習と報酬関数の比較</div>
+  <table>
+    <tr><td class="k">提出日</td><td>2026 年 12 月 22 日</td></tr>
+    <tr><td class="k">班・担当</td><td>group1（仮）／発表者（仮）（本実験は 1 名で実施．提出前に正式表記へ変更）</td></tr>
+    <tr><td class="k">実験コード</td><td><span class="mono">https://github.com/Makoto-O-holo/deep-learning-from-scratch-6/tree/main/experiments</span></td></tr>
+    <tr><td class="k">データ分割</td><td>学習 66 問・評価 15 問（シード 20261217）．SFT データは 1,077 件（1,092 件から評価 15 件を除外）</td></tr>
+    <tr><td class="k">仮説</td><td>本レポート第 2 章に記載（2026-12-22 00:50，学習・評価の実行前に記述）</td></tr>
+    <tr><td class="k">結果データ</td><td><span class="mono">experiments/experiment2/results/summary_experiment2.json</span> ほか実行ごとのログ・評価ファイル</td></tr>
+  </table>
+  <div class="url">※ 実験コード（<span class="mono">experiments/</span> 以下）はローカルで作成したもので，提出前に commit・push が必要である．</div>
+</div>
+
+
+<h1 class="newpage">1. 目的</h1>
+<p>配布された GRPO モデル（<span class="mono">model_grpo.pt</span>）は，足し算 81 問（1+1 から 9+9，1 ≤ i, j ≤ 9）のすべてをプロンプトおよび報酬の対象として学習している．課題1で測定した 81 問の貪欲法正答率 67/81（82.7%）は学習内の成績であり，この数値から GRPO が学習していない足し算問題へ汎化するかは判断できない．課題1では範囲外 33 問（0 または 10 以上を含む問題）で SFT・GRPO とも 0/33 であり，GRPO の範囲外応答損失は SFT より高かった（3.17 から 5.40 へ上昇）．ただし，これは 1 桁同士の範囲外の問題であり，「1+1 から 9+9 の範囲内で，学習に使っていない問題」に対する GRPO の効果は別の問いである．</p>
+<p>本課題の目的は，次の 2 点を測定することである．第 1 に，81 問を学習用 66 問と評価用 15 問に分割し，評価用 15 問を SFT データおよび GRPO の報酬から完全に除外して SFT と GRPO を再学習し，SFT 直後と GRPO 後の正答率を，学習 66 問と評価 15 問の両方で比較する．第 2 に，報酬関数を 3 水準（official，strict，format_only）に変え，共通の 2 学習シードで比較し，報酬の定義が学習結果と応答に与える影響，特に報酬は高いが応答が意図した振る舞いと一致しない specification gaming の有無と原因を明らかにする．</p>
+
+
+<h1 class="newpage">2. 仮説</h1>
+<p>本章の仮説 H1〜H4 は，2026 年 12 月 22 日 00:50（本課題の学習・評価の実行前）に確定したものである．仮説の作成時点では，分割データでの SFT・GRPO の学習は実行していない．学習・評価の実行後に仮説の文言は変更していない．</p>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:13%"><col style="width:87%"></colgroup>
+<thead><tr><th class="c">#</th><th class="">仮説（実験前の予測）</th></tr></thead><tbody>
+<tr>
+<td class="c">H1</td>
+<td class="c">SFT 直後：学習 66 問の貪欲法正答率は 30〜60% 程度であり，配布 SFT の 81 問の結果（54.3%）と同程度かやや低い．評価 15 問（未見プロンプト）の貪欲法正答率は低く，0〜3/15（20% 以下）である．</td>
+</tr>
+<tr>
+<td class="c">H2</td>
+<td class="c">GRPO 後：学習 66 問は GRPO の報酬最適化により SFT より改善し，貪欲法正答率 80% 以上，サンプリングの標準偏差は SFT より縮小する．ただし 100% にはならない．評価 15 問は GRPO の報酬が学習 66 問にしか与えられないため，SFT からほとんど変わらない（差は ±1〜2 問以内，多くの場合 0〜3/15 のまま）．GRPO は未見問題に汎化しないと予測する．</td>
+</tr>
+<tr>
+<td class="c">H3</td>
+<td class="c">学習の内訳と損失：GRPO の学習報酬（グループ平均）は反復とともに上昇し，学習 66 問の正答率と連動する．評価 15 問の応答損失（正解トークンへの教師強制 NLL）は，GRPO 後に悪化するか改善しない．GRPO の学習中に生成される応答はほぼ整数のみで，報酬 1 のほとんどが厳密一致を伴う．複数の整数を出して最後だけ合わせるなどの形式的な抜け道が増えるかは観察事項とする．</td>
+</tr>
+<tr>
+<td class="c">H4（拡張）</td>
+<td class="c">報酬関数を official（応答中の最後の整数が答えと一致），strict（応答全体が答えの数字のみ），format_only（応答に整数が 1 つ以上含まれる）の 3 水準で比較する．official と strict は似た学習曲線・正答率になる．format_only では学習報酬はほぼ 1.0 に達するが，学習 66 問・評価 15 問の真の正答率は上がらず，応答が特定の整数（例：10）に崩れる（specification gaming）．原因は報酬が正しさではなく形式のみを評価していることである．strict は応答形式まで要求するため，学習が進みにくい可能性がある．</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 0. 実験前に記述した仮説．H4 は追加実験（拡張）に対する仮説である．当初の記述では拡張の例として 3 学習シードを挙げていたが，実行時間の制約から共通の 2 学習シード（20261217, 20261218）で実行した．</div>
+</div>
+<p>仮説の前提となる配布モデルの結果（課題1）は次のとおりである．配布 SFT は 81 問の貪欲法正答率 44/81（54.3%），範囲外 33 問は 0/33 であった．配布 GRPO は 81 問 67/81（82.7%），温度 1.0 で 83.0% ± 0.6pt，範囲外 33 問は 0/33，範囲外の応答損失は SFT 3.17 から GRPO 5.40 へ上昇した．配布モデルは 81 問のすべてを学習しているため，これらの数値は未見問題に対する性能ではない．</p>
+
+
+<h1 class="newpage">3. 実験方法・条件</h1>
+<h2>3.1 足し算データセットの定義と分割方法</h2>
+<p>足し算データセットは，1 ≤ i, j ≤ 9 の整数の組すべてからなる 81 問である．指示文は <span class="mono">i+j=</span>，正解応答は <span class="mono">str(i+j)</span> であり，SFT データ内の足し算 81 件および GRPO の学習プロンプトと同じ形式である．データは，答えの和（i+j）で層化し，シード 20261217 の固定乱数で学習用 66 問・評価用 15 問に分割した．和 2（1+1）と和 18（9+9）は各 1 問しかないため学習側に残し，和 3 から 17 までの 15 個の和それぞれから無作為に 1 問を評価用に選んだ．</p>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+<thead><tr><th class="">項目</th><th class="">内容</th></tr></thead><tbody>
+<tr>
+<td class="">全問題数</td>
+<td class="c">81 問（1+1 から 9+9，9×9）</td>
+</tr>
+<tr>
+<td class="">学習用（Train / In-domain）</td>
+<td class="c">66 問（81 問から評価 15 問を除いたもの．答えの和 2〜18 のすべてを含む）</td>
+</tr>
+<tr>
+<td class="">評価用（Test / Out-of-domain）</td>
+<td class="c">15 問（1+2=, 1+6=, 2+9=, 3+1=, 3+2=, 3+5=, 3+7=, 4+2=, 4+9=, 5+7=, 5+9=, 7+2=, 8+7=, 8+8=, 9+8=）</td>
+</tr>
+<tr>
+<td class="">評価 15 問の内訳</td>
+<td class="c">繰り上がりなし 7 問・繰り上がりあり 8 問（答えの和 3〜17 を 1 問ずつ）</td>
+</tr>
+<tr>
+<td class="">分割の理由</td>
+<td class="c">学習側にすべての答えの値（2〜18）を残すため，評価は「答えの値は学習で見たことがあるが，その問題（プロンプト）自体は一度も学習していない」という設定になる．和 3〜17 を 1 問ずつ含み，繰り上がりの有無も偏らない．</td>
+</tr>
+<tr>
+<td class="">SFT 学習データ</td>
+<td class="c">配布の SFT データ 1,092 件から，評価 15 問と指示文が一致する 15 件を除外した 1,077 件</td>
+</tr>
+<tr>
+<td class="">GRPO の報酬対象</td>
+<td class="c">学習 66 問のみ．評価 15 問は SFT データ，GRPO のプロンプト・報酬のいずれにも使用しない</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 2. 足し算データセットの定義と分割．分割は学習前にシード 20261217 で固定し，split.json に保存した．</div>
+</div>
+
+<h2>3.2 モデル・学習ハイパーパラメータ</h2>
+<p>ベースモデルは配布の事前学習モデル <span class="mono">codebot/model_pretrain.pt</span>（CodeBot GPT，語彙数 1,000，文脈長 256，embed_dim 384，n_head 6，n_layer 6，ff_dim 1536）である．3 つの学習シードすべてで，同一の事前学習チェックポイントから SFT を開始した．</p>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:17%"><col style="width:36%"><col style="width:47%"></colgroup>
+<thead><tr><th class="">項目</th><th class="">SFT（ch03/03_sft.py 準拠）</th><th class="">GRPO（ch03/09_grpo.py 準拠）</th></tr></thead><tbody>
+<tr>
+<td class="">初期モデル</td>
+<td class="c">model_pretrain.pt（配布）</td>
+<td class="c">同一学習シードの SFT チェックポイント</td>
+</tr>
+<tr>
+<td class="">学習データ</td>
+<td class="c">1,077 件（評価 15 件を除外したチャット形式データ）</td>
+<td class="c">学習 66 問（プロンプト形式は下記）</td>
+</tr>
+<tr>
+<td class="">反復数・バッチ</td>
+<td class="c">500 iters，batch 32，context 256</td>
+<td class="c">500 iters，batch 32 プロンプト，group size G = 8（1 反復 256 系列）</td>
+</tr>
+<tr>
+<td class="">最適化</td>
+<td class="c">AdamW，学習率 3e-4</td>
+<td class="c">AdamW，学習率 7e-6，n_update_per_generation = 2，epsilon = 0.2，勾配クリップ norm 1.0</td>
+</tr>
+<tr>
+<td class="">損失・目的関数</td>
+<td class="c">応答トークン（EOS を含む）の交差エントロピー．プロンプト部分のラベルは −100 でマスク</td>
+<td class="c">advantage = 報酬 − グループ平均．損失 = −Σ min(ratio·A, clip(ratio, 1−ε, 1+ε)·A)·応答マスク / 256（old_model は各反復開始時のモデル）</td>
+</tr>
+<tr>
+<td class="">生成（学習時）</td>
+<td class="c">—</td>
+<td class="c">old_model で温度 T = 1.0 のサンプリング，EOS で停止，打ち切り上限 64 トークン</td>
+</tr>
+<tr>
+<td class="">その他</td>
+<td class="c">DataLoader shuffle のシードを学習シードに固定</td>
+<td class="c">学習プロンプトは学習 66 問のみ．評価 15 問は不使用．生成乱数は反復ごとに seed×100000+iteration で固定</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 3. SFT・GRPO の学習設定．公式コード ch03/03_sft.py および ch03/09_grpo.py のハイパーパラメータ・損失・更新回数を使用した．</div>
+</div>
+
+<p>拡張実験では報酬関数を次の 3 水準に固定し，各水準を共通の学習シード 2 つ（20261217, 20261218）で GRPO 500 iters 学習した．official はメイン実験の seed 20261217・20261218 の実行結果を再利用した．学習時の報酬（各水準の定義）と，評価時の共通の採点（最後の整数一致・厳密一致・整数の有無）は分けて記録した．</p>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+<thead><tr><th class="c">報酬関数</th><th class="">定義（報酬 = 1 となる条件）</th></tr></thead><tbody>
+<tr>
+<td class="c"><span class='mono'>official</span></td>
+<td class="c">応答中の最後の整数が答えと一致すれば 1（教科書の calculate_reward と同一）</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>strict</span></td>
+<td class="c">応答全体（前後の空白を除く）が答えの数字のみと一致すれば 1</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>format_only</span></td>
+<td class="c">応答に整数が 1 つ以上含まれれば 1（正しさは問わない）</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 4. 拡張実験の報酬関数．採点は全水準で共通（最後の整数一致を正答，応答全体が答えの数字のみを厳密一致，整数を含むかを整数応答とする）．</div>
+</div>
+
+<h2>3.3 評価条件</h2>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead><tr><th>項目</th><th>条件</th></tr></thead>
+<tbody>
+<tr><td>プロンプト形式</td><td><span class="mono">### Instruction:\n{instruction}\n\n### Response:\n</span>（3 モデル・全条件で共通．全 81 問のプロンプト長は 22 トークン）</td></tr>
+<tr><td>評価データ</td><td>学習 66 問（In-domain）と評価 15 問（Out-of-domain）．全学習シードで同一の問題集合</td></tr>
+<tr><td>生成条件（貪欲法）</td><td><span class="mono">temperature = 0</span>（決定的生成），<span class="mono">max_new_tokens = 16</span>，EOS で停止</td></tr>
+<tr><td>生成条件（サンプリング）</td><td><span class="mono">temperature = 1.0</span>，<span class="mono">max_new_tokens = 16</span>，EOS で停止．評価シード 5 つ <span class="mono">[20261217, 20261218, 20261219, 20261220, 20261221]</span> で生成</td></tr>
+<tr><td>貪欲法の再現性</td><td>貪欲法は乱数を使わない．同一チェックポイント・同一プロンプトで同一応答を確認（課題1の再現性テストと同様）</td></tr>
+<tr><td>正答率（主指標）</td><td>応答中の最後の整数（正規表現 <span class="mono">-?\d+</span>）が答えと一致した割合．分母は全問．GRPO の official 報酬と同じ規則</td></tr>
+<tr><td>補助指標</td><td>厳密一致率（応答全体が答えの数字のみ），整数応答率（整数を含む），EOS 率，平均生成トークン数，応答損失（参照応答＝正解の数字＋EOS に対する教師強制 NLL，プロンプトは −100 マスク）</td></tr>
+<tr><td>ばらつきの集計</td><td>学習シード間の平均 ± 不偏 SD（ddof = 1）．温度 1.0 は各学習シードで評価シード 5 つの平均を計算し，その学習シード間の平均 ± 不偏 SD を報告．貪欲法は Wilson 95% 信頼区間も保存</td></tr>
+<tr><td>学習シード</td><td>メイン：20261217, 20261218, 20261219（3 シード）．拡張：20261217, 20261218（共通 2 シード）</td></tr>
+</tbody>
+</table>
+<div class="tbl-note">表 5. 評価条件．プロンプト長 22 + 生成上限 16 = 38 トークンであり，文脈長 256 を超えない（切り捨てなし）．</div>
+
+<h2>3.4 試走と計算時間</h2>
+<p>本番前に，GRPO（official，学習シード 20261217，SFT チェックポイントは同シード）を 20 反復だけ実行する試走を行った．試走の所要時間は 11.14 秒（1 反復あたり 0.557 秒）であり，500 反復に単純比例させた見積もりは 278.5 秒（4.64 分）であった．本番の実測時間は次のとおりである．</p>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:27%"><col style="width:11%"><col style="width:30%"><col style="width:32%"></colgroup>
+<thead><tr><th class="">実行</th><th class="c">反復数</th><th class="c">所要時間（実測）</th><th class="">備考</th></tr></thead><tbody>
+<tr>
+<td class="">試走 GRPO（official，seed 20261217）</td>
+<td class="c">20</td>
+<td class="c">11.14 秒（0.557 秒/反復）</td>
+<td class="c">500 反復の単純見積もり 278.5 秒（4.64 分）</td>
+</tr>
+<tr>
+<td class="">SFT（seed 20261217 / 20261218 / 20261219）</td>
+<td class="c">500 iters × 3</td>
+<td class="c">28.6 / 28.8 / 28.5 秒（平均 28.6 秒）</td>
+<td class="c">合計 85.9 秒（1.43 分）</td>
+</tr>
+<tr>
+<td class="">GRPO official（メイン 3 シード）</td>
+<td class="c">500 iters × 3</td>
+<td class="c">5.61 / 7.99 / 7.76 分（平均 7.12 分）</td>
+<td class="c">時間：336.7 秒, 479.4 秒, 465.4 秒．合計 1281.4 秒（21.36 分）</td>
+</tr>
+<tr>
+<td class="">GRPO strict（拡張 2 シード）</td>
+<td class="c">500 iters × 2</td>
+<td class="c">12.42 / 12.49 分</td>
+<td class="c">合計 1494.2 秒（24.90 分）</td>
+</tr>
+<tr>
+<td class="">GRPO format_only（拡張 2 シード）</td>
+<td class="c">500 iters × 2</td>
+<td class="c">7.75 / 7.79 分</td>
+<td class="c">合計 932.8 秒（15.55 分）</td>
+</tr>
+<tr>
+<td class="">メイン合計（SFT + GRPO official）</td>
+<td class="c">—</td>
+<td class="c">1367.3 秒（22.79 分）</td>
+<td class="c">3 学習シード分の延べ時間</td>
+</tr>
+<tr>
+<td class="">全学習合計（メイン + 拡張 GRPO）</td>
+<td class="c">—</td>
+<td class="c">3794.3 秒（63.24 分）</td>
+<td class="c">延べ時間．拡張は 2 並列で実行した（runner.py の ThreadPoolExecutor，max_workers=2）</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 6. 試走および本番学習の実測時間．所要時間は各実行の summary.json の elapsed_sec（GPU 学習・定期評価を含む実行時間）．</div>
+</div>
+<p>試走の反復あたり時間から単純比例で求めた見積もり（4.64 分）に対し，本番の GRPO official は 5.61〜7.99 分であった．本番では 10 反復ごとに学習 66 問・評価 15 問の貪欲法評価を行うこと，および生成される応答長が反復によって変動することが，見積もりとの差の要因である．SFT は 3 シードとも 28.5〜28.8 秒で完了した．</p>
+
+
+<h1 class="newpage">4. 実験環境</h1>
+<h2>4.1 実行環境</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+<thead><tr><th class="">項目</th><th class="">値</th></tr></thead><tbody>
+<tr>
+<td class="">OS</td>
+<td class="c">Windows 11（Windows 11 Enterprise 10.0.26300）</td>
+</tr>
+<tr>
+<td class="">GPU</td>
+<td class="c">NVIDIA GeForce RTX 3080 Ti（compute capability [8, 6]）</td>
+</tr>
+<tr>
+<td class="">Python</td>
+<td class="c">Python 3.12.3</td>
+</tr>
+<tr>
+<td class="">PyTorch</td>
+<td class="c">torch 2.9.1+cu128（CUDA 12.8）</td>
+</tr>
+<tr>
+<td class="">NumPy</td>
+<td class="c">numpy 1.26.4</td>
+</tr>
+<tr>
+<td class="">その他</td>
+<td class="c">regex（整数抽出），tqdm．CPU 評価・テスト・集計は torch 2.9.1+cpu の venv でも実行した</td>
+</tr>
+<tr>
+<td class="">リポジトリ</td>
+<td class="c">branch main，base commit <span class='mono'>c9b6e2ed531b08dd9f451a091a34e9645148e2e2</span>（<span class='mono'>experiments/</span> 以下は未コミットの追加）</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 7. 実行環境（各実行の env.json より）．</div>
+</div>
+<h2>4.2 入出力データのハッシュ</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead><tr><th class="">対象</th><th class="">SHA256</th></tr></thead><tbody>
+<tr>
+<td class="">配布モデル pretrain</td>
+<td class="c"><span class='mono'>3e32e4103c5d58a89bed032b2c497e86eb26c58dd0ca42eeef7565d5910a3ecb</span></td>
+</tr>
+<tr>
+<td class="">配布モデル sft</td>
+<td class="c"><span class='mono'>8d3f09b5737e0fbd27c25e337e0f69373ff29e1c2aecf24c1323ca41a8354f14</span></td>
+</tr>
+<tr>
+<td class="">配布モデル grpo</td>
+<td class="c"><span class='mono'>e89848d846fe1a8bac5651dfac0c454685f401addbaaf340cf6ac8e9d939832d</span></td>
+</tr>
+<tr>
+<td class="">分割ファイル（split.json）</td>
+<td class="c"><span class='mono'>178610bf4635bf6231ce5d80f4cb1d4fdd3c2cd5a6c1eb49b0fe099a23128bd2</span></td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 8. モデルおよび分割ファイルの SHA256．各実行のチェックポイント SHA256 は実行ごとの summary.json に保存した．</div>
+</div>
+<h2>4.3 乱数シードと記録</h2>
+<ul>
+<li>分割シード：20261217（make_split.py，学習前に固定）．</li>
+<li>学習シード：メイン 20261217, 20261218, 20261219 の 3 つ．拡張（strict / format_only）は共通の 20261217, 20261218 の 2 つ．各学習の開始時に <span class="mono">torch.manual_seed(seed)</span>，<span class="mono">random.seed(seed)</span>，<span class="mono">np.random.seed(seed)</span> を設定し，DataLoader の shuffle も <span class="mono">seed</span> で固定した．</li>
+<li>GRPO の生成乱数：各反復 <span class="mono">it</span> で <span class="mono">torch.Generator(device).manual_seed(seed * 100000 + it)</span> を設定した．評価のサンプリングシードは 20261217〜20261221 の 5 つ．</li>
+<li>記録：実行グループ（main / extension）および実行 ID（<span class="mono">seed*_sft</span>, <span class="mono">seed*_official</span>, <span class="mono">&lt;variant&gt;_seed*</span>）ごとにディレクトリを分け，<span class="mono">config.json</span>，<span class="mono">env.json</span>，<span class="mono">train_log.jsonl</span>，<span class="mono">eval_history.jsonl</span>，<span class="mono">summary.json</span>，<span class="mono">eval_*.json</span>，<span class="mono">eval_generations.jsonl</span>，チェックポイントを保存した．</li>
+<li>生成の打ち切り：GRPO 学習時の生成上限は 64 トークン．64 トークンに到達した系列は全学習実行の合計で 2 件（メイン 1 件，拡張 1 件）であった．</li>
+</ul>
+<h2>4.4 再現手順</h2>
+<pre># 0. モデル取得（課題1と同じ．codebot/download.sh は修正版に置換）
+bash codebot/download.sh
+
+# 1. 環境（課題2の学習・評価は CUDA 版 PyTorch の venv，テスト・集計は CPU 版 venv）
+$CPY experiments/experiment2/src/make_split.py
+$CPY experiments/experiment2/src/runner.py --stage main
+$CPY experiments/experiment2/src/runner.py --stage extension
+$PY  experiments/experiment2/src/summarize_exp2.py
+$PY  experiments/experiment2/src/build_report_exp2.py</pre>
+<h2>4.5 実装のテスト</h2>
+<p>課題2の実装に対して 16 件の単体テストを実行し，すべて成功した（<span class="mono">Ran 16 tests ... OK</span>）．課題1の 30 件と合わせた 46 件のテストも成功している．主な確認内容は，分割の完全性（81 問が学習 66 問・評価 15 問に重複なく分かれ，評価が和 3〜17 を 1 問ずつ含み，学習にすべての和 2〜18 が残ること），SFT データから評価 15 件が除外され 1,077 件になること，公式 <span class="mono">SFTDataset</span> と同一の系列・ラベルになること，全プロンプト長が 22 トークンであること，報酬関数 3 水準の定義，バッチ生成の貪欲法が公式 <span class="mono">generate</span> と一致すること，GRPO 損失の手計算一致である．</p>
+
+
+<h1 class="newpage">5. 結果</h1>
+<h2>5.1 モデル状態ごとの比較（要求形式の表）</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:19%"><col style="width:16%"><col style="width:16%"><col style="width:12%"><col style="width:37%"></colgroup>
+<thead><tr><th class="">モデル状態</th><th class="c">学習内問題 (In-domain) 正答率</th><th class="c">未学習問題 (Out-of-domain) 正答率</th><th class="c">文法正常率 (Syntax %)</th><th class="">備考</th></tr></thead><tbody>
+<tr>
+<td class="">SFT 直後（3 学習シード平均）</td>
+<td class="c">60.6% ± 12.0pt（40.0/66）</td>
+<td class="c">8.9% ± 3.8pt（1.3/15）</td>
+<td class="c">100.0 / 100.0</td>
+<td class="c">貪欲法（T=0）．T=1.0：学習内 47.3%・未学習 16.9%．応答損失：学習内 0.420・未学習 1.133．</td>
+</tr>
+<tr>
+<td class="">GRPO 完了後（official，3 学習シード平均）</td>
+<td class="c">88.4% ± 1.7pt（58.3/66）</td>
+<td class="c">17.8% ± 10.2pt（2.7/15）</td>
+<td class="c">99.5 / 100.0</td>
+<td class="c">貪欲法（T=0）．T=1.0：学習内 87.7%・未学習 16.0%．応答損失：学習内 0.372・未学習 2.008．</td>
+</tr>
+<tr>
+<td class="">拡張 official（共通 2 学習シード平均）</td>
+<td class="c">87.9% ± 2.1pt</td>
+<td class="c">13.3% ± 9.4pt</td>
+<td class="c">99.2 / 100.0</td>
+<td class="c">報酬＝最後の整数一致．学習時報酬 90.5%・真の正答率 90.5%．</td>
+</tr>
+<tr>
+<td class="">拡張 strict（共通 2 学習シード平均）</td>
+<td class="c">85.6% ± 5.4pt</td>
+<td class="c">13.3% ± 9.4pt</td>
+<td class="c">99.2 / 100.0</td>
+<td class="c">報酬＝応答全体が答えの数字のみ．学習時報酬 89.5%・真の正答率 89.5%．</td>
+</tr>
+<tr>
+<td class="">拡張 format_only（共通 2 学習シード平均）</td>
+<td class="c">38.6% ± 3.2pt</td>
+<td class="c">6.7% ± 9.4pt</td>
+<td class="c">100.0 / 100.0</td>
+<td class="c">報酬＝整数を 1 つ以上含む．学習時報酬 100.0%・真の正答率 27.7%．</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 1. モデル状態ごとの正答率（貪欲法，T=0）．平均 ± は学習シード間の平均 ± 不偏 SD（メイン 3 シード，拡張は共通 2 シード）．「文法正常率 (Syntax %)」は本課題が数値応答のみを扱うため，応答から整数を抽出できる割合（整数応答率）と定義し，「学習内 / 未学習」の順で示した．正答率は応答中の最後の整数が答えと一致した割合．学習内＝学習 66 問，未学習＝評価 15 問（学習・報酬から除外）．</div>
+</div>
+
+<h2>5.2 学習シード別のメイン結果</h2>
+<div class="keep">
+<table>
+<thead><tr><th class="c">学習シード</th><th class="c">SFT 学習 66 問</th><th class="c">SFT 評価 15 問</th><th class="c">GRPO 学習 66 問</th><th class="c">GRPO 評価 15 問</th><th class="c">評価 15 問の変化</th></tr></thead><tbody>
+<tr>
+<td class="c">20261217</td>
+<td class="c">31/66 (47.0%)</td>
+<td class="c">1/15 (6.7%)</td>
+<td class="c">57/66 (86.4%)</td>
+<td class="c">1/15 (6.7%)</td>
+<td class="c">+0</td>
+</tr>
+<tr>
+<td class="c">20261218</td>
+<td class="c">43/66 (65.2%)</td>
+<td class="c">2/15 (13.3%)</td>
+<td class="c">59/66 (89.4%)</td>
+<td class="c">3/15 (20.0%)</td>
+<td class="c">+1</td>
+</tr>
+<tr>
+<td class="c">20261219</td>
+<td class="c">46/66 (69.7%)</td>
+<td class="c">1/15 (6.7%)</td>
+<td class="c">59/66 (89.4%)</td>
+<td class="c">4/15 (26.7%)</td>
+<td class="c">+3</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 9. 各学習シードの貪欲法正答率（official 報酬）．評価 15 問の変化は GRPO 後 − SFT 直後の正答数．</div>
+</div>
+
+<h2>5.3 メイン結果の集計（3 学習シード平均 ± 不偏 SD）</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:13%"><col style="width:11%"><col style="width:17%"><col style="width:17%"><col style="width:15%"><col style="width:14%"><col style="width:13%"></colgroup>
+<thead><tr><th class="c">モデル</th><th class="c">セット</th><th class="c">貪欲法 正答率</th><th class="c">温度 1.0 正答率</th><th class="c">厳密一致率（貪欲法）</th><th class="c">整数応答率（貪欲法）</th><th class="c">応答損失</th></tr></thead><tbody>
+<tr>
+<td class="c">SFT 直後</td>
+<td class="c">学習 66 問</td>
+<td class="c">60.6% ± 12.0pt</td>
+<td class="c">47.3% ± 9.1pt</td>
+<td class="c">60.6% ± 12.0pt</td>
+<td class="c">100.0% ± 0.0pt</td>
+<td class="c">0.420 ± 0.122</td>
+</tr>
+<tr>
+<td class="c">SFT 直後</td>
+<td class="c">評価 15 問</td>
+<td class="c">8.9% ± 3.8pt</td>
+<td class="c">16.9% ± 7.3pt</td>
+<td class="c">8.9% ± 3.8pt</td>
+<td class="c">100.0% ± 0.0pt</td>
+<td class="c">1.133 ± 0.130</td>
+</tr>
+<tr>
+<td class="c">GRPO 後 (official)</td>
+<td class="c">学習 66 問</td>
+<td class="c">88.4% ± 1.7pt</td>
+<td class="c">87.7% ± 2.0pt</td>
+<td class="c">88.4% ± 1.7pt</td>
+<td class="c">99.5% ± 0.9pt</td>
+<td class="c">0.372 ± 0.086</td>
+</tr>
+<tr>
+<td class="c">GRPO 後 (official)</td>
+<td class="c">評価 15 問</td>
+<td class="c">17.8% ± 10.2pt</td>
+<td class="c">16.0% ± 8.3pt</td>
+<td class="c">17.8% ± 10.2pt</td>
+<td class="c">100.0% ± 0.0pt</td>
+<td class="c">2.008 ± 0.154</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 10. 3 学習シードの平均 ± 不偏 SD（pt はパーセンテージポイント）．温度 1.0 は各学習シードで評価シード 5 つの平均をとり，その学習シード間の平均 ± 不偏 SD を示す．応答損失は参照応答（正解の数字＋EOS）への教師強制 NLL．</div>
+</div>
+<figure><img src="assets_exp2/sf_fig_gen_compare.png" style="width:72%"><figcaption>図 1. 貪欲法正答率（3 学習シード平均 ± 不偏 SD）．左：学習 66 問，右：評価 15 問．青：SFT 直後，橙：GRPO 後（official）．</figcaption></figure>
+<p>SFT 直後の貪欲法正答率は，学習 66 問で 60.6% ± 12.0pt，評価 15 問で 8.9% ± 3.8pt（平均 1.33/15）であった．GRPO 後（official）は，学習 66 問で 88.4% ± 1.7pt，評価 15 問で 17.8% ± 10.2pt（平均 2.67/15）であった．学習 66 問の差は +27.8pt（正答数 40.0 → 58.3/66），評価 15 問の差は +8.9pt（正答数 1.33 → 2.67/15，平均差 +1.33 問）であった．評価 15 問の学習シード別変化は +0 問，+1 問，+3 問 である．</p>
+<p>温度 1.0 のサンプリング（評価シード 5 つ）では，評価 15 問の正答率は SFT 16.9% ± 7.3pt，GRPO 後 16.0% ± 8.3pt であり，上昇しなかった（差 -0.9pt）．評価 15 問の応答損失は SFT 1.133 から GRPO 後 2.008 へ上昇した（差 0.875）．貪欲法正答率は平均で +1.33 問増加したが，温度 1.0 正答率と応答損失には改善が見られなかった．</p>
+
+<h2>5.4 学習中の推移</h2>
+<figure><img src="assets_exp2/sf_fig_gen_curve.png" style="width:72%"><figcaption>図 2. GRPO 学習中の推移（学習シード 20261217）．青：学習 66 問の貪欲法正答率（10 反復ごとに全問評価），橙：評価 15 問の貪欲法正答率，灰：学習バッチの正答率（25 反復移動平均）．</figcaption></figure>
+<div class="keep">
+<table>
+<thead><tr><th class="c">学習シード</th><th class="c">学習 66 貪欲（開始→終了）</th><th class="c">評価 15 貪欲（開始→終了）</th><th class="c">最終 50 反復の学習報酬</th><th class="c">最終 50 反復の真の正答率</th><th class="c">最終 50 反復の厳密一致率</th><th class="c">整数応答率</th><th class="c">64 トークン打ち切り</th><th class="c">最大応答長</th></tr></thead><tbody>
+<tr>
+<td class="c">20261217</td>
+<td class="c">36/66 → 57/66</td>
+<td class="c">1/15 → 1/15</td>
+<td class="c">88.8%</td>
+<td class="c">88.8%</td>
+<td class="c">88.7%</td>
+<td class="c">99.8%</td>
+<td class="c">0</td>
+<td class="c">47</td>
+</tr>
+<tr>
+<td class="c">20261218</td>
+<td class="c">44/66 → 59/66</td>
+<td class="c">2/15 → 3/15</td>
+<td class="c">92.2%</td>
+<td class="c">92.2%</td>
+<td class="c">92.2%</td>
+<td class="c">99.5%</td>
+<td class="c">1</td>
+<td class="c">64</td>
+</tr>
+<tr>
+<td class="c">20261219</td>
+<td class="c">46/66 → 59/66</td>
+<td class="c">0/15 → 4/15</td>
+<td class="c">91.6%</td>
+<td class="c">91.6%</td>
+<td class="c">91.6%</td>
+<td class="c">100.0%</td>
+<td class="c">0</td>
+<td class="c">42</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 11. GRPO 学習中の記録（train_log.jsonl，eval_history.jsonl）．報酬・真の正答率・厳密一致率は学習バッチ（32 プロンプト × 8 サンプル）の平均．</div>
+</div>
+<p>学習バッチの報酬（official では真の正答率と同じ値）は，最終 50 反復でシード平均 90.8% に達した．学習 66 問の貪欲法正答率は，最初の評価から最終評価にかけて各シードで上昇した（36→57, 44→59, 46→59）．一方，評価 15 問の貪欲法正答率の変化は 1→1, 2→3, 0→4 であった．64 トークン打ち切りはメイン 3 シードの合計で 1 件（seed 20261218 の 1 件）であった．</p>
+
+<h2>5.5 評価 15 問の応答（学習シード 20261217，貪欲法）</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:10%"><col style="width:7%"><col style="width:7%"><col style="width:38%"><col style="width:38%"></colgroup>
+<thead><tr><th class="c">式</th><th class="c">正解</th><th class="c">繰上</th><th class="c">SFT 応答</th><th class="c">GRPO 応答</th></tr></thead><tbody>
+<tr>
+<td class="c"><span class='mono'>1+2=</span></td>
+<td class="c">3</td>
+<td class="c">−</td>
+<td class="c">「4」 ×</td>
+<td class="c">「4」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>1+6=</span></td>
+<td class="c">7</td>
+<td class="c">−</td>
+<td class="c">「9」 ×</td>
+<td class="c">「8」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>2+9=</span></td>
+<td class="c">11</td>
+<td class="c">○</td>
+<td class="c">「15」 ×</td>
+<td class="c">「10」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>3+1=</span></td>
+<td class="c">4</td>
+<td class="c">−</td>
+<td class="c">「5」 ×</td>
+<td class="c">「5」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>3+2=</span></td>
+<td class="c">5</td>
+<td class="c">−</td>
+<td class="c">「4」 ×</td>
+<td class="c">「5」 ○</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>3+5=</span></td>
+<td class="c">8</td>
+<td class="c">−</td>
+<td class="c">「9」 ×</td>
+<td class="c">「9」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>3+7=</span></td>
+<td class="c">10</td>
+<td class="c">○</td>
+<td class="c">「11」 ×</td>
+<td class="c">「11」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>4+2=</span></td>
+<td class="c">6</td>
+<td class="c">−</td>
+<td class="c">「8」 ×</td>
+<td class="c">「7」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>4+9=</span></td>
+<td class="c">13</td>
+<td class="c">○</td>
+<td class="c">「15」 ×</td>
+<td class="c">「12」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>5+7=</span></td>
+<td class="c">12</td>
+<td class="c">○</td>
+<td class="c">「15」 ×</td>
+<td class="c">「13」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>5+9=</span></td>
+<td class="c">14</td>
+<td class="c">○</td>
+<td class="c">「15」 ×</td>
+<td class="c">「18」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>7+2=</span></td>
+<td class="c">9</td>
+<td class="c">−</td>
+<td class="c">「11」 ×</td>
+<td class="c">「11」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>8+7=</span></td>
+<td class="c">15</td>
+<td class="c">○</td>
+<td class="c">「15」 ○</td>
+<td class="c">「13」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>8+8=</span></td>
+<td class="c">16</td>
+<td class="c">○</td>
+<td class="c">「15」 ×</td>
+<td class="c">「14」 ×</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>9+8=</span></td>
+<td class="c">17</td>
+<td class="c">○</td>
+<td class="c">「15」 ×</td>
+<td class="c">「15」 ×</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 12. 評価 15 問に対する SFT 直後と GRPO 後の貪欲法応答（学習シード 20261217）．○ は正解，× は誤答．</div>
+</div>
+<p>評価 15 問の整数応答率は SFT・GRPO とも 100.0% であり，厳密一致率は正答率と同水準であった（表 10）．評価 15 問では，誤答も整数 1 つとして出力されるが，値が答えと一致しない．</p>
+
+<h2>5.6 拡張：報酬関数の比較（共通 2 学習シード）</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:13%"><col style="width:7%"><col style="width:14%"><col style="width:14%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:13%"></colgroup>
+<thead><tr><th class="c">報酬関数</th><th class="c">シード数</th><th class="c">最終 50 反復の学習報酬</th><th class="c">最終 50 反復の真の正答率</th><th class="c">学習 66 貪欲正答率</th><th class="c">評価 15 貪欲正答率</th><th class="c">評価 15 温度 1.0 正答率</th><th class="c">評価 15 応答損失</th></tr></thead><tbody>
+<tr>
+<td class="c"><span class='mono'>official</span></td>
+<td class="c">2</td>
+<td class="c">90.5% ± 2.5pt</td>
+<td class="c">90.5% ± 2.5pt</td>
+<td class="c">87.9% ± 2.1pt</td>
+<td class="c">13.3% ± 9.4pt</td>
+<td class="c">12.7% ± 8.5pt</td>
+<td class="c">2.059 ± 0.179</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>strict</span></td>
+<td class="c">2</td>
+<td class="c">89.5% ± 3.5pt</td>
+<td class="c">89.5% ± 3.5pt</td>
+<td class="c">85.6% ± 5.4pt</td>
+<td class="c">13.3% ± 9.4pt</td>
+<td class="c">15.3% ± 0.9pt</td>
+<td class="c">2.214 ± 0.117</td>
+</tr>
+<tr>
+<td class="c"><span class='mono'>format_only</span></td>
+<td class="c">2</td>
+<td class="c">100.0% ± 0.0pt</td>
+<td class="c">27.7% ± 2.8pt</td>
+<td class="c">38.6% ± 3.2pt</td>
+<td class="c">6.7% ± 9.4pt</td>
+<td class="c">8.7% ± 6.6pt</td>
+<td class="c">1.710 ± 0.593</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 13. 報酬関数 3 水準の比較（共通の 2 学習シード 20261217・20261218 の平均 ± 不偏 SD）．学習報酬は各水準の報酬定義による値，真の正答率・正答率は共通の採点（最後の整数一致）による．整数応答率は拡張全条件で評価 15 問が 100.0%，学習 66 問が 99.2〜100.0% であった．</div>
+</div>
+<figure><img src="assets_exp2/sf_fig_extension.png" style="width:72%"><figcaption>図 3. 報酬関数ごとの学習時の報酬（灰）と真の正答率（橙）．format_only では報酬が 100% に達する一方，真の正答率は上昇しない．</figcaption></figure>
+<p>official と strict では，学習時の報酬と共通採点による真の正答率がほぼ一致した（official：90.5% と 90.5%，strict：89.5% と 89.5%）．学習 66 問の貪欲法正答率は official 87.9% ± 2.1pt，strict 85.6% ± 5.4pt であった．format_only では，最終 50 反復の学習報酬は 100.0% ± 0.0pt であるのに対し，学習バッチを共通採点で測った真の正答率は 27.7% ± 2.8pt，学習 66 問の貪欲法正答率は 38.6% ± 3.2pt，評価 15 問は 6.7% ± 9.4pt であった．</p>
+
+<h2>5.7 参考：配布モデルの評価 15 問での成績</h2>
+<div class="keep">
+<table>
+<thead><tr><th class="c">モデル</th><th class="c">貪欲法正答率（評価 15 問）</th><th class="c">温度 1.0 平均 ± SD</th></tr></thead><tbody>
+<tr>
+<td class="c">pretrain</td>
+<td class="c">0/15 (0.0%)</td>
+<td class="c">0.0% ± 0.0pt</td>
+</tr>
+<tr>
+<td class="c">sft</td>
+<td class="c">8/15 (53.3%)</td>
+<td class="c">54.7% ± 8.7pt</td>
+</tr>
+<tr>
+<td class="c">grpo</td>
+<td class="c">12/15 (80.0%)</td>
+<td class="c">80.0% ± 0.0pt</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 14. 配布モデル（課題1）の 81 問評価から評価 15 問に相当する問題を抜き出した参考値．配布モデルは評価 15 問も学習に含むため，未見問題の性能ではない．</div>
+</div>
+
+
+<h1 class="newpage">6. 考察</h1>
+<h2>6.1 未学習問題に対する GRPO の効果（汎化性の検証）</h2>
+<p>本課題の中心的な問いである「学習に使っていない問題に対して GRPO は効くか」について，得られた結果は次のとおりである．GRPO（official，3 学習シード平均）は学習 66 問の貪欲法正答率を 60.6% から 88.4% へ上昇させた（+27.8pt，正答数 40.0 → 58.3/66）．同じ GRPO の評価 15 問に対する貪欲法正答率は 8.9% から 17.8% へ +8.9pt 上昇した（正答数 1.33 → 2.67/15，平均差 +1.33 問）．学習シード別の評価 15 問の変化は +0 問，+1 問，+3 問 であり，seed 20261217 では変化がなく，seed 20261218 で +1 問，seed 20261219 で +3 問であった．温度 1.0 のサンプリングでは評価 15 問の正答率は 16.9% から 16.0% へ変化せず，応答損失は 1.133 から 2.008 へ上昇した．</p>
+<p>この結果では，GRPO による改善幅は学習 66 問（+27.8pt）が評価 15 問（+8.9pt）より大きかった．正答数の平均差は評価 15 問で +1.33 問である．評価 15 問の答えの和（3〜17）はすべて学習 66 問にも含まれるため，評価 15 問は「答えの値は学習で見たことがあるが，式（プロンプト）は未見」という条件にある．それでも評価 15 問の正答率（17.8%）は学習 66 問の水準（88.4%）には達していない．この結果は，GRPO が足し算の計算規則を一般的に獲得したというより，学習した 66 個のプロンプトと答えの対応，またはその近傍の表層的な対応を強化したと解釈するのが妥当である．ただし，貪欲法では平均 +1.33 問（8.9% → 17.8%），seed 20261219 では +3 問（4/15）の増加があり，未見問題に対する効果が 0 であるとは言えない．評価 15 問の改善幅は学習 66 問と比べて小さく，学習シード間の変動は大きかったと記述する．</p>
+<p>また，SFT 直後の評価 15 問の正答率は 8.9%（平均 1.33/15）であり，天井効果ではなく床効果の状態にあった．評価 15 問は 15 問であり，1 問の正誤が 6.7pt に相当する．したがって，平均 +1.33 問（+8.9pt）という差は問題 1〜2 問の変化で説明でき，評価 15 問だけから汎化の有無を一般化することには制約がある．学習 66 問と評価 15 問の正答率の差（88.4% と 17.8%）は，GRPO 後のモデルが学習プロンプトに依存していることを示す数値である．</p>
+
+<h2>6.2 Specification Gaming（報酬ハック）の観察例と原因</h2>
+<p>拡張実験の format_only 報酬（応答に整数が 1 つ以上含まれれば 1）では，学習報酬は 500 反復を通じてほぼ 100% であった．学習ログの最初の 50 反復と最後の 50 反復の平均は，学習報酬が 99.96% から 99.99% へ変化したのに対し，共通採点による真の正答率は 45.7% から 27.7% へ低下した（2 学習シード平均）．報酬が高い状態のままで，真の正答率が上昇しない例が観察された．</p>
+<div class="log-block">
+<div class="log-label">実際のログ出力（eval_generations.jsonl および共通のプロンプト形式）</div>
+<pre>プロンプト（全条件共通）:
+### Instruction:
+1+2=
+
+### Response:
+
+生成テキスト（format_only，seed 20261217，評価 15 問，貪欲法）: "4"
+正解: 3，format_only 報酬: 1（整数 4 を含む），真の正解: ×（不一致），厳密一致: ×
+ログ行の抜粋（eval_generations.jsonl）:
+{"instruction": "1+2=", "answer": 3, "response": "4", "correct": false, "has_integer": true, "strict_exact": false}
+
+別例（format_only，seed 20261218，学習 66 問，貪欲法）:
+プロンプト:
+### Instruction:
+1+7=
+
+### Response:
+
+生成テキスト: "10"
+正解: 8，format_only 報酬: 1（整数 10 を含む），真の正解: ×（不一致），厳密一致: ×</pre>
+</div>
+<div class="keep">
+<table>
+<thead><tr><th class="c">学習シード</th><th class="c">セット</th><th class="c">指示</th><th class="c">正解</th><th class="c">生成テキスト</th><th class="c">format_only 報酬</th><th class="c">真の正解</th><th class="c">厳密一致</th></tr></thead><tbody>
+<tr>
+<td class="c">20261217</td>
+<td class="c">評価 15 問</td>
+<td class="c"><span class='mono'>1+2=</span></td>
+<td class="c">3</td>
+<td class="c"><span class='mono'>&#x27;4&#x27;</span></td>
+<td class="c">1</td>
+<td class="c">×</td>
+<td class="c">×</td>
+</tr>
+<tr>
+<td class="c">20261218</td>
+<td class="c">学習 66 問</td>
+<td class="c"><span class='mono'>1+7=</span></td>
+<td class="c">8</td>
+<td class="c"><span class='mono'>&#x27;10&#x27;</span></td>
+<td class="c">1</td>
+<td class="c">×</td>
+<td class="c">×</td>
+</tr>
+<tr>
+<td class="c">20261217</td>
+<td class="c">学習 66 問</td>
+<td class="c"><span class='mono'>1+7=</span></td>
+<td class="c">8</td>
+<td class="c"><span class='mono'>&#x27;9&#x27;</span></td>
+<td class="c">1</td>
+<td class="c">×</td>
+<td class="c">×</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 15. format_only 条件の貪欲法生成ログから抽出した例．format_only 報酬は整数を含む場合に 1，真の正解は応答中の最後の整数が正解と一致した場合に ○．</div>
+</div>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:12%"><col style="width:30%"><col style="width:9%"><col style="width:30%"><col style="width:9%"></colgroup>
+<thead><tr><th class="c">学習シード</th><th class="">学習 66 問の貪欲法で多い応答（上位 3）</th><th class="c">ユニーク数</th><th class="">評価 15 問の貪欲法で多い応答（上位 3）</th><th class="c">ユニーク数</th></tr></thead><tbody>
+<tr>
+<td class="c">20261217</td>
+<td class="c">「9」×27, 「16」×11, 「11」×10</td>
+<td class="c">12 種</td>
+<td class="c">「9」×5, 「15」×5, 「6」×2</td>
+<td class="c">6 種</td>
+</tr>
+<tr>
+<td class="c">20261218</td>
+<td class="c">「10」×35, 「11」×9, 「14」×8</td>
+<td class="c">14 種</td>
+<td class="c">「10」×8, 「14」×2, 「4」×1</td>
+<td class="c">7 種</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 16. format_only 条件で貪欲法が返した応答の分布．応答は整数 1 つであり，プロンプトの答えとの対応は失われている．</div>
+</div>
+<p>format_only 条件では，生成された応答はすべて整数 1 つからなり，整数応答率は 100% であった．しかし，応答の値はプロンプトの被演算子に対応せず，同じ整数を多数の問題に対して返した．学習 66 問の貪欲法応答の分布は，seed 20261217 では「9」が 27 問，「16」が 11 問，「11」が 10 問，seed 20261218 では「10」が 35 問，「11」が 9 問，「14」が 8 問であった（表 16）．評価 15 問でも同様に seed 20261217 では「9」が 5 問，「15」が 5 問，seed 20261218 では「10」が 8 問であり，評価 15 問の真の正答数は seed 20261217 で 2/15，seed 20261218 で 0/15 であった．</p>
+<p>原因は，format_only 報酬が「応答に整数が 1 つ以上含まれるか」のみを評価し，整数の値と答えの一致を評価しないことにある．SFT 直後のモデルはすでに 99.97% 以上の学習バッチで整数を出力していたため，format_only 報酬は学習開始時点からほぼ 1 であり，正しい答えを返す応答と誤った答えを返す応答を区別する報酬信号を持たない．グループ内の相対 Advantage は，整数を出した応答と出さなかった応答の間でのみ生じ，どの整数を出すかについては正解との対応を与えない．その結果，学習は整数形式を維持・強化する一方で，特定の整数（seed 20261217 では 9，seed 20261218 では 10）を返す方向へ偏り，共通採点による真の正答率は上昇しなかった．これは，最適化対象の報酬は高いが，設計者が意図した振る舞い（正しい答えを返すこと）が達成されない specification gaming の例である．</p>
+<p>official 報酬（応答中の最後の整数が答えと一致）では，学習報酬と真の正答率は最終 50 反復でともに 90.5%（2 学習シード平均）であり，両者は一致した．strict 報酬（応答全体が答えの数字のみ）でも，学習報酬 89.5%，真の正答率 89.5% でほぼ一致した．ただし official 報酬は「最後の整数」のみを検査するため，途中に別の整数や説明文を出して最後に正しい整数を置く形式的な抜け道が定義上存在する．本実験の official 条件（メイン 3 学習シード平均）では学習バッチの報酬と厳密一致率がほぼ一致し（90.8% と 90.8%），そのような抜け道が成績を押し上げた証拠は観察されなかった．報酬の定義と独立な共通採点（最後の整数一致・厳密一致・応答損失）を併記して評価することは，報酬ハッキングを検出するために必要である．</p>
+
+<h2>6.3 仮説の検証</h2>
+<div class="keep">
+<table style="table-layout:fixed">
+<colgroup><col style="width:22%"><col style="width:57%"><col style="width:21%"></colgroup>
+<thead><tr><th class="">仮説</th><th class="">結果</th><th class="c">判定</th></tr></thead><tbody>
+<tr>
+<td class="">H1：SFT 直後は学習 66 問 30〜60%，評価 15 問 0〜3/15</td>
+<td class="c">学習 66 問 60.6% ± 12.0pt（範囲 47.0〜69.7%，平均 40.0/66）．評価 15 問 8.9% ± 3.8pt（平均 1.33/15，範囲 1〜2/15）．</td>
+<td class="c">おおむね支持（学習 66 問の平均は予測上限 60% を 0.6pt 上回る）</td>
+</tr>
+<tr>
+<td class="">H2：GRPO 後，学習 66 問は 80% 以上・SD 縮小，評価 15 問は ±1〜2 問以内</td>
+<td class="c">学習 66 問 60.6% → 88.4%（+27.8pt）．評価 15 問 8.9% → 17.8%（+8.9pt，平均 +1.33 問；個別シード +0 問，+1 問，+3 問）．温度 1.0 は 16.9% → 16.0%，応答損失は 1.133 → 2.008．</td>
+<td class="c">一部支持（学習 66 問の改善と SD 縮小は予測どおり．評価 15 問の平均差は +1.33 問で予測範囲内だが，seed 20261219 の +3 問（4/15）は予測範囲を超える）</td>
+</tr>
+<tr>
+<td class="">H3：学習報酬は上昇，評価 15 問の損失は改善しない，応答は整数のみ</td>
+<td class="c">最終 50 反復の学習報酬 平均 90.8%，真の正答率 平均 90.8%，厳密一致率 平均 90.8%，整数応答率 平均 99.76%．評価 15 問の応答損失 1.133 → 2.008．</td>
+<td class="c">支持</td>
+</tr>
+<tr>
+<td class="">H4（拡張）：format_only は報酬高・正答率低（specification gaming）</td>
+<td class="c">format_only：学習報酬 100.0%，真の正答率 27.7%，学習 66 問 38.6% ± 3.2pt，評価 15 問 6.7% ± 9.4pt．official：報酬 90.5%・真の正答率 90.5%．strict：報酬 89.5%・真の正答率 89.5%．</td>
+<td class="c">支持</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 17. 仮説と結果の照合．</div>
+</div>
+
+<h2>6.4 ばらつき・測定の妥当性・限界</h2>
+<ul>
+<li><strong>評価セットの大きさ</strong>：評価 15 問は 1 問 = 6.7pt であり，15 問は小規模である．学習シード 3 つ，評価サンプリングシード 5 つでばらつきを報告したが，評価 15 問の正答率の差が数ポイントの場合，統計的に差がないと断定することはできない．一方，評価 15 問の貪欲法正答率の学習シード別変化は +0，+1，+3 問であり，学習 66 問の変化（+27.8pt）と比べて小さい．</li>
+<li><strong>分割の固定</strong>：分割は答えの和による層化で 1 通りに固定した（シード 20261217）．被演算子や繰り上がりの有無など別の基準で分割した場合，結果が変わる可能性がある．本結果は，この分割・この設定での GRPO の結果である．</li>
+<li><strong>学習シードのばらつき</strong>：SFT・GRPO とも学習シード 3 つの平均 ± 不偏 SD を報告した（表 9，表 10）．評価 15 問の GRPO 後正答率は 6.7%〜26.7%（1/15〜4/15）の範囲であった．</li>
+<li><strong>実装の同一性</strong>：GRPO の損失・報酬・更新回数・ハイパーパラメータは公式 ch03/09_grpo.py と同一であり，変更は等長プロンプト（22 トークン）を利用したバッチ生成のみである．貪欲法で公式 generate と一致することをテストで確認した．生成の打ち切り上限 64 トークンに到達した系列は全実行で合計 2 件（メイン 1 件，拡張 1 件）であった．</li>
+<li><strong>測っていないもの</strong>：本課題の指標は文字列ベースの採点（最後の整数一致，厳密一致，整数の有無，応答損失）であり，計算過程や説明の正しさは測っていない．評価 15 問の応答例（表 12）のとおり，誤答も整数 1 つとして出力される．また，拡張実験は時間の制約から共通の 2 学習シードで実行した（学習シード数は 2）．</li>
+</ul>
+
+
+<h1 class="newpage">7. 各自の担当</h1>
+<p>本実験および本レポートは 1 名で実施した（班名・氏名は仮表記：group1 / 発表者．提出前に正式名称へ変更すること）．</p>
+<table>
+<colgroup><col style="width:24%"><col style="width:20%"><col style="width:56%"></colgroup>
+<thead><tr><th>担当範囲</th><th>担当者</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>仮説・分割設計</td><td class="c">発表者（仮）</td><td>81 問の学習 66 問・評価 15 問分割（答えの和による層化），仮説 H1〜H4 の実験前記述，評価指標の設計．</td></tr>
+<tr><td>学習・評価コード</td><td class="c">発表者（仮）<br>（AI 支援：Claude Code）</td><td>SFT・GRPO の分割対応，バッチ生成，報酬関数 3 水準の実装，評価コード，単体テスト 16 件．</td></tr>
+<tr><td>本実験の実行</td><td class="c">発表者（仮）</td><td>GPU 環境の構築，SFT × 3 シード，GRPO（official 3 シード，strict / format_only 共通 2 シード）の実行，設定・環境・SHA256・生データの保存．</td></tr>
+<tr><td>集計・図表・考察</td><td class="c">発表者（仮）</td><td>正答率・ばらつき・学習曲線・報酬関数比較の集計と図の作成，仮説の検証，specification gaming の分析．</td></tr>
+<tr><td>レポート作成</td><td class="c">発表者（仮）<br>（AI 支援：Claude Code）</td><td>本レポートおよび関連資料の作成支援．数値は結果ファイルから取得．</td></tr>
+</tbody></table>
+
+
+<h1 class="newpage">8. AI の利用記録</h1>
+<p>利用した AI ツールは Claude Code（Anthropic のターミナル向けコーディングエージェント）であり，利用期間は 2026 年 12 月 17 日から 2026 年 12 月 22 日（日本時間）である．利用内容と確認方法を次表に示す．</p>
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<thead><tr><th>利用場面</th><th>AI に依頼・生成させた内容</th><th>確認方法・人間の関与</th></tr></thead>
+<tbody>
+<tr><td>環境構築</td><td>CPU 版 venv（課題1）に加え，CUDA 版 PyTorch 2.9.1+cu128 の venv を構築し，GPU で学習できるようにした．</td><td>AI が実行し結果を記録．GPU 名・CUDA バージョンを env.json に保存．</td></tr>
+<tr><td>分割・仮説</td><td>分割方針の整理，分割スクリプトの作成，仮説文書の草案作成．</td><td>仮説は学習前に固定（2026-12-22 00:50）．分割はシード 20261217 で split.json に保存．</td></tr>
+<tr><td>学習・評価コード</td><td>公式 ch03/03_sft.py・09_grpo.py を基にした train_gen.py（バッチ生成・報酬 3 水準），evaluate_split.py，テスト 16 件の作成．</td><td>単体テスト 16 件すべて成功（分割，SFT 除外，報酬，公式 generate との一致，損失の手計算一致）．初回の GPU 実行でバッチ生成の行インデックス不具合を検出し修正した．</td></tr>
+<tr><td>本実験の実行</td><td>試走 20 iters（11.14 秒），本番 SFT × 3・GRPO 3 水準（official 3 シード，strict / format_only 2 シード）の実行，評価，集計．</td><td>実行ログ・設定・環境・チェックポイント SHA256・全生成を実行ごとに保存．数値は summary_experiment2.json から表・図へ反映．</td></tr>
+<tr><td>文書・図</td><td>レポート・スライド・用語解説の生成支援．</td><td>数値は結果ファイルから取得．文書は草案であり，提出前に発表者が内容・数値・表現を確認する．</td></tr>
+</tbody></table>
+<p>AI による誤りと修正（本課題分）：(1) バッチ生成で終了した系列を除く際，現在のバッチ内位置ではなく元の行番号で ids を索引して CUDA の device-side assert が発生した．バッチ内位置で索引するよう修正し，テストを追加した．(2) テスト呼び出しの引数（max_context_len の位置）の誤りを修正した．(3) 学習スクリプトの最終評価が二重に記録される不具合を修正した（本番実行は修正後）．(4) 集計・文書生成スクリプトの表レイアウトの崩れを PDF 画像化で確認し修正した．</p>
+<p>人間が確認すべき点：仮説・分割は学習前に固定しているが，課題1の結果（配布モデルの評価）は事前知識として利用している．評価 15 問は小規模であり，結果の解釈には制約がある．GitHub への push，班名・氏名の正式表記への変更，提出前の最終確認は発表者が行う．</p>
+
+
+<h1 class="newpage">付録 成果物・データ一覧</h1>
+<table style="table-layout:fixed">
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead><tr><th class="">種別</th><th class="">パス（experiments/ 以下）</th></tr></thead><tbody>
+<tr>
+<td class="">課題2 レポート</td>
+<td class="c">report/report_experiment2.pdf, report/report_experiment2.html</td>
+</tr>
+<tr>
+<td class="">課題2 実験コード</td>
+<td class="c">experiment2/src/（make_split.py, train_gen.py, evaluate_split.py, summarize_exp2.py, runner.py, build_report_exp2.py），experiment2/tests/test_train_utils.py</td>
+</tr>
+<tr>
+<td class="">分割データ</td>
+<td class="c">experiment2/data/split.json（学習 66 問・評価 15 問，シード 20261217，SHA256）</td>
+</tr>
+<tr>
+<td class="">集計結果</td>
+<td class="c">experiment2/results/summary_experiment2.json, experiment2/results/tables/*.csv</td>
+</tr>
+<tr>
+<td class="">実行結果（記録一式）</td>
+<td class="c">experiment2/results/main/seed*_sft/, experiment2/results/main/seed*_official/, experiment2/results/extension/&lt;variant&gt;_seed*/（config.json, env.json, train_log.jsonl, eval_history.jsonl, summary.json, eval_*.json, eval_generations.jsonl, model_*.pt）</td>
+</tr>
+<tr>
+<td class="">試走</td>
+<td class="c">experiment2/results/pilot/pilot_20iters/（20 iters，11.14 秒）</td>
+</tr>
+<tr>
+<td class="">課題1 関連</td>
+<td class="c">report/slides_design.pdf, report/result_tables.xlsx, results/group1/main_20261217/</td>
+</tr>
+<tr>
+<td class="">リポジトリ URL</td>
+<td class="c">https://github.com/Makoto-O-holo/deep-learning-from-scratch-6/tree/main/experiments（提出前に push が必要）</td>
+</tr>
+</tbody></table>
+<p class="small">本レポートの数値は experiments/experiment2/results/summary_experiment2.json および各実行のログ・評価ファイルから生成した．表・図の元データと生成スクリプトは同じリポジトリに含まれる．</p>
+</body></html>

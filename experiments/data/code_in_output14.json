@@ -1,0 +1,128 @@
+[
+  {
+    "id": "code_out_0005",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output welcome",
+    "reference_response": "print('welcome')",
+    "sft_index": 5,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0013",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output python",
+    "reference_response": "print('python')",
+    "sft_index": 13,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0019",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output hello",
+    "reference_response": "print('hello')",
+    "sft_index": 19,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0036",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output world",
+    "reference_response": "print('world')",
+    "sft_index": 36,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0144",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output code",
+    "reference_response": "print('code')",
+    "sft_index": 144,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0203",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output bye",
+    "reference_response": "print('bye')",
+    "sft_index": 203,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0206",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output name",
+    "reference_response": "print('name')",
+    "sft_index": 206,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0226",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output start",
+    "reference_response": "print('start')",
+    "sft_index": 226,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0261",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output finished",
+    "reference_response": "print('finished')",
+    "sft_index": 261,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0276",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output test",
+    "reference_response": "print('test')",
+    "sft_index": 276,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0285",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output info",
+    "reference_response": "print('info')",
+    "sft_index": 285,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0386",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output status",
+    "reference_response": "print('ready')",
+    "sft_index": 386,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0412",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output hi",
+    "reference_response": "print('hi')",
+    "sft_index": 412,
+    "in_training_sft": true
+  },
+  {
+    "id": "code_out_0417",
+    "set": "code_in_output14",
+    "category": "in_dist_template",
+    "instruction": "output text",
+    "reference_response": "print('text')",
+    "sft_index": 417,
+    "in_training_sft": true
+  }
+]

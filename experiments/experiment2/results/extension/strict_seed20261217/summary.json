@@ -1,0 +1,27 @@
+{
+  "task": "grpo",
+  "seed": 20261217,
+  "reward_variant": "strict",
+  "group_size": 8,
+  "sampling_temperature": 1.0,
+  "iters": 500,
+  "elapsed_sec": 745.063080072403,
+  "final_eval_greedy": {
+    "iteration": 499,
+    "eval15": {
+      "correct": 1,
+      "n": 15,
+      "accuracy": 0.06666666666666667,
+      "strict": 1
+    },
+    "train66": {
+      "correct": 54,
+      "n": 66,
+      "accuracy": 0.8181818181818182,
+      "strict": 54
+    }
+  },
+  "checkpoint": "experiments\\experiment2\\results\\extension\\strict_seed20261217\\model_grpo_split.pt",
+  "checkpoint_sha256": "fe770433e727777fc95bcc1059f2c1cc9ac87fd44ef1ddfe2df71becb51662e3",
+  "zero_max_tokens_hits_in_rollouts": null
+}

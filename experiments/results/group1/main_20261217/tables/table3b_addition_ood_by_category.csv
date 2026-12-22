@@ -1,0 +1,10 @@
+﻿category,model,n,greedy_correct,greedy_accuracy,sampled_accuracy_mean,sampled_accuracy_sd
+zero,pretrain,5,1,0.2,0.04,0.08944271909999159
+zero,sft,5,0,0.0,0.0,0.0
+zero,grpo,5,0,0.0,0.0,0.0
+with_10,pretrain,18,0,0.0,0.0,0.0
+with_10,sft,18,0,0.0,0.0,0.0
+with_10,grpo,18,0,0.0,0.0,0.0
+two_digit,pretrain,10,0,0.0,0.0,0.0
+two_digit,sft,10,0,0.0,0.0,0.0
+two_digit,grpo,10,0,0.0,0.0,0.0

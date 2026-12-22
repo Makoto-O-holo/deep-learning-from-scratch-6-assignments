@@ -1,0 +1,199 @@
+{
+  "global_seed": 20261217,
+  "sample_seeds": [
+    20261217,
+    20261218,
+    20261219,
+    20261220,
+    20261221
+  ],
+  "sft_total_items": 1092,
+  "sft_max_sequence_len": 137,
+  "eval_max_sequence_len": 157,
+  "sets": {
+    "addition_in81.json": 81,
+    "addition_ood.json": 33,
+    "code_in_output14.json": 14,
+    "code_in_sampled60.json": 60,
+    "code_ood.json": 12,
+    "code_template_ood.json": 6
+  },
+  "sha256": {
+    "codebot/tiny_codes.txt": "67f35ac39b9bfcc109f98d296d09bf13faefa60cd79484a4dc3cc6e543bb3885",
+    "codebot/tiny_codes.bin": "d1e082b13158191bbe990a3b926fd91002a18ddecab082fc8380bb9f4f58b495",
+    "codebot/tiny_codes_sft.json": "419af4922c4790e2bb55a0cee91ca887afa532b7b1eb9f52b5e701d2492e29b4",
+    "codebot/merge_rules.pkl": "7b1667406b2128a420b35a885f3efe03ce239d1d4669750e481d31a8f84f6943",
+    "experiments/data/addition_in81.json": "3868c6574ffbb45df0689cf99d25de11b34bafe7fc06275fad2bb8f8fdaa3fc0",
+    "experiments/data/addition_ood.json": "a8d774cf3e7d28f0da17e97306aac3085d7e071955eb7daaddddb5c0b26b380d",
+    "experiments/data/code_in_output14.json": "cacdc7ffa9a0a9f0ec76758bfc45033987727b95667404a2100dabe3da45209b",
+    "experiments/data/code_in_sampled60.json": "a1d1644e9a7111336b654599b95fa057377b0bbc67ae35c73896be0860ee3eae",
+    "experiments/data/code_ood.json": "425e1495eb93528936c0614ac566775a2773d02b688e76c81736a717c6347ffa",
+    "experiments/data/code_template_ood.json": "522678d3bac27e32a8bdddf589eaffca7736c1c72bdb53a904709f13d780ae96"
+  },
+  "ood_code_leakage_check": [
+    {
+      "id": "kebab_to_snake",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "rhombus_area",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "parallelogram_area",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "isosceles_area",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "dodecagon_area",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "ellipsoid_volume",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "median_of_three",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "flatten_nested",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "run_length_encode",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "collatz_steps",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "camel_to_snake",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    },
+    {
+      "id": "dedupe_preserve_order",
+      "identifier_in_tinycodes": false,
+      "identifier_in_sft": false,
+      "exact_instruction_in_train": false,
+      "word_8gram_hits_tinycodes": [],
+      "word_8gram_hits_sft": []
+    }
+  ],
+  "code_in_sampled60_sft_indices": [
+    17,
+    33,
+    76,
+    77,
+    84,
+    91,
+    111,
+    112,
+    114,
+    149,
+    150,
+    171,
+    174,
+    175,
+    212,
+    220,
+    239,
+    250,
+    376,
+    393,
+    396,
+    404,
+    427,
+    465,
+    487,
+    491,
+    494,
+    496,
+    505,
+    513,
+    514,
+    529,
+    535,
+    547,
+    560,
+    590,
+    599,
+    601,
+    620,
+    658,
+    663,
+    674,
+    680,
+    699,
+    700,
+    702,
+    713,
+    717,
+    718,
+    774,
+    841,
+    845,
+    896,
+    908,
+    915,
+    948,
+    952,
+    973,
+    975,
+    1007
+  ],
+  "notes": [
+    "addition_in81 は SFT データ内の i+j= 81 問そのもの（GRPO の学習プロンプトと同一）。",
+    "code_in_output14 / code_in_sampled60 は SFT 学習データ内の指示（公開重みは学習済み）。",
+    "code_ood は関数名・識別子・指示文の完全一致が学習コーパスに 0 件であることを検査済み。",
+    "code_template_ood は output X テンプレートの語のみ未知語に差し替えた合成的 OOD。"
+  ]
+}

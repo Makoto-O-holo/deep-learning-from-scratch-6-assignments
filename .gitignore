@@ -4,3 +4,12 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+# Downloaded model weights (fetch with codebot/download.sh)
+codebot/*.pt
+# Large trained checkpoints from experiment2 (reproducible; not stored in Git)
+experiments/experiment2/results/**/*.pt
+# Local font-test artifacts and report preview
+experiments/probes/font_test*
+experiments/report/_*_preview.pdf
+# Office temporary lock files
+~$*

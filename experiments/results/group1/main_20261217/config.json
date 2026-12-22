@@ -1,0 +1,62 @@
+{
+  "run_id": "main_20261217",
+  "group": "group1",
+  "created_at": "2026-12-17T18:20:42.199255+09:00",
+  "global_seed": 20261217,
+  "sample_seeds": [
+    20261217,
+    20261218,
+    20261219,
+    20261220,
+    20261221
+  ],
+  "generation": {
+    "prompt_template": "### Instruction:\n{instruction}\n\n### Response:\n",
+    "greedy_temperature": 0.0,
+    "sampling_temperature": 1.0,
+    "max_new_tokens": {
+      "addition": 16,
+      "code": 128
+    },
+    "seed_rule": "各 (プロンプト, シード) の生成前に torch.manual_seed(seed) を設定。貪欲法は乱数不使用。",
+    "stop_rule": "end_token_id を生成したら終了。上限に達した場合は max_new_tokens で打ち切り。",
+    "n_sampling_runs_per_prompt": 5
+  },
+  "loss": {
+    "tinycodes": "tiny_codes.bin の非重複 256 トークン窓すべて（入力 256→正解 256、窓ごとに平均 CE）",
+    "response_masked": "ch03/03_sft.py と同一のチャット形式。プロンプトは -100 でマスクし、応答トークン（EOS 含む）のみ CE",
+    "batch_size": 32,
+    "tiny_context_len": 256
+  },
+  "metrics": {
+    "addition_accuracy": "応答中の最後の整数（正規表現 -?\\d+）が答えと一致した割合。GRPO の報酬関数と同じ抽出規則。分母は全プロンプト。",
+    "addition_strict": "応答（前後空白除去）が答えの数字のみと一致した割合。",
+    "syntax_valid": "応答のコードを compile(..., 'exec') に通して成功した割合。空応答は不正解（分母に含む）。",
+    "code_extraction": "```...``` フェンスがあれば最初のフェンスの中身、なければ応答全文（前後空白除去）。",
+    "exact_match_code": "応答（前後空白除去）が参照応答（前後空白除去）と完全一致した割合。",
+    "sampled_summary": "5 シードそれぞれの正答率の平均±不偏標準偏差（ddof=1）。併せて全プロンプト×全シードのプール正答率と Wilson 95% CI を報告。"
+  },
+  "models": [
+    "pretrain",
+    "sft",
+    "grpo"
+  ],
+  "device": "cpu",
+  "datasets": {
+    "addition_in81": "experiments\\data\\addition_in81.json",
+    "addition_ood": "experiments\\data\\addition_ood.json",
+    "code_in_output14": "experiments\\data\\code_in_output14.json",
+    "code_in_sampled60": "experiments\\data\\code_in_sampled60.json",
+    "code_template_ood": "experiments\\data\\code_template_ood.json",
+    "code_ood": "experiments\\data\\code_ood.json"
+  },
+  "sft_all_items": "tiny_codes_sft.json",
+  "max_prompt_tokens": {
+    "addition_in81": 22,
+    "addition_ood": 24,
+    "code_in_output14": 25,
+    "code_in_sampled60": 35,
+    "code_template_ood": 25,
+    "code_ood": 70
+  }
+}

@@ -1,0 +1,21 @@
+test_greedy_matches_official_generate (test_train_utils.TestBatchedGeneration.test_greedy_matches_official_generate) ... ok
+test_group_size_duplicates_greedy (test_train_utils.TestBatchedGeneration.test_group_size_duplicates_greedy) ... ok
+test_info_consistency (test_train_utils.TestBatchedGeneration.test_info_consistency) ... ok
+test_sampling_reproducible_with_generator (test_train_utils.TestBatchedGeneration.test_sampling_reproducible_with_generator) ... ok
+test_get_batch_mask_and_padding (test_train_utils.TestGRPOComponents.test_get_batch_mask_and_padding) ... ok
+test_grpo_loss_at_start_equals_manual (test_train_utils.TestGRPOComponents.test_grpo_loss_at_start_equals_manual) ... ok
+test_grpo_loss_zero_advantages_is_zero (test_train_utils.TestGRPOComponents.test_grpo_loss_zero_advantages_is_zero) ... ok
+test_format_only (test_train_utils.TestRewards.test_format_only) ... ok
+test_grade_response (test_train_utils.TestRewards.test_grade_response) ... ok
+test_official_matches_definition (test_train_utils.TestRewards.test_official_matches_definition) ... ok
+test_strict (test_train_utils.TestRewards.test_strict) ... ok
+test_all_prompts_same_token_length (test_train_utils.TestSplit.test_all_prompts_same_token_length) ... ok
+test_counts_and_disjoint (test_train_utils.TestSplit.test_counts_and_disjoint) ... ok
+test_sft_dataset_excludes_eval (test_train_utils.TestSplit.test_sft_dataset_excludes_eval) ... ok
+test_sft_example_matches_common (test_train_utils.TestSplit.test_sft_example_matches_common) ... ok
+test_split_policy (test_train_utils.TestSplit.test_split_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 9.994s
+
+OK

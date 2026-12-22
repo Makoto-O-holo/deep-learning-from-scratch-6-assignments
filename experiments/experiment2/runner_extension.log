@@ -1,0 +1,122 @@
+extension jobs (2 workers): [('strict', 20261217), ('strict', 20261218), ('format_only', 20261217), ('format_only', 20261218)]
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\train_gen.py --mode grpo --group extension --run-id strict_seed20261217 --seed 20261217 --device cuda --reward strict --sft-checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\main\seed20261217_sft\model_sft_split.pt
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\train_gen.py --mode grpo --group extension --run-id strict_seed20261218 --seed 20261218 --device cuda --reward strict --sft-checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\main\seed20261218_sft\model_sft_split.pt
+[GRPO] run_dir=C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217 device=cuda seed=20261217 reward=strict group=8 temp=1.0 iters=500
+[GRPO] run_dir=C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218 device=cuda seed=20261218 reward=strict group=8 temp=1.0 iters=500
+[GRPO strict_seed20261218] it=  0 loss=+0.0909 reward=0.520 rollout_acc=0.520 strict=0.520 toks=1.3 elapsed=1.3s
+[GRPO strict_seed20261217] it=  0 loss=+0.1140 reward=0.363 rollout_acc=0.363 strict=0.363 toks=1.5 elapsed=1.3s
+[GRPO strict_seed20261217] it= 25 loss=+0.1464 reward=0.633 rollout_acc=0.633 strict=0.633 toks=1.5 elapsed=16.2s
+[GRPO strict_seed20261218] it= 25 loss=+0.0857 reward=0.605 rollout_acc=0.605 strict=0.605 toks=1.5 elapsed=16.3s
+[GRPO strict_seed20261217] it= 50 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=2.0 elapsed=30.6s
+[GRPO strict_seed20261218] it= 50 loss=+0.0756 reward=0.875 rollout_acc=0.875 strict=0.875 toks=1.5 elapsed=30.7s
+[GRPO strict_seed20261218] it= 75 loss=+0.0827 reward=0.738 rollout_acc=0.738 strict=0.738 toks=1.4 elapsed=52.9s
+[GRPO strict_seed20261217] it= 75 loss=+0.1302 reward=0.652 rollout_acc=0.652 strict=0.652 toks=1.5 elapsed=53.2s
+[GRPO strict_seed20261217] it=100 loss=+0.2047 reward=0.699 rollout_acc=0.699 strict=0.699 toks=1.5 elapsed=72.5s
+[GRPO strict_seed20261218] it=100 loss=+0.0710 reward=0.695 rollout_acc=0.695 strict=0.695 toks=1.5 elapsed=72.7s
+[GRPO strict_seed20261217] it=125 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=2.0 elapsed=92.3s
+[GRPO strict_seed20261218] it=125 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=1.5 elapsed=92.5s
+[GRPO strict_seed20261217] it=150 loss=+0.0254 reward=0.773 rollout_acc=0.773 strict=0.773 toks=1.5 elapsed=116.2s
+[GRPO strict_seed20261218] it=150 loss=+0.1673 reward=0.898 rollout_acc=0.898 strict=0.898 toks=1.4 elapsed=116.3s
+[GRPO strict_seed20261217] it=175 loss=+0.2078 reward=0.777 rollout_acc=0.777 strict=0.777 toks=1.5 elapsed=150.2s
+[GRPO strict_seed20261218] it=175 loss=+0.0481 reward=0.746 rollout_acc=0.746 strict=0.746 toks=1.5 elapsed=157.2s
+[GRPO strict_seed20261217] it=200 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=2.0 elapsed=196.6s
+[GRPO strict_seed20261218] it=200 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=1.5 elapsed=203.8s
+[GRPO strict_seed20261217] it=225 loss=+0.0000 reward=0.781 rollout_acc=0.781 strict=0.781 toks=1.5 elapsed=244.8s
+[GRPO strict_seed20261218] it=225 loss=+0.0551 reward=0.918 rollout_acc=0.918 strict=0.918 toks=1.4 elapsed=252.0s
+[GRPO strict_seed20261217] it=250 loss=-0.0025 reward=0.809 rollout_acc=0.809 strict=0.809 toks=1.5 elapsed=293.7s
+[GRPO strict_seed20261218] it=250 loss=+0.0689 reward=0.785 rollout_acc=0.785 strict=0.785 toks=1.5 elapsed=301.1s
+[GRPO strict_seed20261217] it=275 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=2.0 elapsed=340.1s
+[GRPO strict_seed20261218] it=275 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=1.5 elapsed=347.0s
+[GRPO strict_seed20261217] it=300 loss=+0.5719 reward=0.762 rollout_acc=0.762 strict=0.762 toks=1.5 elapsed=388.1s
+[GRPO strict_seed20261218] it=300 loss=+0.3488 reward=0.902 rollout_acc=0.906 strict=0.902 toks=1.4 elapsed=395.2s
+[GRPO strict_seed20261217] it=325 loss=+0.0795 reward=0.809 rollout_acc=0.809 strict=0.809 toks=1.5 elapsed=434.9s
+[GRPO strict_seed20261218] it=325 loss=+0.0750 reward=0.832 rollout_acc=0.832 strict=0.832 toks=1.5 elapsed=442.0s
+[GRPO strict_seed20261217] it=350 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=2.0 elapsed=478.9s
+[GRPO strict_seed20261218] it=350 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=1.5 elapsed=485.8s
+[GRPO strict_seed20261217] it=375 loss=+0.2345 reward=0.773 rollout_acc=0.777 strict=0.773 toks=1.6 elapsed=525.1s
+[GRPO strict_seed20261218] it=375 loss=+0.0015 reward=0.934 rollout_acc=0.934 strict=0.934 toks=1.4 elapsed=531.8s
+[GRPO strict_seed20261217] it=400 loss=+0.8074 reward=0.832 rollout_acc=0.832 strict=0.832 toks=1.5 elapsed=570.6s
+[GRPO strict_seed20261218] it=400 loss=+0.0075 reward=0.840 rollout_acc=0.840 strict=0.840 toks=1.5 elapsed=577.4s
+[GRPO strict_seed20261217] it=425 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=2.0 elapsed=613.8s
+[GRPO strict_seed20261218] it=425 loss=+0.0000 reward=1.000 rollout_acc=1.000 strict=1.000 toks=1.5 elapsed=620.6s
+[GRPO strict_seed20261217] it=450 loss=+0.1205 reward=0.777 rollout_acc=0.777 strict=0.777 toks=1.5 elapsed=659.4s
+[GRPO strict_seed20261218] it=450 loss=+0.0387 reward=0.926 rollout_acc=0.926 strict=0.926 toks=1.3 elapsed=666.0s
+[GRPO strict_seed20261217] it=475 loss=+0.0347 reward=0.836 rollout_acc=0.836 strict=0.836 toks=1.5 elapsed=705.0s
+[GRPO strict_seed20261218] it=475 loss=+0.0000 reward=0.844 rollout_acc=0.844 strict=0.844 toks=1.5 elapsed=711.6s
+[GRPO strict_seed20261217] it=499 loss=-0.0016 reward=0.840 rollout_acc=0.840 strict=0.840 toks=1.5 elapsed=744.9s
+[GRPO strict_seed20261217] done in 745.1s -> C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217\model_grpo_split.pt | final {'iteration': 499, 'eval15': {'correct': 1, 'n': 15, 'accuracy': 0.06666666666666667, 'strict': 1}, 'train66': {'correct': 54, 'n': 66, 'accuracy': 0.8181818181818182, 'strict': 54}}
+  done in 750.8s
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\evaluate_split.py --checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217\model_grpo_split.pt --label grpo_strict_seed20261217 --out C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217\eval_grpo.json --out-generations C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217\eval_generations.jsonl --device cuda
+[GRPO strict_seed20261218] it=499 loss=+0.0227 reward=0.832 rollout_acc=0.832 strict=0.832 toks=1.5 elapsed=749.0s
+[GRPO strict_seed20261218] done in 749.1s -> C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218\model_grpo_split.pt | final {'iteration': 499, 'eval15': {'correct': 3, 'n': 15, 'accuracy': 0.2, 'strict': 3}, 'train66': {'correct': 59, 'n': 66, 'accuracy': 0.8939393939393939, 'strict': 59}}
+[grpo_strict_seed20261217] train66: greedy=54/66 (81.8%) sampled=81.5%±0.7% strict_g=81.8% eos_g=100.0% loss=0.503 (1.4s)
+[grpo_strict_seed20261217] eval15: greedy=1/15 (6.7%) sampled=16.0%±10.1% strict_g=6.7% eos_g=100.0% loss=2.131 (1.8s)
+saved C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217\eval_grpo.json and C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261217\eval_generations.jsonl (1.8s)
+  done in 754.7s
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\evaluate_split.py --checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218\model_grpo_split.pt --label grpo_strict_seed20261218 --out C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218\eval_grpo.json --out-generations C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218\eval_generations.jsonl --device cuda
+  done in 4.2s
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\train_gen.py --mode grpo --group extension --run-id format_only_seed20261217 --seed 20261217 --device cuda --reward format_only --sft-checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\main\seed20261217_sft\model_sft_split.pt
+[grpo_strict_seed20261218] train66: greedy=59/66 (89.4%) sampled=89.4%±0.0% strict_g=89.4% eos_g=100.0% loss=0.376 (1.3s)
+[grpo_strict_seed20261218] eval15: greedy=3/15 (20.0%) sampled=14.7%±5.6% strict_g=20.0% eos_g=100.0% loss=2.296 (1.7s)
+saved C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218\eval_grpo.json and C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\strict_seed20261218\eval_generations.jsonl (1.8s)
+  done in 4.3s
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\train_gen.py --mode grpo --group extension --run-id format_only_seed20261218 --seed 20261218 --device cuda --reward format_only --sft-checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\main\seed20261218_sft\model_sft_split.pt
+[GRPO] run_dir=C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217 device=cuda seed=20261217 reward=format_only group=8 temp=1.0 iters=500
+[GRPO format_only_seed20261217] it=  0 loss=-0.0032 reward=0.996 rollout_acc=0.328 strict=0.328 toks=1.5 elapsed=1.2s
+[GRPO] run_dir=C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218 device=cuda seed=20261218 reward=format_only group=8 temp=1.0 iters=500
+[GRPO format_only_seed20261218] it=  0 loss=+0.0000 reward=1.000 rollout_acc=0.613 strict=0.609 toks=1.3 elapsed=1.2s
+[GRPO format_only_seed20261217] it= 25 loss=-0.0032 reward=0.996 rollout_acc=0.402 strict=0.402 toks=1.5 elapsed=20.3s
+[GRPO format_only_seed20261218] it= 25 loss=+0.0000 reward=1.000 rollout_acc=0.551 strict=0.551 toks=1.5 elapsed=22.3s
+[GRPO format_only_seed20261217] it= 50 loss=+0.0000 reward=1.000 rollout_acc=0.438 strict=0.438 toks=2.0 elapsed=41.5s
+[GRPO format_only_seed20261218] it= 50 loss=+0.0000 reward=1.000 rollout_acc=0.562 strict=0.562 toks=1.5 elapsed=43.5s
+[GRPO format_only_seed20261217] it= 75 loss=+0.0000 reward=1.000 rollout_acc=0.414 strict=0.414 toks=1.4 elapsed=64.1s
+[GRPO format_only_seed20261218] it= 75 loss=+0.0000 reward=1.000 rollout_acc=0.551 strict=0.551 toks=1.4 elapsed=66.1s
+[GRPO format_only_seed20261217] it=100 loss=+0.0000 reward=1.000 rollout_acc=0.465 strict=0.465 toks=1.5 elapsed=86.0s
+[GRPO format_only_seed20261218] it=100 loss=+0.0000 reward=1.000 rollout_acc=0.578 strict=0.574 toks=1.6 elapsed=88.7s
+[GRPO format_only_seed20261217] it=125 loss=+0.0000 reward=1.000 rollout_acc=0.250 strict=0.250 toks=1.9 elapsed=107.6s
+[GRPO format_only_seed20261218] it=125 loss=+0.0000 reward=1.000 rollout_acc=0.375 strict=0.375 toks=1.5 elapsed=110.6s
+[GRPO format_only_seed20261217] it=150 loss=+0.0000 reward=1.000 rollout_acc=0.312 strict=0.312 toks=1.4 elapsed=130.2s
+[GRPO format_only_seed20261218] it=150 loss=+0.0000 reward=1.000 rollout_acc=0.574 strict=0.574 toks=1.4 elapsed=132.6s
+[GRPO format_only_seed20261217] it=175 loss=+0.0000 reward=1.000 rollout_acc=0.434 strict=0.434 toks=1.4 elapsed=152.5s
+[GRPO format_only_seed20261218] it=175 loss=+0.0000 reward=1.000 rollout_acc=0.559 strict=0.559 toks=1.5 elapsed=154.6s
+[GRPO format_only_seed20261217] it=200 loss=+0.0000 reward=1.000 rollout_acc=0.250 strict=0.250 toks=1.6 elapsed=173.3s
+[GRPO format_only_seed20261218] it=200 loss=+0.0000 reward=1.000 rollout_acc=0.375 strict=0.375 toks=1.5 elapsed=175.5s
+[GRPO format_only_seed20261217] it=225 loss=+0.0000 reward=1.000 rollout_acc=0.301 strict=0.301 toks=1.4 elapsed=195.7s
+[GRPO format_only_seed20261218] it=225 loss=+0.0000 reward=1.000 rollout_acc=0.516 strict=0.516 toks=1.4 elapsed=197.7s
+[GRPO format_only_seed20261217] it=250 loss=+0.0000 reward=1.000 rollout_acc=0.395 strict=0.395 toks=1.5 elapsed=217.5s
+[GRPO format_only_seed20261218] it=250 loss=+0.0000 reward=1.000 rollout_acc=0.555 strict=0.555 toks=1.5 elapsed=219.5s
+[GRPO format_only_seed20261217] it=275 loss=+0.0000 reward=1.000 rollout_acc=0.312 strict=0.312 toks=1.7 elapsed=239.3s
+[GRPO format_only_seed20261218] it=275 loss=+0.0000 reward=1.000 rollout_acc=0.062 strict=0.062 toks=1.5 elapsed=241.1s
+[GRPO format_only_seed20261217] it=300 loss=+0.0000 reward=1.000 rollout_acc=0.336 strict=0.336 toks=1.4 elapsed=262.0s
+[GRPO format_only_seed20261218] it=300 loss=+0.0000 reward=1.000 rollout_acc=0.531 strict=0.531 toks=1.4 elapsed=263.5s
+[GRPO format_only_seed20261217] it=325 loss=+0.0000 reward=1.000 rollout_acc=0.391 strict=0.391 toks=1.5 elapsed=284.9s
+[GRPO format_only_seed20261218] it=325 loss=+0.0000 reward=1.000 rollout_acc=0.566 strict=0.566 toks=1.5 elapsed=286.6s
+[GRPO format_only_seed20261217] it=350 loss=+0.0000 reward=1.000 rollout_acc=0.125 strict=0.125 toks=1.6 elapsed=306.5s
+[GRPO format_only_seed20261218] it=350 loss=+0.0000 reward=1.000 rollout_acc=0.562 strict=0.562 toks=1.5 elapsed=307.7s
+[GRPO format_only_seed20261217] it=375 loss=+0.0000 reward=1.000 rollout_acc=0.328 strict=0.328 toks=1.4 elapsed=328.7s
+[GRPO format_only_seed20261218] it=375 loss=+0.0000 reward=1.000 rollout_acc=0.531 strict=0.531 toks=1.4 elapsed=329.8s
+[GRPO format_only_seed20261217] it=400 loss=+0.0000 reward=1.000 rollout_acc=0.445 strict=0.445 toks=1.5 elapsed=350.6s
+[GRPO format_only_seed20261218] it=400 loss=+0.0000 reward=1.000 rollout_acc=0.395 strict=0.395 toks=1.5 elapsed=351.6s
+[GRPO format_only_seed20261217] it=425 loss=+0.0000 reward=1.000 rollout_acc=0.125 strict=0.125 toks=1.6 elapsed=371.9s
+[GRPO format_only_seed20261218] it=425 loss=+0.0000 reward=1.000 rollout_acc=0.125 strict=0.125 toks=1.5 elapsed=372.7s
+[GRPO format_only_seed20261217] it=450 loss=+0.0000 reward=1.000 rollout_acc=0.266 strict=0.266 toks=1.3 elapsed=393.7s
+[GRPO format_only_seed20261218] it=450 loss=+0.0000 reward=1.000 rollout_acc=0.438 strict=0.438 toks=1.4 elapsed=394.8s
+[GRPO format_only_seed20261217] it=475 loss=+0.0000 reward=1.000 rollout_acc=0.348 strict=0.344 toks=1.5 elapsed=428.6s
+[GRPO format_only_seed20261218] it=475 loss=+0.0000 reward=1.000 rollout_acc=0.332 strict=0.332 toks=1.4 elapsed=433.0s
+[GRPO format_only_seed20261217] it=499 loss=+0.0000 reward=1.000 rollout_acc=0.359 strict=0.359 toks=1.5 elapsed=465.0s
+[GRPO format_only_seed20261217] done in 465.2s -> C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217\model_grpo_split.pt | final {'iteration': 499, 'eval15': {'correct': 2, 'n': 15, 'accuracy': 0.13333333333333333, 'strict': 2}, 'train66': {'correct': 24, 'n': 66, 'accuracy': 0.36363636363636365, 'strict': 24}}
+  done in 470.5s
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\evaluate_split.py --checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217\model_grpo_split.pt --label grpo_format_only_seed20261217 --out C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217\eval_grpo.json --out-generations C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217\eval_generations.jsonl --device cuda
+[GRPO format_only_seed20261218] it=499 loss=+0.0000 reward=1.000 rollout_acc=0.340 strict=0.340 toks=1.4 elapsed=467.5s
+[grpo_format_only_seed20261217] train66: greedy=24/66 (36.4%) sampled=30.3%±4.3% strict_g=36.4% eos_g=100.0% loss=0.751 (2.6s)
+[grpo_format_only_seed20261217] eval15: greedy=2/15 (13.3%) sampled=13.3%±4.7% strict_g=13.3% eos_g=100.0% loss=1.291 (2.9s)
+saved C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217\eval_grpo.json and C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261217\eval_generations.jsonl (3.0s)
+[GRPO format_only_seed20261218] done in 467.6s -> C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218\model_grpo_split.pt | final {'iteration': 499, 'eval15': {'correct': 0, 'n': 15, 'accuracy': 0.0, 'strict': 0}, 'train66': {'correct': 27, 'n': 66, 'accuracy': 0.4090909090909091, 'strict': 27}}
+  done in 5.4s
+  done in 472.3s
+> C:\Users\MR678\venvs\dlfs6_cuda\Scripts\python.exe C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\src\evaluate_split.py --checkpoint C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218\model_grpo_split.pt --label grpo_format_only_seed20261218 --out C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218\eval_grpo.json --out-generations C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218\eval_generations.jsonl --device cuda
+[grpo_format_only_seed20261218] train66: greedy=27/66 (40.9%) sampled=28.5%±3.1% strict_g=40.9% eos_g=100.0% loss=1.560 (1.2s)
+[grpo_format_only_seed20261218] eval15: greedy=0/15 (0.0%) sampled=4.0%±3.7% strict_g=0.0% eos_g=100.0% loss=2.129 (1.6s)
+saved C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218\eval_grpo.json and C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\experiment2\results\extension\format_only_seed20261218\eval_generations.jsonl (1.6s)
+  done in 3.9s
+ALL DONE extension

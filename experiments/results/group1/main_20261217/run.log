@@ -1,0 +1,56 @@
+[setup] run_dir=C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\results\group1\main_20261217
+[setup] torch=2.9.1+cpu device=cpu git=c9b6e2ed531b08dd9f451a091a34e9645148e2e2
+[setup] TinyCodes tokens=2,677,398, SFT items=1092
+
+===== model=pretrain =====
+[pretrain] tinycodes loss: nll=0.4494 ppl=1.57 sd=0.064 (10458 windows, 118.4s)
+[pretrain] loss sft_all: pooled=4.0415 item_sd=2.147 (7.5s)
+[pretrain] loss addition_in81: pooled=9.0373 item_sd=1.865 (0.3s)
+[pretrain] loss addition_ood: pooled=8.2396 item_sd=0.721 (0.1s)
+[pretrain] loss code_in_output14: pooled=5.7662 item_sd=1.577 (0.1s)
+[pretrain] loss code_in_sampled60: pooled=2.6779 item_sd=2.001 (0.5s)
+[pretrain] loss code_template_ood: pooled=6.6214 item_sd=0.931 (0.0s)
+[pretrain] loss code_ood: pooled=1.9574 item_sd=0.724 (0.2s)
+[pretrain] generated addition_in81: 81 prompts x 6 runs (19.2s elapsed)
+[pretrain] generated addition_ood: 33 prompts x 6 runs (25.2s elapsed)
+[pretrain] generated code_in_output14: 14 prompts x 6 runs (30.6s elapsed)
+[pretrain] generated code_in_sampled60: 60 prompts x 6 runs (131.7s elapsed)
+[pretrain] generated code_template_ood: 6 prompts x 6 runs (133.3s elapsed)
+[pretrain] generated code_ood: 12 prompts x 6 runs (164.2s elapsed)
+[pretrain] DONE in 291.7s | add81 greedy=0/81 sampled=0.000±0.000 | addOOD greedy=1/33
+
+===== model=sft =====
+[sft] tinycodes loss: nll=1.6089 ppl=5.00 sd=0.286 (10458 windows, 119.3s)
+[sft] loss sft_all: pooled=0.0276 item_sd=0.197 (7.5s)
+[sft] loss addition_in81: pooled=0.4066 item_sd=0.279 (0.3s)
+[sft] loss addition_ood: pooled=3.1663 item_sd=1.501 (0.2s)
+[sft] loss code_in_output14: pooled=0.0010 item_sd=0.002 (0.1s)
+[sft] loss code_in_sampled60: pooled=0.0344 item_sd=0.215 (0.5s)
+[sft] loss code_template_ood: pooled=1.4151 item_sd=0.679 (0.0s)
+[sft] loss code_ood: pooled=2.0430 item_sd=0.882 (0.2s)
+[sft] generated addition_in81: 81 prompts x 6 runs (10.6s elapsed)
+[sft] generated addition_ood: 33 prompts x 6 runs (14.6s elapsed)
+[sft] generated code_in_output14: 14 prompts x 6 runs (17.8s elapsed)
+[sft] generated code_in_sampled60: 60 prompts x 6 runs (52.4s elapsed)
+[sft] generated code_template_ood: 6 prompts x 6 runs (53.9s elapsed)
+[sft] generated code_ood: 12 prompts x 6 runs (68.6s elapsed)
+[sft] DONE in 197.0s | add81 greedy=44/81 sampled=0.494±0.057 | addOOD greedy=0/33
+
+===== model=grpo =====
+[grpo] tinycodes loss: nll=1.6455 ppl=5.18 sd=0.288 (10458 windows, 117.3s)
+[grpo] loss sft_all: pooled=0.0282 item_sd=0.319 (7.4s)
+[grpo] loss addition_in81: pooled=0.4589 item_sd=0.963 (0.3s)
+[grpo] loss addition_ood: pooled=5.4033 item_sd=1.930 (0.2s)
+[grpo] loss code_in_output14: pooled=0.0010 item_sd=0.002 (0.1s)
+[grpo] loss code_in_sampled60: pooled=0.0343 item_sd=0.215 (0.4s)
+[grpo] loss code_template_ood: pooled=1.5621 item_sd=0.533 (0.0s)
+[grpo] loss code_ood: pooled=2.0739 item_sd=0.905 (0.2s)
+[grpo] generated addition_in81: 81 prompts x 6 runs (10.1s elapsed)
+[grpo] generated addition_ood: 33 prompts x 6 runs (14.7s elapsed)
+[grpo] generated code_in_output14: 14 prompts x 6 runs (17.7s elapsed)
+[grpo] generated code_in_sampled60: 60 prompts x 6 runs (51.1s elapsed)
+[grpo] generated code_template_ood: 6 prompts x 6 runs (52.4s elapsed)
+[grpo] generated code_ood: 12 prompts x 6 runs (66.6s elapsed)
+[grpo] DONE in 192.9s | add81 greedy=67/81 sampled=0.830±0.006 | addOOD greedy=0/33
+
+[done] metrics -> C:\Users\MR678\Box\csmk26006\20_大学院講義\40_ソフトウェア工学後期\新しいフォルダー\deep-learning-from-scratch-6\experiments\results\group1\main_20261217\metrics.json

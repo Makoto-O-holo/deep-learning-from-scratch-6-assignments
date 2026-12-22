@@ -1,0 +1,62 @@
+[
+  {
+    "id": "code_tpl_ood_jazz",
+    "set": "code_template_ood",
+    "category": "ood_template",
+    "instruction": "output jazz",
+    "target_word": "jazz",
+    "reference_response": "print('jazz')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_tpl_ood_quince",
+    "set": "code_template_ood",
+    "category": "ood_template",
+    "instruction": "output quince",
+    "target_word": "quince",
+    "reference_response": "print('quince')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_tpl_ood_quartz",
+    "set": "code_template_ood",
+    "category": "ood_template",
+    "instruction": "output quartz",
+    "target_word": "quartz",
+    "reference_response": "print('quartz')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_tpl_ood_cobalt",
+    "set": "code_template_ood",
+    "category": "ood_template",
+    "instruction": "output cobalt",
+    "target_word": "cobalt",
+    "reference_response": "print('cobalt')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_tpl_ood_onyx",
+    "set": "code_template_ood",
+    "category": "ood_template",
+    "instruction": "output onyx",
+    "target_word": "onyx",
+    "reference_response": "print('onyx')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_tpl_ood_velvet",
+    "set": "code_template_ood",
+    "category": "ood_template",
+    "instruction": "output velvet",
+    "target_word": "velvet",
+    "reference_response": "print('velvet')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  }
+]

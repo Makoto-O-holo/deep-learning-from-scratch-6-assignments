@@ -1,0 +1,10 @@
+{
+  "task": "sft",
+  "seed": 20261219,
+  "iters": 500,
+  "elapsed_sec": 28.499916076660156,
+  "first_loss": 4.260992527008057,
+  "last50_mean_loss": 0.07786057636141777,
+  "checkpoint": "experiments\\experiment2\\results\\main\\seed20261219_sft\\model_sft_split.pt",
+  "checkpoint_sha256": "9446c55f0d7301815658787ef0bbfaedadf0c48d1f4ab54586b657ce9bc8c866"
+}

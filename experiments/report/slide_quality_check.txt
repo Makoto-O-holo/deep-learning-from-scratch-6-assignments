@@ -1,0 +1,38 @@
+theme fonts: {'Noto Sans JP Static': 4}
+master background white: True
+masters: 1, layouts: 11, slides: 23
+layouts: ['表紙', '見出し＋本文', '章扉・結論', '2カラム', '3カラム比較', '見出し＋図解', '予備レイアウト1', '予備レイアウト2', '予備レイアウト3', '予備レイアウト4', '予備レイアウト5']
+  [unused default] 予備レイアウト1
+  [unused default] 予備レイアウト2
+  [unused default] 予備レイアウト3
+  [unused default] 予備レイアウト4
+  [unused default] 予備レイアウト5
+slide layouts used: {'表紙': 1, '章扉・結論': 2, '見出し＋図解': 20}
+slide  1: layout=表紙 chars= 205 min_pt=18.0 max_pt=44.0 runs=  6 inherited= 1 bullets=0 notes_chars= 366 terms= 4
+slide  2: layout=章扉・結論 chars= 191 min_pt=18.0 max_pt=50.0 runs= 10 inherited= 3 bullets=0 notes_chars= 385 terms= 3
+slide  3: layout=見出し＋図解 chars= 159 min_pt=20.0 max_pt=32.0 runs= 12 inherited= 2 bullets=0 notes_chars= 461 terms= 4
+slide  4: layout=見出し＋図解 chars= 137 min_pt=20.0 max_pt=54.0 runs= 12 inherited= 2 bullets=0 notes_chars= 359 terms= 4
+slide  5: layout=見出し＋図解 chars= 324 min_pt=19.0 max_pt=32.0 runs= 25 inherited= 2 bullets=0 notes_chars= 709 terms= 7
+slide  6: layout=見出し＋図解 chars= 185 min_pt=20.0 max_pt=32.0 runs= 12 inherited= 2 bullets=0 notes_chars= 592 terms= 4
+slide  7: layout=見出し＋図解 chars= 173 min_pt=20.0 max_pt=32.0 runs= 12 inherited= 2 bullets=0 notes_chars= 669 terms= 4
+slide  8: layout=見出し＋図解 chars= 170 min_pt=20.0 max_pt=42.0 runs= 19 inherited= 2 bullets=0 notes_chars= 413 terms= 4
+slide  9: layout=見出し＋図解 chars= 239 min_pt=19.0 max_pt=46.0 runs= 15 inherited= 2 bullets=0 notes_chars= 565 terms= 4
+slide 10: layout=見出し＋図解 chars= 300 min_pt=19.0 max_pt=36.0 runs= 21 inherited= 2 bullets=0 notes_chars= 595 terms= 4
+slide 11: layout=見出し＋図解 chars= 183 min_pt=19.0 max_pt=32.0 runs= 13 inherited= 2 bullets=0 notes_chars= 385 terms= 3
+slide 12: layout=見出し＋図解 chars= 236 min_pt=20.0 max_pt=96.0 runs= 13 inherited= 2 bullets=0 notes_chars= 405 terms= 4
+slide 13: layout=見出し＋図解 chars=  92 min_pt=18.0 max_pt=46.0 runs=  9 inherited= 2 bullets=0 notes_chars= 404 terms= 3
+slide 14: layout=見出し＋図解 chars= 110 min_pt=18.0 max_pt=32.0 runs=  7 inherited= 2 bullets=0 notes_chars= 346 terms= 3
+slide 15: layout=見出し＋図解 chars= 190 min_pt=20.0 max_pt=78.0 runs= 15 inherited= 2 bullets=0 notes_chars= 402 terms= 3
+slide 16: layout=見出し＋図解 chars= 212 min_pt=20.0 max_pt=112.0 runs=  9 inherited= 2 bullets=0 notes_chars= 368 terms= 3
+slide 17: layout=見出し＋図解 chars= 104 min_pt=20.0 max_pt=40.0 runs=  8 inherited= 2 bullets=0 notes_chars= 351 terms= 3
+slide 18: layout=見出し＋図解 chars= 122 min_pt=20.0 max_pt=32.0 runs=  7 inherited= 2 bullets=0 notes_chars= 373 terms= 3
+slide 19: layout=見出し＋図解 chars= 126 min_pt=18.0 max_pt=33.0 runs=  7 inherited= 2 bullets=0 notes_chars= 353 terms= 3
+slide 20: layout=見出し＋図解 chars= 159 min_pt=20.0 max_pt=32.0 runs= 15 inherited= 2 bullets=0 notes_chars= 333 terms= 3
+slide 21: layout=章扉・結論 chars=  90 min_pt=20.0 max_pt=42.0 runs=  6 inherited= 3 bullets=0 notes_chars= 299 terms= 2
+slide 22: layout=見出し＋図解 chars= 141 min_pt=20.0 max_pt=32.0 runs=  6 inherited= 2 bullets=0 notes_chars= 349 terms= 3
+slide 23: layout=見出し＋図解 chars= 359 min_pt=19.0 max_pt=32.0 runs= 18 inherited= 2 bullets=0 notes_chars= 413 terms= 3
+
+notes: 23 slides, total_chars=9895, total_terms=81
+
+--- problems ---
+none

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "code_ood_01_kebab_to_snake",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function kebab_to_snake(s) that converts a kebab-case string to snake_case",
+    "target_identifier": "kebab_to_snake",
+    "reference_response": "def kebab_to_snake(s):\n    return s.replace('-', '_')",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_02_rhombus_area",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function rhombus_area(d1, d2) that returns the area of a rhombus using its diagonals",
+    "target_identifier": "rhombus_area",
+    "reference_response": "def rhombus_area(d1, d2):\n    return d1 * d2 / 2",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_03_parallelogram_area",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function parallelogram_area(base, height) that calculates the area of a parallelogram",
+    "target_identifier": "parallelogram_area",
+    "reference_response": "def parallelogram_area(base, height):\n    return base * height",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_04_isosceles_area",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function isosceles_area(base, height) that computes the area of an isosceles triangle",
+    "target_identifier": "isosceles_area",
+    "reference_response": "def isosceles_area(base, height):\n    return base * height / 2",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_05_dodecagon_area",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function dodecagon_area(side) that computes the area of a regular twelve-sided polygon",
+    "target_identifier": "dodecagon_area",
+    "reference_response": "import math\n\ndef dodecagon_area(side):\n    return 3 * (2 + math.sqrt(3)) * side ** 2",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_06_ellipsoid_volume",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function ellipsoid_volume(a, b, c) that computes the volume of an ellipsoid with semi-axes a, b and c",
+    "target_identifier": "ellipsoid_volume",
+    "reference_response": "import math\n\ndef ellipsoid_volume(a, b, c):\n    return 4 / 3 * math.pi * a * b * c",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_07_median_of_three",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function median_of_three(a, b, c) that returns the middle value of three numbers",
+    "target_identifier": "median_of_three",
+    "reference_response": "def median_of_three(a, b, c):\n    return sorted([a, b, c])[1]",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_08_flatten_nested",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function flatten_nested(lst) that flattens arbitrarily nested lists into one flat list",
+    "target_identifier": "flatten_nested",
+    "reference_response": "def flatten_nested(lst):\n    result = []\n    for item in lst:\n        if isinstance(item, list):\n            result.extend(flatten_nested(item))\n        else:\n            result.append(item)\n    return result",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_09_run_length_encode",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function run_length_encode(text) that compresses consecutive repeated characters into (character, count) tuples",
+    "target_identifier": "run_length_encode",
+    "reference_response": "def run_length_encode(text):\n    if not text:\n        return []\n    result = []\n    count = 1\n    for i in range(1, len(text)):\n        if text[i] == text[i - 1]:\n            count += 1\n        else:\n            result.append((text[i - 1], count))\n            count = 1\n    result.append((text[-1], count))\n    return result",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_10_collatz_steps",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function collatz_steps(n) that counts how many Collatz steps are needed to reach 1",
+    "target_identifier": "collatz_steps",
+    "reference_response": "def collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n //= 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_11_camel_to_snake",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function camel_to_snake(s) that converts a camelCase string to snake_case",
+    "target_identifier": "camel_to_snake",
+    "reference_response": "import re\n\ndef camel_to_snake(s):\n    return re.sub(r'(?<!^)(?=[A-Z])', '_', s).lower()",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  },
+  {
+    "id": "code_ood_12_dedupe_preserve_order",
+    "set": "code_ood",
+    "category": "ood_function",
+    "instruction": "write a function dedupe_preserve_order(items) that removes duplicates while keeping the first occurrence order",
+    "target_identifier": "dedupe_preserve_order",
+    "reference_response": "def dedupe_preserve_order(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result",
+    "in_training_sft": false,
+    "in_training_grpo": false
+  }
+]

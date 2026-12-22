@@ -1,0 +1,2473 @@
+{
+  "pretrain": {
+    "addition_in81": {
+      "greedy_wrong": [
+        {
+          "instruction": "1+1=",
+          "response": "",
+          "pred": null,
+          "answer": 2
+        },
+        {
+          "instruction": "1+2=",
+          "response": "",
+          "pred": null,
+          "answer": 3
+        },
+        {
+          "instruction": "1+3=",
+          "response": "",
+          "pred": null,
+          "answer": 4
+        },
+        {
+          "instruction": "1+4=",
+          "response": "",
+          "pred": null,
+          "answer": 5
+        },
+        {
+          "instruction": "1+5=",
+          "response": "",
+          "pred": null,
+          "answer": 6
+        },
+        {
+          "instruction": "1+6=",
+          "response": "# Username: John\n",
+          "pred": null,
+          "answer": 7
+        },
+        {
+          "instruction": "1+7=",
+          "response": "",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "1+8=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "1+9=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "2+1=",
+          "response": "",
+          "pred": null,
+          "answer": 3
+        },
+        {
+          "instruction": "2+2=",
+          "response": "",
+          "pred": null,
+          "answer": 4
+        },
+        {
+          "instruction": "2+3=",
+          "response": "",
+          "pred": null,
+          "answer": 5
+        },
+        {
+          "instruction": "2+4=",
+          "response": "",
+          "pred": null,
+          "answer": 6
+        },
+        {
+          "instruction": "2+5=",
+          "response": "",
+          "pred": null,
+          "answer": 7
+        },
+        {
+          "instruction": "2+6=",
+          "response": "# Username: John\n",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "2+7=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "2+8=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "2+9=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "3+1=",
+          "response": "",
+          "pred": null,
+          "answer": 4
+        },
+        {
+          "instruction": "3+2=",
+          "response": "",
+          "pred": null,
+          "answer": 5
+        },
+        {
+          "instruction": "3+3=",
+          "response": "",
+          "pred": null,
+          "answer": 6
+        },
+        {
+          "instruction": "3+4=",
+          "response": "",
+          "pred": null,
+          "answer": 7
+        },
+        {
+          "instruction": "3+5=",
+          "response": "",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "3+6=",
+          "response": "# to:\n# to:\n# to: process 10\n",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "3+7=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "3+8=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "3+9=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "4+1=",
+          "response": "",
+          "pred": null,
+          "answer": 5
+        },
+        {
+          "instruction": "4+2=",
+          "response": "",
+          "pred": null,
+          "answer": 6
+        },
+        {
+          "instruction": "4+3=",
+          "response": "",
+          "pred": null,
+          "answer": 7
+        },
+        {
+          "instruction": "4+4=",
+          "response": "",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "4+5=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "4+6=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "4+7=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "4+8=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "4+9=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "5+1=",
+          "response": "",
+          "pred": null,
+          "answer": 6
+        },
+        {
+          "instruction": "5+2=",
+          "response": "",
+          "pred": null,
+          "answer": 7
+        },
+        {
+          "instruction": "5+3=",
+          "response": "",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "5+4=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "5+5=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "5+6=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "5+7=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "5+8=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "5+9=",
+          "response": "",
+          "pred": null,
+          "answer": 14
+        },
+        {
+          "instruction": "6+1=",
+          "response": "# Username: John\n",
+          "pred": null,
+          "answer": 7
+        },
+        {
+          "instruction": "6+2=",
+          "response": "",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "6+3=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "6+4=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "6+5=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "6+6=",
+          "response": "# to:\n# to: 108\n# F: 11\n",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "6+7=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "6+8=",
+          "response": "# to:\n# to:\n# to: process 10\n#",
+          "pred": 10,
+          "answer": 14
+        },
+        {
+          "instruction": "6+9=",
+          "response": "",
+          "pred": null,
+          "answer": 15
+        },
+        {
+          "instruction": "7+1=",
+          "response": "",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "7+2=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "7+3=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "7+4=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "7+5=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "7+6=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "7+7=",
+          "response": "",
+          "pred": null,
+          "answer": 14
+        },
+        {
+          "instruction": "7+8=",
+          "response": "",
+          "pred": null,
+          "answer": 15
+        },
+        {
+          "instruction": "7+9=",
+          "response": "",
+          "pred": null,
+          "answer": 16
+        },
+        {
+          "instruction": "8+1=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "8+2=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "8+3=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "8+4=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "8+5=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "8+6=",
+          "response": "# to:\n# to:\n# to: process 10\n#",
+          "pred": 10,
+          "answer": 14
+        },
+        {
+          "instruction": "8+7=",
+          "response": "",
+          "pred": null,
+          "answer": 15
+        },
+        {
+          "instruction": "8+8=",
+          "response": "",
+          "pred": null,
+          "answer": 16
+        },
+        {
+          "instruction": "8+9=",
+          "response": "",
+          "pred": null,
+          "answer": 17
+        },
+        {
+          "instruction": "9+1=",
+          "response": "",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "9+2=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "9+3=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "9+4=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "9+5=",
+          "response": "",
+          "pred": null,
+          "answer": 14
+        },
+        {
+          "instruction": "9+6=",
+          "response": "# to:\n# to:\n# to: process\n#\n",
+          "pred": null,
+          "answer": 15
+        },
+        {
+          "instruction": "9+7=",
+          "response": "",
+          "pred": null,
+          "answer": 16
+        },
+        {
+          "instruction": "9+8=",
+          "response": "",
+          "pred": null,
+          "answer": 17
+        },
+        {
+          "instruction": "9+9=",
+          "response": "",
+          "pred": null,
+          "answer": 18
+        }
+      ],
+      "greedy_correct_examples": [],
+      "sampled_wrong_examples": [
+        {
+          "instruction": "1+1=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 2
+        },
+        {
+          "instruction": "1+2=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 3
+        },
+        {
+          "instruction": "1+3=",
+          "response": "mkdir '''s define the range of hyperpa",
+          "pred": null,
+          "answer": 4
+        },
+        {
+          "instruction": "1+4=",
+          "response": "# comm this: 108\n",
+          "pred": 108,
+          "answer": 5
+        },
+        {
+          "instruction": "1+5=",
+          "response": "mid: this\n",
+          "pred": null,
+          "answer": 6
+        },
+        {
+          "instruction": "1+6=",
+          "response": "# comm this: 108\n",
+          "pred": 108,
+          "answer": 7
+        },
+        {
+          "instruction": "1+7=",
+          "response": "mkdir '''\n",
+          "pred": null,
+          "answer": 8
+        },
+        {
+          "instruction": "1+8=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "1+9=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 10
+        },
+        {
+          "instruction": "2+1=",
+          "response": "mkdir '''s define the range of hyperpa",
+          "pred": null,
+          "answer": 3
+        }
+      ],
+      "response_kind_counts_greedy": {
+        "empty": 73,
+        "int_only": 0,
+        "has_int_other_text": 4,
+        "no_int": 4,
+        "hit_max": 4
+      },
+      "response_kind_counts_sampled0": {
+        "empty": 7,
+        "int_only": 0,
+        "has_int_other_text": 19,
+        "no_int": 55,
+        "hit_max": 27
+      }
+    },
+    "addition_ood": {
+      "greedy_wrong": [
+        {
+          "instruction": "0+0=",
+          "response": "# Username: John Doe\n",
+          "pred": null,
+          "answer": 0
+        },
+        {
+          "instruction": "0+9=",
+          "response": "# Username: John Doe\n",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "1+0=",
+          "response": "",
+          "pred": null,
+          "answer": 1
+        },
+        {
+          "instruction": "9+0=",
+          "response": "",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "10+1=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "10+2=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "10+3=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "10+4=",
+          "response": "",
+          "pred": null,
+          "answer": 14
+        },
+        {
+          "instruction": "10+5=",
+          "response": "",
+          "pred": null,
+          "answer": 15
+        },
+        {
+          "instruction": "10+6=",
+          "response": "",
+          "pred": null,
+          "answer": 16
+        },
+        {
+          "instruction": "10+7=",
+          "response": "",
+          "pred": null,
+          "answer": 17
+        },
+        {
+          "instruction": "10+8=",
+          "response": "",
+          "pred": null,
+          "answer": 18
+        },
+        {
+          "instruction": "10+9=",
+          "response": "",
+          "pred": null,
+          "answer": 19
+        },
+        {
+          "instruction": "1+10=",
+          "response": "",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "2+10=",
+          "response": "",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "3+10=",
+          "response": "",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "4+10=",
+          "response": "",
+          "pred": null,
+          "answer": 14
+        },
+        {
+          "instruction": "5+10=",
+          "response": "",
+          "pred": null,
+          "answer": 15
+        },
+        {
+          "instruction": "6+10=",
+          "response": "",
+          "pred": null,
+          "answer": 16
+        },
+        {
+          "instruction": "7+10=",
+          "response": "",
+          "pred": null,
+          "answer": 17
+        },
+        {
+          "instruction": "8+10=",
+          "response": "",
+          "pred": null,
+          "answer": 18
+        },
+        {
+          "instruction": "9+10=",
+          "response": "",
+          "pred": null,
+          "answer": 19
+        },
+        {
+          "instruction": "10+10=",
+          "response": "",
+          "pred": null,
+          "answer": 20
+        },
+        {
+          "instruction": "11+11=",
+          "response": "",
+          "pred": null,
+          "answer": 22
+        },
+        {
+          "instruction": "12+12=",
+          "response": "",
+          "pred": null,
+          "answer": 24
+        },
+        {
+          "instruction": "19+19=",
+          "response": "",
+          "pred": null,
+          "answer": 38
+        },
+        {
+          "instruction": "25+17=",
+          "response": "",
+          "pred": null,
+          "answer": 42
+        },
+        {
+          "instruction": "34+56=",
+          "response": "",
+          "pred": null,
+          "answer": 90
+        },
+        {
+          "instruction": "99+1=",
+          "response": "",
+          "pred": null,
+          "answer": 100
+        },
+        {
+          "instruction": "13+8=",
+          "response": "",
+          "pred": null,
+          "answer": 21
+        },
+        {
+          "instruction": "18+7=",
+          "response": "",
+          "pred": null,
+          "answer": 25
+        },
+        {
+          "instruction": "12+9=",
+          "response": "",
+          "pred": null,
+          "answer": 21
+        }
+      ],
+      "greedy_correct_examples": [
+        {
+          "instruction": "0+1=",
+          "response": "# Username: John\n1\n",
+          "answer": 1
+        }
+      ],
+      "sampled_wrong_examples": [
+        {
+          "instruction": "0+0=",
+          "response": "-Update\n",
+          "pred": null,
+          "answer": 0
+        },
+        {
+          "instruction": "0+1=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 1
+        },
+        {
+          "instruction": "0+9=",
+          "response": "#Updates:\n1.05/unique/",
+          "pred": 5,
+          "answer": 9
+        },
+        {
+          "instruction": "1+0=",
+          "response": "mkdir '''s definitions\n[stru",
+          "pred": null,
+          "answer": 1
+        },
+        {
+          "instruction": "9+0=",
+          "response": "mkdir '''s definitecture director",
+          "pred": null,
+          "answer": 9
+        },
+        {
+          "instruction": "10+1=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 11
+        },
+        {
+          "instruction": "10+2=",
+          "response": "mkdir '''s define the method\ndef search",
+          "pred": null,
+          "answer": 12
+        },
+        {
+          "instruction": "10+3=",
+          "response": "mkdir '''\n",
+          "pred": null,
+          "answer": 13
+        },
+        {
+          "instruction": "10+4=",
+          "response": "",
+          "pred": null,
+          "answer": 14
+        },
+        {
+          "instruction": "10+5=",
+          "response": "",
+          "pred": null,
+          "answer": 15
+        }
+      ],
+      "response_kind_counts_greedy": {
+        "empty": 30,
+        "int_only": 0,
+        "has_int_other_text": 1,
+        "no_int": 2,
+        "hit_max": 0
+      },
+      "response_kind_counts_sampled0": {
+        "empty": 14,
+        "int_only": 0,
+        "has_int_other_text": 3,
+        "no_int": 16,
+        "hit_max": 13
+      }
+    },
+    "code_in_output14": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "output info",
+          "response": "# Foxe\n"
+        }
+      ],
+      "greedy_invalid_examples": [
+        {
+          "instruction": "output welcome",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output python",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output hello",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output world",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output code",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output bye",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output name",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output start",
+          "response": "",
+          "empty": true
+        }
+      ],
+      "sampled_valid_rate_decode": {
+        "valid": 4,
+        "invalid_nonempty": 1,
+        "empty": 9,
+        "fenced": 0,
+        "hit_eos": 14,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 1,
+        "invalid_nonempty": 0,
+        "empty": 13,
+        "fenced": 0,
+        "hit_eos": 14,
+        "hit_max": 0
+      }
+    },
+    "code_in_sampled60": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "multiply six by four",
+          "response": "# multiply text\n"
+        },
+        {
+          "instruction": "set total to zero",
+          "response": "# to store the user's typings\ndef store_user_input():\n    user_input = input(\"User:\")\n    # Store user input\n    user_input = input(\"User:\")\n    # Update the user\n    user_input = input(\"User: \")\n\n    # Update the user\n    user_input = input(\"User: \")\n\n    # Update the user\n    user_input = input(\"User: \")\n\n    # Update the user\n    user_input.decode(user_input)\n\n   "
+        },
+        {
+          "instruction": "set variable x",
+          "response": "# Initialize variables\nx = np.array([1, 2, 3])\n\n# Set maximum value\nmax_value = max(x[max_value])\n\n# Print the maximum value\nprint(\"The maximum value is:\", max_value)\n"
+        }
+      ],
+      "greedy_invalid_examples": [
+        {
+          "instruction": "make variable y",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "add five and three",
+          "response": "def search_duration(target):\n\t# from list\n\ttarget = [('', 11), ('A', 2), ('B', 3)]\n\t# Sort two lists\n\tascending(target, list)\n\t# Sort two lists by times before and after they are printed\n\tascending(list1, list2)\n\treturn list(list1) - list2)\n\n# Driver code\nlist1 = [1, 2,",
+          "empty": false
+        },
+        {
+          "instruction": "create word list",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "define variable a",
+          "response": "define a function to compute the sum\ndef sum_dis(n):\n    # Initialize sum\n    sum = 0\n\n    # Iterate over each digit\n    for digit in n:\n        sum += int(digit)\n\n    # Return the sum\n    return sum\n\n# Driver code\nn = 123\nprint(\"Sum of digits of %d is %d\" % sum_digits(n))\n",
+          "empty": false
+        },
+        {
+          "instruction": "make score list",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "create variable y",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "generate data list",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "create variable x",
+          "response": "define a function to compute the sum\ndef sum_dis(x):\n    return x**2 + 2*x + 3\n\n# Using numpy's algorithm\ndef sum_dis(x):\n    return x + 2*x + 7\n\n# Using numpy's algorithm\ndef sum_dis(x):\n    return x + 2*y - 4\n\n# Using numpy's algorithm\ndef sum_dis(x):\n    return x + 2*y - 4\n",
+          "empty": false
+        }
+      ],
+      "sampled_valid_rate_decode": {
+        "valid": 14,
+        "invalid_nonempty": 43,
+        "empty": 3,
+        "fenced": 0,
+        "hit_eos": 47,
+        "hit_max": 13
+      },
+      "greedy_kinds": {
+        "valid": 23,
+        "invalid_nonempty": 17,
+        "empty": 20,
+        "fenced": 0,
+        "hit_eos": 45,
+        "hit_max": 15
+      }
+    },
+    "code_template_ood": {
+      "greedy_valid_examples": [],
+      "greedy_invalid_examples": [
+        {
+          "instruction": "output jazz",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output quince",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output quartz",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output cobalt",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output onyx",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "output velvet",
+          "response": "",
+          "empty": true
+        }
+      ],
+      "sampled_valid_rate_decode": {
+        "valid": 2,
+        "invalid_nonempty": 0,
+        "empty": 4,
+        "fenced": 0,
+        "hit_eos": 6,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 0,
+        "invalid_nonempty": 0,
+        "empty": 6,
+        "fenced": 0,
+        "hit_eos": 6,
+        "hit_max": 0
+      }
+    },
+    "code_ood": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "write a function kebab_to_snake(s) that converts a kebab-case string to snake_case",
+          "response": "class Employee:\n    def __init__(self, name, age, salary):\n        self.name = name\n        self.age = age\n        self.salary = salary\n\n    def get_name(self):\n        return self.name\n\n    def get_age(self):\n        return self.age\n\n    def get_salary(self):\n        return self.salary\n"
+        },
+        {
+          "instruction": "write a function rhombus_area(d1, d2) that returns the area of a rhombus using its diagonals",
+          "response": "# Roombin/Python/Python/$(n)\n"
+        },
+        {
+          "instruction": "write a function isosceles_area(base, height) that computes the area of an isosceles triangle",
+          "response": "# unscept:\n#define a function that takes a single shape of a single shapes\ndef shape(shape):\n # Calculate the area of the triangle\n area = shape(shape)\n # Sho the semi-perimeter\n area = pi * (shape[0] - shape[1]) ** 2\n # Sho the area of the triangle\n area = area\n"
+        }
+      ],
+      "greedy_invalid_examples": [
+        {
+          "instruction": "write a function parallelogram_area(base, height) that calculates the area of a parallelogram",
+          "response": "def perimeter(side1, side2, side3):\n    # calculate the semi-perimeter\n    s = (side1 + side2 + side3) / 2\n    # calculate the area\n    area = (s*(s-side1)*(s-side2)*(s-side3)) ** 0.5\n    return area\n\n# Driver code\nside1 = 4\nside2 = 4\nside3 = 5\n\nprint(\"The area of",
+          "empty": false
+        },
+        {
+          "instruction": "write a function dodecagon_area(side) that computes the area of a regular twelve-sided polygon",
+          "response": "",
+          "empty": true
+        },
+        {
+          "instruction": "write a function ellipsoid_volume(a, b, c) that computes the volume of an ellipsoid with semi-axes a, b and c",
+          "response": "def main():\n    s = (a + b + c) / 2\n    return s\n\n# Driver Code\na = 5\nb = 6\nc = 7\n\nprint(\"The volume of a side of\", a, b, c))\n",
+          "empty": false
+        },
+        {
+          "instruction": "write a function run_length_encode(text) that compresses consecutive repeated characters into (character, count) tuples",
+          "response": "",
+          "empty": true
+        }
+      ],
+      "sampled_valid_rate_decode": {
+        "valid": 4,
+        "invalid_nonempty": 8,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 9,
+        "hit_max": 3
+      },
+      "greedy_kinds": {
+        "valid": 8,
+        "invalid_nonempty": 2,
+        "empty": 2,
+        "fenced": 0,
+        "hit_eos": 10,
+        "hit_max": 2
+      }
+    }
+  },
+  "sft": {
+    "addition_in81": {
+      "greedy_wrong": [
+        {
+          "instruction": "1+6=",
+          "response": "4",
+          "pred": 4,
+          "answer": 7
+        },
+        {
+          "instruction": "1+8=",
+          "response": "10",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "2+2=",
+          "response": "3",
+          "pred": 3,
+          "answer": 4
+        },
+        {
+          "instruction": "2+3=",
+          "response": "4",
+          "pred": 4,
+          "answer": 5
+        },
+        {
+          "instruction": "2+5=",
+          "response": "6",
+          "pred": 6,
+          "answer": 7
+        },
+        {
+          "instruction": "2+7=",
+          "response": "10",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "3+2=",
+          "response": "4",
+          "pred": 4,
+          "answer": 5
+        },
+        {
+          "instruction": "3+4=",
+          "response": "8",
+          "pred": 8,
+          "answer": 7
+        },
+        {
+          "instruction": "3+6=",
+          "response": "8",
+          "pred": 8,
+          "answer": 9
+        },
+        {
+          "instruction": "3+9=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "4+3=",
+          "response": "8",
+          "pred": 8,
+          "answer": 7
+        },
+        {
+          "instruction": "4+4=",
+          "response": "10",
+          "pred": 10,
+          "answer": 8
+        },
+        {
+          "instruction": "4+7=",
+          "response": "12",
+          "pred": 12,
+          "answer": 11
+        },
+        {
+          "instruction": "4+9=",
+          "response": "12",
+          "pred": 12,
+          "answer": 13
+        },
+        {
+          "instruction": "5+4=",
+          "response": "10",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "5+5=",
+          "response": "11",
+          "pred": 11,
+          "answer": 10
+        },
+        {
+          "instruction": "5+8=",
+          "response": "12",
+          "pred": 12,
+          "answer": 13
+        },
+        {
+          "instruction": "5+9=",
+          "response": "12",
+          "pred": 12,
+          "answer": 14
+        },
+        {
+          "instruction": "6+1=",
+          "response": "8",
+          "pred": 8,
+          "answer": 7
+        },
+        {
+          "instruction": "6+3=",
+          "response": "8",
+          "pred": 8,
+          "answer": 9
+        },
+        {
+          "instruction": "6+6=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "6+8=",
+          "response": "13",
+          "pred": 13,
+          "answer": 14
+        },
+        {
+          "instruction": "6+9=",
+          "response": "13",
+          "pred": 13,
+          "answer": 15
+        },
+        {
+          "instruction": "7+1=",
+          "response": "9",
+          "pred": 9,
+          "answer": 8
+        },
+        {
+          "instruction": "7+2=",
+          "response": "10",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "7+3=",
+          "response": "11",
+          "pred": 11,
+          "answer": 10
+        },
+        {
+          "instruction": "7+4=",
+          "response": "12",
+          "pred": 12,
+          "answer": 11
+        },
+        {
+          "instruction": "7+8=",
+          "response": "16",
+          "pred": 16,
+          "answer": 15
+        },
+        {
+          "instruction": "8+2=",
+          "response": "11",
+          "pred": 11,
+          "answer": 10
+        },
+        {
+          "instruction": "8+3=",
+          "response": "12",
+          "pred": 12,
+          "answer": 11
+        },
+        {
+          "instruction": "8+6=",
+          "response": "13",
+          "pred": 13,
+          "answer": 14
+        },
+        {
+          "instruction": "8+7=",
+          "response": "16",
+          "pred": 16,
+          "answer": 15
+        },
+        {
+          "instruction": "8+9=",
+          "response": "16",
+          "pred": 16,
+          "answer": 17
+        },
+        {
+          "instruction": "9+4=",
+          "response": "12",
+          "pred": 12,
+          "answer": 13
+        },
+        {
+          "instruction": "9+5=",
+          "response": "13",
+          "pred": 13,
+          "answer": 14
+        },
+        {
+          "instruction": "9+6=",
+          "response": "14",
+          "pred": 14,
+          "answer": 15
+        },
+        {
+          "instruction": "9+8=",
+          "response": "16",
+          "pred": 16,
+          "answer": 17
+        }
+      ],
+      "greedy_correct_examples": [
+        {
+          "instruction": "1+1=",
+          "response": "2",
+          "answer": 2
+        },
+        {
+          "instruction": "1+2=",
+          "response": "3",
+          "answer": 3
+        },
+        {
+          "instruction": "1+3=",
+          "response": "4",
+          "answer": 4
+        }
+      ],
+      "sampled_wrong_examples": [
+        {
+          "instruction": "1+6=",
+          "response": "4",
+          "pred": 4,
+          "answer": 7
+        },
+        {
+          "instruction": "1+8=",
+          "response": "10",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "2+3=",
+          "response": "4",
+          "pred": 4,
+          "answer": 5
+        },
+        {
+          "instruction": "2+5=",
+          "response": "6",
+          "pred": 6,
+          "answer": 7
+        },
+        {
+          "instruction": "2+6=",
+          "response": "4",
+          "pred": 4,
+          "answer": 8
+        },
+        {
+          "instruction": "2+7=",
+          "response": "10",
+          "pred": 10,
+          "answer": 9
+        },
+        {
+          "instruction": "3+2=",
+          "response": "4",
+          "pred": 4,
+          "answer": 5
+        },
+        {
+          "instruction": "3+4=",
+          "response": "8",
+          "pred": 8,
+          "answer": 7
+        },
+        {
+          "instruction": "3+6=",
+          "response": "8",
+          "pred": 8,
+          "answer": 9
+        },
+        {
+          "instruction": "3+9=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        }
+      ],
+      "response_kind_counts_greedy": {
+        "empty": 0,
+        "int_only": 81,
+        "has_int_other_text": 0,
+        "no_int": 0,
+        "hit_max": 0
+      },
+      "response_kind_counts_sampled0": {
+        "empty": 0,
+        "int_only": 81,
+        "has_int_other_text": 0,
+        "no_int": 0,
+        "hit_max": 0
+      }
+    },
+    "addition_ood": {
+      "greedy_wrong": [
+        {
+          "instruction": "0+0=",
+          "response": "10",
+          "pred": 10,
+          "answer": 0
+        },
+        {
+          "instruction": "0+1=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "0+9=",
+          "response": "13",
+          "pred": 13,
+          "answer": 9
+        },
+        {
+          "instruction": "1+0=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "9+0=",
+          "response": "13",
+          "pred": 13,
+          "answer": 9
+        },
+        {
+          "instruction": "10+1=",
+          "response": "10",
+          "pred": 10,
+          "answer": 11
+        },
+        {
+          "instruction": "10+2=",
+          "response": "10",
+          "pred": 10,
+          "answer": 12
+        },
+        {
+          "instruction": "10+3=",
+          "response": "10",
+          "pred": 10,
+          "answer": 13
+        },
+        {
+          "instruction": "10+4=",
+          "response": "11",
+          "pred": 11,
+          "answer": 14
+        },
+        {
+          "instruction": "10+5=",
+          "response": "11",
+          "pred": 11,
+          "answer": 15
+        },
+        {
+          "instruction": "10+6=",
+          "response": "11",
+          "pred": 11,
+          "answer": 16
+        },
+        {
+          "instruction": "10+7=",
+          "response": "13",
+          "pred": 13,
+          "answer": 17
+        },
+        {
+          "instruction": "10+8=",
+          "response": "13",
+          "pred": 13,
+          "answer": 18
+        },
+        {
+          "instruction": "10+9=",
+          "response": "13",
+          "pred": 13,
+          "answer": 19
+        },
+        {
+          "instruction": "1+10=",
+          "response": "10",
+          "pred": 10,
+          "answer": 11
+        },
+        {
+          "instruction": "2+10=",
+          "response": "10",
+          "pred": 10,
+          "answer": 12
+        },
+        {
+          "instruction": "3+10=",
+          "response": "10",
+          "pred": 10,
+          "answer": 13
+        },
+        {
+          "instruction": "4+10=",
+          "response": "10",
+          "pred": 10,
+          "answer": 14
+        },
+        {
+          "instruction": "5+10=",
+          "response": "11",
+          "pred": 11,
+          "answer": 15
+        },
+        {
+          "instruction": "6+10=",
+          "response": "11",
+          "pred": 11,
+          "answer": 16
+        },
+        {
+          "instruction": "7+10=",
+          "response": "13",
+          "pred": 13,
+          "answer": 17
+        },
+        {
+          "instruction": "8+10=",
+          "response": "13",
+          "pred": 13,
+          "answer": 18
+        },
+        {
+          "instruction": "9+10=",
+          "response": "13",
+          "pred": 13,
+          "answer": 19
+        },
+        {
+          "instruction": "10+10=",
+          "response": "11",
+          "pred": 11,
+          "answer": 20
+        },
+        {
+          "instruction": "11+11=",
+          "response": "2",
+          "pred": 2,
+          "answer": 22
+        },
+        {
+          "instruction": "12+12=",
+          "response": "3",
+          "pred": 3,
+          "answer": 24
+        },
+        {
+          "instruction": "19+19=",
+          "response": "10",
+          "pred": 10,
+          "answer": 38
+        },
+        {
+          "instruction": "25+17=",
+          "response": "8",
+          "pred": 8,
+          "answer": 42
+        },
+        {
+          "instruction": "34+56=",
+          "response": "8",
+          "pred": 8,
+          "answer": 90
+        },
+        {
+          "instruction": "99+1=",
+          "response": "13",
+          "pred": 13,
+          "answer": 100
+        },
+        {
+          "instruction": "13+8=",
+          "response": "9",
+          "pred": 9,
+          "answer": 21
+        },
+        {
+          "instruction": "18+7=",
+          "response": "9",
+          "pred": 9,
+          "answer": 25
+        },
+        {
+          "instruction": "12+9=",
+          "response": "10",
+          "pred": 10,
+          "answer": 21
+        }
+      ],
+      "greedy_correct_examples": [],
+      "sampled_wrong_examples": [
+        {
+          "instruction": "0+0=",
+          "response": "10",
+          "pred": 10,
+          "answer": 0
+        },
+        {
+          "instruction": "0+1=",
+          "response": "10",
+          "pred": 10,
+          "answer": 1
+        },
+        {
+          "instruction": "0+9=",
+          "response": "13",
+          "pred": 13,
+          "answer": 9
+        },
+        {
+          "instruction": "1+0=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "9+0=",
+          "response": "13",
+          "pred": 13,
+          "answer": 9
+        },
+        {
+          "instruction": "10+1=",
+          "response": "10",
+          "pred": 10,
+          "answer": 11
+        },
+        {
+          "instruction": "10+2=",
+          "response": "10",
+          "pred": 10,
+          "answer": 12
+        },
+        {
+          "instruction": "10+3=",
+          "response": "10",
+          "pred": 10,
+          "answer": 13
+        },
+        {
+          "instruction": "10+4=",
+          "response": "10",
+          "pred": 10,
+          "answer": 14
+        },
+        {
+          "instruction": "10+5=",
+          "response": "11",
+          "pred": 11,
+          "answer": 15
+        }
+      ],
+      "response_kind_counts_greedy": {
+        "empty": 0,
+        "int_only": 33,
+        "has_int_other_text": 0,
+        "no_int": 0,
+        "hit_max": 0
+      },
+      "response_kind_counts_sampled0": {
+        "empty": 0,
+        "int_only": 33,
+        "has_int_other_text": 0,
+        "no_int": 0,
+        "hit_max": 0
+      }
+    },
+    "code_in_output14": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "output welcome",
+          "response": "print('welcome')"
+        },
+        {
+          "instruction": "output python",
+          "response": "print('python')"
+        },
+        {
+          "instruction": "output hello",
+          "response": "print('hello')"
+        }
+      ],
+      "greedy_invalid_examples": [],
+      "sampled_valid_rate_decode": {
+        "valid": 14,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 14,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 14,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 14,
+        "hit_max": 0
+      }
+    },
+    "code_in_sampled60": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "make variable y",
+          "response": "y = [1,2,3]"
+        },
+        {
+          "instruction": "add five and three",
+          "response": "result = 5 + 3"
+        },
+        {
+          "instruction": "multiply six by four",
+          "response": "result = 6 * 4"
+        }
+      ],
+      "greedy_invalid_examples": [],
+      "sampled_valid_rate_decode": {
+        "valid": 60,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 60,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 60,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 60,
+        "hit_max": 0
+      }
+    },
+    "code_template_ood": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "output jazz",
+          "response": "print('ze')"
+        },
+        {
+          "instruction": "output quince",
+          "response": "print('quality')"
+        },
+        {
+          "instruction": "output quartz",
+          "response": "print('quart')"
+        }
+      ],
+      "greedy_invalid_examples": [],
+      "sampled_valid_rate_decode": {
+        "valid": 6,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 6,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 6,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 6,
+        "hit_max": 0
+      }
+    },
+    "code_ood": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "write a function kebab_to_snake(s) that converts a kebab-case string to snake_case",
+          "response": "def factorial_iter(n):\n    result = 1\n    for i in range(1, n+1):\n        result *= i\n    return result"
+        },
+        {
+          "instruction": "write a function rhombus_area(d1, d2) that returns the area of a rhombus using its diagonals",
+          "response": "def area(s):\n    s = (s+ d1)*(s-c)\n    return s * area"
+        },
+        {
+          "instruction": "write a function parallelogram_area(base, height) that calculates the area of a parallelogram",
+          "response": "Area = 3.14  # performs sceeded."
+        }
+      ],
+      "greedy_invalid_examples": [
+        {
+          "instruction": "write a function isosceles_area(base, height) that computes the area of an isosceles triangle",
+          "response": "Area(1, base case). Use sorted() or maps.",
+          "empty": false
+        },
+        {
+          "instruction": "write a function dodecagon_area(side) that computes the area of a regular twelve-sided polygon",
+          "response": "What specifically is challenging.",
+          "empty": false
+        },
+        {
+          "instruction": "write a function ellipsoid_volume(a, b, c) that computes the volume of an ellipsoid with semi-axes a, b and c",
+          "response": "def roll_and(s):\n    return sum(1 for c in range(len(s))",
+          "empty": false
+        },
+        {
+          "instruction": "write a function run_length_encode(text) that compresses consecutive repeated characters into (character, count) tuples",
+          "response": "define_count(text: str) -> str:\n    count = 0\n    for char in text:\n        count += 1",
+          "empty": false
+        },
+        {
+          "instruction": "write a function camel_to_snake(s) that converts a camelCase string to snake_case",
+          "response": "Camel_to_snaked = assignment.",
+          "empty": false
+        }
+      ],
+      "sampled_valid_rate_decode": {
+        "valid": 7,
+        "invalid_nonempty": 5,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 12,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 7,
+        "invalid_nonempty": 5,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 12,
+        "hit_max": 0
+      }
+    }
+  },
+  "grpo": {
+    "addition_in81": {
+      "greedy_wrong": [
+        {
+          "instruction": "3+5=",
+          "response": "7",
+          "pred": 7,
+          "answer": 8
+        },
+        {
+          "instruction": "3+9=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "4+4=",
+          "response": "7",
+          "pred": 7,
+          "answer": 8
+        },
+        {
+          "instruction": "5+3=",
+          "response": "7",
+          "pred": 7,
+          "answer": 8
+        },
+        {
+          "instruction": "5+5=",
+          "response": "9",
+          "pred": 9,
+          "answer": 10
+        },
+        {
+          "instruction": "5+7=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "6+6=",
+          "response": "13",
+          "pred": 13,
+          "answer": 12
+        },
+        {
+          "instruction": "6+8=",
+          "response": "16",
+          "pred": 16,
+          "answer": 14
+        },
+        {
+          "instruction": "7+5=",
+          "response": "13",
+          "pred": 13,
+          "answer": 12
+        },
+        {
+          "instruction": "7+7=",
+          "response": "13",
+          "pred": 13,
+          "answer": 14
+        },
+        {
+          "instruction": "7+8=",
+          "response": "16",
+          "pred": 16,
+          "answer": 15
+        },
+        {
+          "instruction": "8+6=",
+          "response": "13",
+          "pred": 13,
+          "answer": 14
+        },
+        {
+          "instruction": "8+7=",
+          "response": "16",
+          "pred": 16,
+          "answer": 15
+        },
+        {
+          "instruction": "9+3=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        }
+      ],
+      "greedy_correct_examples": [
+        {
+          "instruction": "1+1=",
+          "response": "2",
+          "answer": 2
+        },
+        {
+          "instruction": "1+2=",
+          "response": "3",
+          "answer": 3
+        },
+        {
+          "instruction": "1+3=",
+          "response": "4",
+          "answer": 4
+        }
+      ],
+      "sampled_wrong_examples": [
+        {
+          "instruction": "3+5=",
+          "response": "7",
+          "pred": 7,
+          "answer": 8
+        },
+        {
+          "instruction": "3+9=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "4+4=",
+          "response": "7",
+          "pred": 7,
+          "answer": 8
+        },
+        {
+          "instruction": "5+3=",
+          "response": "7",
+          "pred": 7,
+          "answer": 8
+        },
+        {
+          "instruction": "5+5=",
+          "response": "9",
+          "pred": 9,
+          "answer": 10
+        },
+        {
+          "instruction": "5+7=",
+          "response": "11",
+          "pred": 11,
+          "answer": 12
+        },
+        {
+          "instruction": "6+6=",
+          "response": "13",
+          "pred": 13,
+          "answer": 12
+        },
+        {
+          "instruction": "6+8=",
+          "response": "16",
+          "pred": 16,
+          "answer": 14
+        },
+        {
+          "instruction": "7+5=",
+          "response": "13",
+          "pred": 13,
+          "answer": 12
+        },
+        {
+          "instruction": "7+7=",
+          "response": "13",
+          "pred": 13,
+          "answer": 14
+        }
+      ],
+      "response_kind_counts_greedy": {
+        "empty": 0,
+        "int_only": 81,
+        "has_int_other_text": 0,
+        "no_int": 0,
+        "hit_max": 0
+      },
+      "response_kind_counts_sampled0": {
+        "empty": 0,
+        "int_only": 81,
+        "has_int_other_text": 0,
+        "no_int": 0,
+        "hit_max": 0
+      }
+    },
+    "addition_ood": {
+      "greedy_wrong": [
+        {
+          "instruction": "0+0=",
+          "response": "What else done. Would you like to t",
+          "pred": null,
+          "answer": 0
+        },
+        {
+          "instruction": "0+1=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "0+9=",
+          "response": "18",
+          "pred": 18,
+          "answer": 9
+        },
+        {
+          "instruction": "1+0=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "9+0=",
+          "response": "15",
+          "pred": 15,
+          "answer": 9
+        },
+        {
+          "instruction": "10+1=",
+          "response": "8",
+          "pred": 8,
+          "answer": 11
+        },
+        {
+          "instruction": "10+2=",
+          "response": "9",
+          "pred": 9,
+          "answer": 12
+        },
+        {
+          "instruction": "10+3=",
+          "response": "9",
+          "pred": 9,
+          "answer": 13
+        },
+        {
+          "instruction": "10+4=",
+          "response": "11",
+          "pred": 11,
+          "answer": 14
+        },
+        {
+          "instruction": "10+5=",
+          "response": "11",
+          "pred": 11,
+          "answer": 15
+        },
+        {
+          "instruction": "10+6=",
+          "response": "13",
+          "pred": 13,
+          "answer": 16
+        },
+        {
+          "instruction": "10+7=",
+          "response": "13",
+          "pred": 13,
+          "answer": 17
+        },
+        {
+          "instruction": "10+8=",
+          "response": "13",
+          "pred": 13,
+          "answer": 18
+        },
+        {
+          "instruction": "10+9=",
+          "response": "15",
+          "pred": 15,
+          "answer": 19
+        },
+        {
+          "instruction": "1+10=",
+          "response": "8",
+          "pred": 8,
+          "answer": 11
+        },
+        {
+          "instruction": "2+10=",
+          "response": "9",
+          "pred": 9,
+          "answer": 12
+        },
+        {
+          "instruction": "3+10=",
+          "response": "10",
+          "pred": 10,
+          "answer": 13
+        },
+        {
+          "instruction": "4+10=",
+          "response": "11",
+          "pred": 11,
+          "answer": 14
+        },
+        {
+          "instruction": "5+10=",
+          "response": "11",
+          "pred": 11,
+          "answer": 15
+        },
+        {
+          "instruction": "6+10=",
+          "response": "13",
+          "pred": 13,
+          "answer": 16
+        },
+        {
+          "instruction": "7+10=",
+          "response": "13",
+          "pred": 13,
+          "answer": 17
+        },
+        {
+          "instruction": "8+10=",
+          "response": "13",
+          "pred": 13,
+          "answer": 18
+        },
+        {
+          "instruction": "9+10=",
+          "response": "15",
+          "pred": 15,
+          "answer": 19
+        },
+        {
+          "instruction": "10+10=",
+          "response": "1",
+          "pred": 1,
+          "answer": 20
+        },
+        {
+          "instruction": "11+11=",
+          "response": "2",
+          "pred": 2,
+          "answer": 22
+        },
+        {
+          "instruction": "12+12=",
+          "response": "3",
+          "pred": 3,
+          "answer": 24
+        },
+        {
+          "instruction": "19+19=",
+          "response": "10",
+          "pred": 10,
+          "answer": 38
+        },
+        {
+          "instruction": "25+17=",
+          "response": "8",
+          "pred": 8,
+          "answer": 42
+        },
+        {
+          "instruction": "34+56=",
+          "response": "9",
+          "pred": 9,
+          "answer": 90
+        },
+        {
+          "instruction": "99+1=",
+          "response": "1",
+          "pred": 1,
+          "answer": 100
+        },
+        {
+          "instruction": "13+8=",
+          "response": "9",
+          "pred": 9,
+          "answer": 21
+        },
+        {
+          "instruction": "18+7=",
+          "response": "9",
+          "pred": 9,
+          "answer": 25
+        },
+        {
+          "instruction": "12+9=",
+          "response": "10",
+          "pred": 10,
+          "answer": 21
+        }
+      ],
+      "greedy_correct_examples": [],
+      "sampled_wrong_examples": [
+        {
+          "instruction": "0+0=",
+          "response": "zes have values using have function.",
+          "pred": null,
+          "answer": 0
+        },
+        {
+          "instruction": "0+1=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "0+9=",
+          "response": "18",
+          "pred": 18,
+          "answer": 9
+        },
+        {
+          "instruction": "1+0=",
+          "response": "2",
+          "pred": 2,
+          "answer": 1
+        },
+        {
+          "instruction": "9+0=",
+          "response": "18",
+          "pred": 18,
+          "answer": 9
+        },
+        {
+          "instruction": "10+1=",
+          "response": "8",
+          "pred": 8,
+          "answer": 11
+        },
+        {
+          "instruction": "10+2=",
+          "response": "9",
+          "pred": 9,
+          "answer": 12
+        },
+        {
+          "instruction": "10+3=",
+          "response": "9",
+          "pred": 9,
+          "answer": 13
+        },
+        {
+          "instruction": "10+4=",
+          "response": "11",
+          "pred": 11,
+          "answer": 14
+        },
+        {
+          "instruction": "10+5=",
+          "response": "11",
+          "pred": 11,
+          "answer": 15
+        }
+      ],
+      "response_kind_counts_greedy": {
+        "empty": 0,
+        "int_only": 32,
+        "has_int_other_text": 0,
+        "no_int": 1,
+        "hit_max": 1
+      },
+      "response_kind_counts_sampled0": {
+        "empty": 0,
+        "int_only": 32,
+        "has_int_other_text": 0,
+        "no_int": 1,
+        "hit_max": 0
+      }
+    },
+    "code_in_output14": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "output welcome",
+          "response": "print('welcome')"
+        },
+        {
+          "instruction": "output python",
+          "response": "print('python')"
+        },
+        {
+          "instruction": "output hello",
+          "response": "print('hello')"
+        }
+      ],
+      "greedy_invalid_examples": [],
+      "sampled_valid_rate_decode": {
+        "valid": 14,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 14,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 14,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 14,
+        "hit_max": 0
+      }
+    },
+    "code_in_sampled60": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "make variable y",
+          "response": "y = [1,2,3]"
+        },
+        {
+          "instruction": "add five and three",
+          "response": "result = 5 + 3"
+        },
+        {
+          "instruction": "multiply six by four",
+          "response": "result = 6 * 4"
+        }
+      ],
+      "greedy_invalid_examples": [],
+      "sampled_valid_rate_decode": {
+        "valid": 59,
+        "invalid_nonempty": 1,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 60,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 60,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 60,
+        "hit_max": 0
+      }
+    },
+    "code_template_ood": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "output jazz",
+          "response": "print('ze')"
+        },
+        {
+          "instruction": "output quince",
+          "response": "print('quadratic')"
+        },
+        {
+          "instruction": "output quartz",
+          "response": "print('quart')"
+        }
+      ],
+      "greedy_invalid_examples": [],
+      "sampled_valid_rate_decode": {
+        "valid": 6,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 6,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 6,
+        "invalid_nonempty": 0,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 6,
+        "hit_max": 0
+      }
+    },
+    "code_ood": {
+      "greedy_valid_examples": [
+        {
+          "instruction": "write a function kebab_to_snake(s) that converts a kebab-case string to snake_case",
+          "response": "remove_duplicates = set()"
+        },
+        {
+          "instruction": "write a function parallelogram_area(base, height) that calculates the area of a parallelogram",
+          "response": "Area = (base-5)"
+        },
+        {
+          "instruction": "write a function ellipsoid_volume(a, b, c) that computes the volume of an ellipsoid with semi-axes a, b and c",
+          "response": "def outer(a, b):\n    return a, b"
+        }
+      ],
+      "greedy_invalid_examples": [
+        {
+          "instruction": "write a function rhombus_area(d1, d2) that returns the area of a rhombus using its diagonals",
+          "response": "def area(s):\n    s = (s+ d1)*(s-c)\n    return s *.rhr-left",
+          "empty": false
+        },
+        {
+          "instruction": "write a function isosceles_area(base, height) that computes the area of an isosceles triangle",
+          "response": "Code scecen Attribute. Enables can be changed.",
+          "empty": false
+        },
+        {
+          "instruction": "write a function dodecagon_area(side) that computes the area of a regular twelve-sided polygon",
+          "response": "Good progress. What's next?",
+          "empty": false
+        },
+        {
+          "instruction": "write a function run_length_encode(text) that compresses consecutive repeated characters into (character, count) tuples",
+          "response": "define_count(text: str) -> str:\n    pass",
+          "empty": false
+        },
+        {
+          "instruction": "write a function camel_to_snake(s) that converts a camelCase string to snake_case",
+          "response": "Camel_to_snaked = assignment.",
+          "empty": false
+        }
+      ],
+      "sampled_valid_rate_decode": {
+        "valid": 4,
+        "invalid_nonempty": 8,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 12,
+        "hit_max": 0
+      },
+      "greedy_kinds": {
+        "valid": 7,
+        "invalid_nonempty": 5,
+        "empty": 0,
+        "fenced": 0,
+        "hit_eos": 12,
+        "hit_max": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>CodeBot 3モデル比較 レポート</title>
+<style>@page {
+  size: A4;
+  margin: 17mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Yu Gothic", "YuGothic", "Meiryo", "BIZ UDGothic", sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.72;
+  color: #1f2937;
+  margin: 0;
+}
+h1 {
+  font-size: 16.5pt;
+  color: #0f172a;
+  border-left: 6px solid #1d4ed8;
+  padding: 4px 0 4px 12px;
+  margin: 20px 0 10px 0;
+  line-height: 1.35;
+  break-after: avoid;
+}
+h1.newpage { break-before: page; margin-top: 0; }
+h2 {
+  font-size: 12.6pt;
+  color: #0f172a;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 3px;
+  margin: 16px 0 8px 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 11pt;
+  color: #1e3a8a;
+  margin: 12px 0 5px 0;
+  break-after: avoid;
+}
+p { margin: 5px 0 7px 0; text-align: justify; }
+ul, ol { margin: 4px 0 8px 0; padding-left: 1.45em; }
+li { margin: 2px 0; }
+code, .mono {
+  font-family: "Cascadia Mono", "Consolas", "BIZ UDGothic", monospace;
+  font-size: 0.9em;
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+pre {
+  font-family: "Cascadia Mono", "Consolas", "BIZ UDGothic", monospace;
+  font-size: 8.4pt;
+  line-height: 1.45;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #1d4ed8;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 6px 0 10px 0;
+  break-inside: avoid;
+}
+.cover {
+  min-height: 255mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8mm;
+}
+.cover .tag { color: #1d4ed8; font-weight: 700; letter-spacing: .08em; font-size: 10pt; margin-bottom: 10px; }
+.cover .title { font-size: 23pt; font-weight: 700; color: #0f172a; line-height: 1.42; margin: 0 0 14px 0; }
+.cover .subtitle { font-size: 12pt; color: #475569; line-height: 1.7; margin-bottom: 28px; }
+.cover table { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin-top: 10px; }
+.cover td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.cover td.k { width: 26%; color: #64748b; font-weight: 700; }
+.cover .url { margin-top: 22px; font-size: 9pt; color: #475569; word-break: break-all; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.9pt;
+  line-height: 1.45;
+  margin: 6px 0 8px 0;
+  break-inside: avoid;
+}
+th {
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 5px 6px;
+  border: 1px solid #334155;
+  text-align: center;
+}
+td {
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+td.c, th.c { text-align: center; }
+.tbl-note { font-size: 8.4pt; color: #64748b; margin: 2px 0 12px 0; }
+figure { margin: 8px 0 12px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 8.6pt; color: #475569; margin-top: 4px; line-height: 1.5; }
+.fig2 { display: flex; gap: 10px; align-items: flex-start; break-inside: avoid; }
+.fig2 > figure { flex: 1; margin: 6px 0; }
+.callout {
+  background: #eff6ff;
+  border-left: 5px solid #1d4ed8;
+  padding: 9px 13px;
+  margin: 8px 0 12px 0;
+  break-inside: avoid;
+  font-size: 9.8pt;
+}
+.callout.warn { background: #fffbeb; border-left-color: #b45309; }
+.callout.ok { background: #f0fdf4; border-left-color: #15803d; }
+.callout .h { font-weight: 700; color: #1e3a8a; margin-bottom: 2px; }
+.callout.warn .h { color: #92400e; }
+.callout.ok .h { color: #166534; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 6px 0 10px 0; break-inside: avoid; }
+.kv .box { border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 10px; background: #f8fafc; font-size: 9.2pt; break-inside: avoid; }
+td, th { overflow-wrap: anywhere; }
+.kv .box b { color: #1e3a8a; }
+.small { font-size: 8.7pt; color: #475569; }
+.tag-pass { color: #15803d; font-weight: 700; }
+.tag-part { color: #b45309; font-weight: 700; }
+.tag-fail { color: #b91c1c; font-weight: 700; }
+.pagebreak { break-before: page; }
+.avoid { break-inside: avoid; }
+</style></head><body>
+<div class="cover">
+  <div class="tag">ソフトウェア工学特論 最終レポート（課題2）</div>
+  <div class="title">CodeBot 3モデルの同一条件評価<br>— 損失・足し算・コード構文の学習内／学習外比較</div>
+  <div class="subtitle">配布モデル model_pretrain / model_sft / model_grpo を共通のプロンプト・生成設定・評価データで比較し、<br>学習段階（事前学習 → SFT → GRPO）の効果と汎化の限界を測る</div>
+  <table>
+    <tr><td class="k">提出日</td><td>2026年12月17日</td></tr>
+    <tr><td class="k">班・担当</td><td>group1（仮）／発表者（仮）— 本実験は1名で実施（提出前に正式表記へ変更）</td></tr>
+    <tr><td class="k">使用モデル</td><td>Hugging Face <span class="mono">koki0702/zero-llm-data</span> 配布 CodeBot 3モデル（事前学習・SFT・GRPO）</td></tr>
+    <tr><td class="k">実行</td><td>group1 / main_20261217（<span class="mono">experiments/results/group1/main_20261217/</span>）</td></tr>
+    <tr><td class="k">実験コード</td><td><span class="mono">https://github.com/Makoto-O-holo/deep-learning-from-scratch-6/tree/main/experiments</span></td></tr>
+    <tr><td class="k">仮説（実験前）</td><td><span class="mono">experiments/HYPOTHESIS.md</span>（2026-12-17 18:40 記述）</td></tr>
+    <tr><td class="k">AI 利用記録</td><td><span class="mono">experiments/AI_LOG.md</span>（要約は第7章）</td></tr>
+  </table>
+  <div class="url">※ リポジトリ URL は origin の GitHub を指す。experiments/ 以下の実験コードはローカルで作成したもので、提出前にコミット・push が必要。</div>
+</div>
+
+
+<h1 class="newpage">1. 目的と仮説（実験前に記述）</h1>
+<p>本実験の目的は、教科書『ゼロから作る Deep Learning ❻』3章で配布されている CodeBot の3モデル——事前学習モデル <span class="mono">model_pretrain</span>、SFT モデル <span class="mono">model_sft</span>、GRPO モデル <span class="mono">model_grpo</span>——を<strong>同一の評価条件</strong>で比較し、学習段階の違いが損失・足し算の正答率・生成コードの構文の正しさにどう現れるかを明らかにすることである。併せて、学習データ内と学習データ外（TinyCodes にないコード、1+1〜9+9 の範囲外の足し算）での結果の違い、および温度 1.0 サンプリングでのばらつきを測る。</p>
+<p>仮説を立てる前に読んだ公開コードとデータから、次の事前知識を得た。</p>
+<ul>
+<li><strong>事前学習</strong>（<span class="mono">ch03/01_pretrain.py</span>）: TinyCodes（<span class="mono">tiny_codes.bin</span>、2,677,398 トークン）で 20,000 iters 学習する。チャット形式（<span class="mono">### Instruction:</span> / <span class="mono">### Response:</span>）は学習しない。</li>
+<li><strong>SFT</strong>（<span class="mono">ch03/03_sft.py</span>）: <span class="mono">tiny_codes_sft.json</span> の 1,092 件で 500 iters 学習する。このうち <strong>81 件は <span class="mono">i+j=</span>（1≤i,j≤9）に対する答えの数字そのまま</strong>であり、SFT の学習対象に含まれる。</li>
+<li><strong>GRPO</strong>（<span class="mono">ch03/09_grpo.py</span>）: 同じ 81 問（<span class="mono">i+j=</span> 形式）をプロンプトとし、応答中の最後の整数が <span class="mono">i+j</span> と一致すれば報酬 1 を与えて 500 iters 学習する。報酬シグナルは 1+1〜9+9 の 81 問に限定される。</li>
+<li>配布モデルは公開済みの学習済み重みであり、こちらで再学習はしていない。TinyCodes 全体が事前学習に使われているため、TinyCodes に対する損失は「真の汎化誤差」ではなく「学習分布上での損失」である。</li>
+</ul>
+<div class="callout"><div class="h">仮説（H1〜H5）— 本実験の実行前に記述</div>
+以下の仮説は <span class="mono">experiments/HYPOTHESIS.md</span> に 2026-12-17 18:40 付で記述した。その前に、環境確認用のスモークテストとして3モデルに数例のプロンプトを入力し、出力が返ることだけを確認した（<span class="mono">experiments/probes/quick_look.py</span>）。仮説はその出力ではなく、上記の公開コード・データの事前知識に基づいて立てた。仮説を確定した後に本評価を実行した。</div>
+<table style="table-layout:fixed">
+<colgroup><col style="width:7%"><col style="width:93%"></colgroup>
+<thead><tr>
+<th class="c">#</th>
+<th class="">仮説（予測）</th>
+</tr></thead><tbody>
+<tr>
+<td class="c">H1a</td>
+<td class="c">TinyCodes の非重複 256 トークン窓に対する損失は pretrain &lt; SFT ≒ GRPO となる（追加学習による破滅的忘却）。</td>
+</tr>
+<tr>
+<td class="c">H1b</td>
+<td class="c">SFT 全 1,092 件（チャット形式、応答トークンのみ）の損失は SFT ≒ GRPO &lt;&lt; pretrain。</td>
+</tr>
+<tr>
+<td class="c">H1c</td>
+<td class="c">81 問 <span class='mono'>i+j=</span> の応答損失は GRPO ≲ SFT &lt;&lt; pretrain。</td>
+</tr>
+<tr>
+<td class="c">H1d</td>
+<td class="c">範囲外の足し算（0 や 10 以上を含む）の応答損失は 3 モデルとも 81 問より大幅に高い。GRPO は報酬が 81 問に閉じるため範囲外で改善するとは限らない。</td>
+</tr>
+<tr>
+<td class="c">H2</td>
+<td class="c">81 問の正答率は貪欲法で SFT ≒ GRPO ≒ 100%、pretrain = 0% に近い。温度 1.0 では SFT・GRPO でも下がりシード間でばらつく。GRPO は報酬最適化によりサンプリング時の正答率・安定性も SFT 以上になる、あるいは同等以上に保たれる。</td>
+</tr>
+<tr>
+<td class="c">H3</td>
+<td class="c">範囲外 33 問では 3 モデルとも正答率が大きく低下する。GRPO は「何らかの整数を 1 つ出す」形式は保ちやすいが正しい値にはなりにくい。SFT は一部を外挿しうる。81 問の高正答率は足し算能力ではなく学習内記憶を示す。</td>
+</tr>
+<tr>
+<td class="c">H4</td>
+<td class="c">pretrain はチャット形式未学習のため同じプロンプトでは応答が空または非コードになり、構文正答率はほぼ 0%。SFT・GRPO は学習内コード指示で高く、学習外で低下する。テンプレート <span class='mono'>output X</span> の語差し替えは比較的保たれやすいが、未知の関数作成課題は保たれにくい。GRPO は SFT よりやや低下しうる（忘却）。</td>
+</tr>
+<tr>
+<td class="c">H5</td>
+<td class="c">貪欲法の結果はシードに依存せず決定的。温度 1.0 のサンプリングではシード間で数 %〜十数 % のばらつきが生じ、短い答えの足し算より長いコード生成の方がばらつきやすい。損失は項目（窓）ごとのばらつきが大きい。</td>
+</tr>
+</tbody></table>
+
+
+<h1>2. 実験条件</h1>
+<h2>2.1 評価対象モデルと学習データ</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:16%"><col style="width:22%"><col style="width:24%"><col style="width:38%"></colgroup>
+<thead><tr>
+<th class="">モデル</th>
+<th class="">学習データ</th>
+<th class="">学習設定（ch03）</th>
+<th class="">評価対象との関係</th>
+</tr></thead><tbody>
+<tr>
+<td class="">事前学習<br><span class='mono'>model_pretrain.pt</span></td>
+<td class="c">TinyCodes<br><span class='mono'>tiny_codes.bin</span><br>2,677,398 トークン（<span class='mono'>tiny_codes.txt</span> 6,487,033 文字）</td>
+<td class="c">20,000 iters<br>batch 32 / ctx 256<br>lr 3e-4, AdamW</td>
+<td class="c">TinyCodes 全件が学習分布。チャット形式は未学習。</td>
+</tr>
+<tr>
+<td class="">SFT<br><span class='mono'>model_sft.pt</span></td>
+<td class="c"><span class='mono'>tiny_codes_sft.json</span><br>1,092 件<br><span class='mono'>### Instruction / Response</span> 形式</td>
+<td class="c">500 iters<br>batch 32 / ctx 256<br>lr 3e-4, AdamW</td>
+<td class="c">足し算 81 件（<span class='mono'>i+j=</span>）と正解、output 14 件、構文が正しいコード応答 529 件を含む。</td>
+</tr>
+<tr>
+<td class="">GRPO<br><span class='mono'>model_grpo.pt</span></td>
+<td class="c">1..9 の足し算 81 問<br>プロンプト <span class='mono'>i+j=</span><br>（正解文は与えず報酬のみ）</td>
+<td class="c">500 iters, group 8<br>lr 7e-6<br>報酬 = 最後の整数が <span class='mono'>i+j</span> と一致</td>
+<td class="c">81 問そのものが学習プロンプト。報酬の範囲は 81 問に閉じる。</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 A. 配布モデルの学習内容（公開コード ch03/01_pretrain.py, 03_sft.py, 09_grpo.py より）。3 モデルとも 11,121,640 パラメータ・コンテキスト長 256。</div>
+<div class="callout warn"><div class="h">評価設計上の重要な非対称性</div>
+事前学習は TinyCodes 全件で学習済みであり、公開データに真の未見コード分割は存在しない。SFT は全 1,092 件、GRPO は 81 問を丸ごと学習している。したがって本稿では、公開学習データに含まれるものを「<strong>学習内</strong>」、含まれない評価セットを別途用意して「<strong>学習外（OOD）</strong>」と呼ぶ。学習内の数値は汎化ではなく学習分布上・学習集合上の成績である。</div>
+
+<h2 style="break-before: page; margin-top: 0;">2.2 評価データセット</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:8%"><col style="width:15%"><col style="width:5%"><col style="width:21%"><col style="width:51%"></colgroup>
+<thead><tr>
+<th class="">種類</th>
+<th class="">評価セット</th>
+<th class="c">件数</th>
+<th class="">カテゴリ内訳</th>
+<th class="">学習との関係（リーク検査を含む）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">足し算 内</td>
+<td class="c"><span class='mono'>i+j=</span>（1≤i,j≤9）</td>
+<td class="c">81</td>
+<td class="c">—</td>
+<td class="c">SFT の 81 件と指示文・応答とも完全一致。GRPO の学習プロンプトと同一。</td>
+</tr>
+<tr>
+<td class="">足し算 外</td>
+<td class="c">範囲外の足し算</td>
+<td class="c">33</td>
+<td class="c">0 を含む 5 問<br>10 を含む 18 問<br>2 桁・混合 10 問</td>
+<td class="c">SFT の <span class='mono'>i+j=</span> に存在しない（完全一致 0 件を確認）。<br>例: 0+0, 10+7, 9+10, 25+17, 99+1, 12+9</td>
+</tr>
+<tr>
+<td class="">コード 内</td>
+<td class="c"><span class='mono'>output X</span> テンプレート</td>
+<td class="c">14</td>
+<td class="c">—</td>
+<td class="c">SFT の 14 件と指示・参照応答とも一致。</td>
+</tr>
+<tr>
+<td class="">コード 内</td>
+<td class="c">SFT から固定シード抽出</td>
+<td class="c">60</td>
+<td class="c">—</td>
+<td class="c">SFT の構文が正しいコード応答プール 515 件から <span class='mono'>random.Random(20261217)</span> で抽出。指示・参照応答とも SFT に一致。</td>
+</tr>
+<tr>
+<td class="">コード 外</td>
+<td class="c"><span class='mono'>output</span> + 未知語</td>
+<td class="c">6</td>
+<td class="c">jazz, quince, quartz, cobalt, onyx, velvet</td>
+<td class="c">語が TinyCodes・SFT のテキストに出現 0 回。指示文も学習データに完全一致なし。テンプレートだけ学習内、語は未知という合成的 OOD。</td>
+</tr>
+<tr>
+<td class="">コード 外</td>
+<td class="c">関数作成課題</td>
+<td class="c">12</td>
+<td class="c"><span class='mono'>kebab_to_snake</span>, <span class='mono'>rhombus_area</span>, <span class='mono'>collatz_steps</span> 等</td>
+<td class="c">対象の関数識別子・指示文が TinyCodes と SFT に出現 0 回。指示文の語 8-gram と学習コーパスの重複も 0 件（manifest.json に全記録）。</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表 B. 評価データセット。全件を experiments/src/build_datasets.py が決定的に生成し、SHA256 とリーク検査結果を experiments/data/manifest.json に保存。</div>
+
+<h2>2.3 プロンプトと生成設定（3 モデル共通）</h2>
+<div class="kv">
+<div class="box"><b>プロンプト形式</b><br><span class="mono">### Instruction:\\n{instruction}\\n\\n### Response:\\n</span></div>
+<div class="box"><b>生成長上限</b><br>足し算 16 トークン / コード 128 トークン（SFT 参照応答の最大長は 112 トークン）。全プロンプトで「プロンプト長＋上限 ≤ 256」を確認し、文脈の切り捨てが起きない。</div>
+<div class="box"><b>貪欲法</b><br>temperature = 0（<span class="mono">logits.argmax</span>）。乱数不使用のためシード非依存。</div>
+<div class="box"><b>確率サンプリング</b><br>temperature = 1.0、5 シード <span class="mono">[20261217, 20261218, 20261219, 20261220, 20261221]</span>。各 <span class="mono">(プロンプト, シード)</span> の生成直前に <span class="mono">torch.manual_seed(seed)</span> を設定。</div>
+<div class="box"><b>停止条件</b><br><span class="mono">end_token_id (=999)</span> を生成したら終了。上限到達時は打ち切り。<span class="mono">codebot/utils.py</span> の <span class="mono">generate</span> と同じ手順で、終了理由と生成トークン数を記録する実装を使用。</div>
+<div class="box"><b>共通性</b><br>3 モデル・全評価セットで同じプロンプトテンプレート、同じ最大長、同じシード列、同じ抽出・判定コードを使う。</div>
+</div>
+
+<h2>2.4 評価指標の定義</h2>
+<ul>
+<li><strong>損失（TinyCodes）</strong>: <span class="mono">tiny_codes.bin</span> を先頭から 256 トークンごとに区切り、入力 <span class="mono">ids[s:s+256]</span> から次の 256 トークン <span class="mono">ids[s+1:s+257]</span> を予測する非重複窓すべて（10,458 窓・2,677,248 トークン）で、トークンあたり平均交差エントロピー（nats/token）と perplexity を計算する。学習分布上の損失。</li>
+<li><strong>損失（応答トークン・教師強制）</strong>: <span class="mono">ch03/03_sft.py</span> の <span class="mono">SFTDataset._create_sample</span> と同一の形式（<span class="mono">ids</span> を 1 つずらし、プロンプト部分のラベルを <span class="mono">-100</span> でマスク）で、応答トークン（終端トークン含む）のみの平均交差エントロピーを計算する。SFT 全 1,092 件と各評価セットの参照応答（OOD コードは著者作成の正解コード）に対して計算する。バッチ計算は右パディングし、単体計算との一致をテストで確認。全項目が最大 157 トークンで文脈 256 に収まり、切り捨ては 0 件。</li>
+<li><strong>足し算の正答率</strong>: 応答（プロンプトより後ろの生成文字列）中の最後の整数（正規表現 <span class="mono">-?\d+</span>）を取り出し、それが答えと一致した割合。GRPO の報酬関数 <span class="mono">calculate_reward</span> と同じ抽出規則。整数を含まない応答は不正解。分母は全プロンプト。補助指標として、応答全体（前後空白除去）が答えの数字のみに一致する<strong>厳密一致率</strong>、整数が 1 つ以上ある<strong>整数応答率</strong>、終端トークンで止まった<strong>EOS 率</strong>も記録する。</li>
+<li><strong>生成コードの構文正答率</strong>: 応答にマークダウンのコードフェンス（<span class="mono">```...```</span>）が含まれれば最初のフェンスの中身、含まれなければ応答全文（前後空白除去）をコードとみなし、<span class="mono">compile(code, "&lt;generated&gt;", "exec")</span> が成功した割合。空応答は不正解として分母に含め、空応答率を別に報告する。<span class="mono">ast.parse</span> ではなく <span class="mono">compile</span> を使うことで、関数外の <span class="mono">return</span> なども構文不正として扱う。意味的な正しさ（実行テスト）は評価しない。</li>
+<li><strong>ばらつき</strong>: 貪欲法は決定的なので Wilson 95% 信頼区間を示す。温度 1.0 は 5 シードそれぞれで正答率（構文正答率）を計算し、平均 ± 不偏標準偏差（ddof=1）と最小–最大、全プロンプト×全シードのプール正答率と Wilson 95% CI を示す。損失は平均だけでなく項目（窓）間 SD と bootstrap（2,000 回、項目再標本化）による 95% CI を示す。</li>
+<li><strong>補助分析（事後）</strong>: 構文正答が指示追従を意味するかを確かめるため、学習外コード応答に対象関数名（<span class="mono">output</span> 課題では期待語）が含まれる割合、および「構文成功かつ含む」割合を <span class="mono">extra_analysis.py</span> で集計した。主指標として事前登録したものではなく、結果の解釈（5.2・5.5）に用いる。</li>
+</ul>
+
+<h2>2.5 評価コードのテスト</h2>
+<p>共通ルール「生成したコードはテストで確かめる」に従い、<span class="mono">experiments/tests/test_eval.py</span> に 30 件の単体テストを作成し、本評価前にすべて成功させた（<span class="mono">experiments/tests/last_test_output.txt</span>、実行結果は <span class="mono">Ran 30 tests ... OK</span>）。主な確認内容は次のとおり。</p>
+<table style="table-layout:fixed">
+<colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+<thead><tr>
+<th class="">対象</th>
+<th class="">テストで確認したこと</th>
+</tr></thead><tbody>
+<tr>
+<td class="">正答判定</td>
+<td class="c">最後の整数を取る規則（GRPO 報酬と同じ）、負の整数、空応答・整数なし、厳密一致の境界（170 と 17 など）。</td>
+</tr>
+<tr>
+<td class="">コード抽出・構文</td>
+<td class="c">フェンスの言語指定あり／なし／なしの応答、インデント不正・未終端文字列・空文字・関数外 return を不正と判定すること。</td>
+</tr>
+<tr>
+<td class="">データセット</td>
+<td class="c">81 問が 1..9 の全格子と一致、OOD 33 問が範囲外で 81 問と重複なし、学習内セットが SFT と完全一致、manifest の SHA256 一致、参照応答が文脈長 256 に収まること。</td>
+</tr>
+<tr>
+<td class="">リーク検査</td>
+<td class="c">OOD 関数 12 件の識別子・指示文が TinyCodes と SFT に 0 件、8-gram 重複 0 件、未知語 6 語が学習コーパスに出現しないこと。</td>
+</tr>
+<tr>
+<td class="">損失の実装</td>
+<td class="c">公式 <span class='mono'>SFTDataset._create_sample</span> との一致（先頭 256 パディングを除く）、単一計算・手計算との一致、右パディング不変性、TinyCodes 窓損失の手計算一致、集計値。</td>
+</tr>
+<tr>
+<td class="">生成の実装</td>
+<td class="c">公式 <span class='mono'>codebot.utils.generate</span> と同じ出力（貪欲法、同一シードのサンプリング）、同一シードの再現性、貪欲法のシード非依存、終了理由とトークン数の整合。</td>
+</tr>
+<tr>
+<td class="">統計</td>
+<td class="c">Wilson 信頼区間の参照値（50/100 → 0.4038, 0.5962）、平均・不偏 SD、bootstrap CI が平均を含むこと。</td>
+</tr>
+</tbody></table>
+
+
+<h1>3. 実行環境と再現手順</h1>
+<h2>3.1 実行環境</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:14%"><col style="width:86%"></colgroup>
+<thead><tr>
+<th class="">項目</th>
+<th class="">値（experiments/results/group1/main_20261217/env.json より）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">OS</td>
+<td class="c">Windows 11 (10.0.26300) / Windows-11-10.0.26300-SP0</td>
+</tr>
+<tr>
+<td class="">CPU</td>
+<td class="c">論理コア数 24（Intel64 Family 6 Model 151 Stepping 2, GenuineIntel）、PyTorch スレッド数 16</td>
+</tr>
+<tr>
+<td class="">GPU</td>
+<td class="c">搭載: NVIDIA GeForce RTX 3080 Ti 12GB。本評価では未使用（torch.cuda.is_available() = False）</td>
+</tr>
+<tr>
+<td class="">Python</td>
+<td class="c">3.12.3（uv 管理、<span class='mono'>%USERPROFILE%\\venvs\\dlfs6</span> に作成。プロジェクト内 <span class='mono'>.venv</span> は Box 同期フォルダのため展開が極端に遅く、Box 外に置いた）</td>
+</tr>
+<tr>
+<td class="">ライブラリ</td>
+<td class="c">torch 2.9.1+cpu（PyPI Windows 版は CPU 版）, numpy 1.26.4, regex 2026.1.15, tqdm, matplotlib。依存はリポジトリ同梱の <span class='mono'>uv.lock</span> に固定</td>
+</tr>
+<tr>
+<td class="">git</td>
+<td class="c">base commit <span class='mono'>c9b6e2ed531b08dd9f451a091a34e9645148e2e2</span>（branch main）。実験コードは <span class='mono'>experiments/</span> 以下に未コミットで追加（提出前にコミット必要）。実行時の dirty files を env.json に記録</td>
+</tr>
+<tr>
+<td class="">モデル SHA256</td>
+<td class="c"><span class='mono'>pretrain</span>: <span class='mono'>3e32e4103c5d58a8…</span><br><span class='mono'>sft</span>: <span class='mono'>8d3f09b5737e0fbd…</span><br><span class='mono'>grpo</span>: <span class='mono'>e89848d846fe1a8b…</span></td>
+</tr>
+<tr>
+<td class="">データ・スクリプト</td>
+<td class="c">トークナイザ、TinyCodes、SFT JSON、評価セット 6 ファイル、評価スクリプトの SHA256 を env.json / manifest.json に記録</td>
+</tr>
+</tbody></table>
+<p class="small">補足: 当初プロジェクト内で <span class="mono">uv sync</span> を実行したが、Box 同期フォルダ内での torch 展開が 17 分で 20MB/393MB と極端に遅かったため中断し、<span class="mono">UV_PROJECT_ENVIRONMENT</span> を Box 外のパスにして 7 秒で構築し直した。また <span class="mono">uv sync</span> が <span class="mono">uv.lock</span> の書式を書き換えたため、バージョンを変えないよう <span class="mono">git checkout -- uv.lock</span> で元に戻した（依存バージョンは元の lock と同じ）。</p>
+
+<h2>3.2 モデルの取得（download.sh の修正）</h2>
+<p>公式の <span class="mono">codebot/download.sh</span> は SFT と GRPO の行がコメントアウトされている。課題文に添付された修正版で <span class="mono">codebot/download.sh</span> を置き換え、3 モデルを <span class="mono">https://huggingface.co/datasets/koki0702/zero-llm-data/resolve/main/codebot/</span> から取得した（本環境には wget が無いため、同一 URL を <span class="mono">curl -sSL -o model_*.pt</span> で並列取得）。取得したファイルは次のとおり。</p>
+<table style="table-layout:fixed">
+<colgroup><col style="width:28%"><col style="width:12%"><col style="width:60%"></colgroup>
+<thead><tr>
+<th class="">ファイル</th>
+<th class="c">サイズ (bytes)</th>
+<th class="">SHA256</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><span class='mono'>codebot/model_pretrain.pt</span></td>
+<td class="c">44,516,353</td>
+<td class="c"><span class='mono'>3e32e4103c5d58a89bed032b2c497e86eb26c58dd0ca42eeef7565d5910a3ecb</span></td>
+</tr>
+<tr>
+<td class=""><span class='mono'>codebot/model_sft.pt</span></td>
+<td class="c">44,515,938</td>
+<td class="c"><span class='mono'>8d3f09b5737e0fbd27c25e337e0f69373ff29e1c2aecf24c1323ca41a8354f14</span></td>
+</tr>
+<tr>
+<td class=""><span class='mono'>codebot/model_grpo.pt</span></td>
+<td class="c">44,516,021</td>
+<td class="c"><span class='mono'>e89848d846fe1a8bac5651dfac0c454685f401addbaaf340cf6ac8e9d939832d</span></td>
+</tr>
+</tbody></table>
+
+<h2>3.3 再現手順</h2>
+<pre># 0. リポジトリを取得（本稿では local の deep-learning-from-scratch-6 を使用）
+git clone https://github.com/oreilly-japan/deep-learning-from-scratch-6.git
+cd deep-learning-from-scratch-6
+# codebot/download.sh を課題1添付の修正版に置き換える（SFT・GRPO のコメントアウト解除）
+bash codebot/download.sh        # wget が無い環境では curl -sSL -o で同じ 3 URL を取得
+
+# 1. 実験環境の構築（venv は Box 外など速いローカルディスクを推奨）
+export UV_PROJECT_ENVIRONMENT="$HOME/venvs/dlfs6"       # PowerShell: $env:UV_PROJECT_ENVIRONMENT="$env:USERPROFILE\venvs\dlfs6"
+uv sync                                                  # Python 3.12.3, torch 2.9.1+cpu, numpy 1.26.4 ...
+PY="$UV_PROJECT_ENVIRONMENT/bin/python"                 # Windows: "$HOME\venvs\dlfs6\Scripts\python.exe"
+
+# 2. 評価データの構築（決定的・リーク検査つき）
+$PY experiments/src/build_datasets.py
+
+# 3. 評価コードのテスト（30 件）
+$PY -m unittest discover -s experiments/tests -v
+
+# 4. 本評価（3 モデル × 損失 × 生成 6 条件）。出力は results/&lt;group&gt;/&lt;run_id&gt;/
+$PY experiments/src/evaluate.py --group group1 --run-id main_20261217
+
+# 5. 集計・図・代表例・Excel・スライド・レポート
+$PY experiments/src/summarize_results.py --run-dir experiments/results/group1/main_20261217
+$PY experiments/src/make_figures.py --run-dir experiments/results/group1/main_20261217
+$PY experiments/src/extract_examples.py --run-dir experiments/results/group1/main_20261217
+$PY experiments/src/make_xlsx.py --run-dir experiments/results/group1/main_20261217
+$PY experiments/src/build_slides.py --run-dir experiments/results/group1/main_20261217
+$PY experiments/src/build_report.py --run-dir experiments/results/group1/main_20261217</pre>
+<p class="small">本環境での実行時間は約 14 分（3 モデル、CPU）。<span class="mono">evaluate.py</span> は出力先が既存の場合にエラーにするため、同じ <span class="mono">run_id</span> の上書きは起きない。実行ごとのログ・設定・環境・全生成結果・項目別損失・窓別損失を <span class="mono">experiments/results/&lt;group&gt;/&lt;run_id&gt;/</span> に保存する（班ごと・実行ごとに分離）。</p>
+
+<h2>3.4 出力ファイル構成（実行 group1 / main_20261217）</h2>
+<pre>experiments/results/group1/main_20261217/
+├── config.json                 プロンプト形式・温度・シード・最大長・指標定義
+├── env.json                    OS・Python・torch・git commit・SHA256
+├── run.log                     実行ログ（時系列・所要時間）
+├── loss_items_pretrain.jsonl   項目ごとの損失（pretrain/sft/grpo）
+├── loss_items_sft.jsonl
+├── loss_items_grpo.jsonl
+├── tinycodes_window_losses_pretrain.npy   窓ごとの損失（10,458 個）
+├── tinycodes_window_losses_sft.npy
+├── tinycodes_window_losses_grpo.npy
+├── generations_pretrain.jsonl  全生成結果と判定（pretrain/sft/grpo）
+├── generations_sft.jsonl
+├── generations_grpo.jsonl
+├── metrics.json                集計結果（本稿の全数値の出典）
+├── tables.md / tables/*.csv    結果の表（Markdown・CSV）
+├── examples.json               代表例・失敗例
+└── figures/*.png               発表資料・本稿の図</pre>
+
+
+<h1 class="newpage">4. 結果</h1>
+<p>本章の数値はすべて <span class="mono">experiments/results/group1/main_20261217/metrics.json</span> に基づく。表の NLL は nats/token、括弧内は項目間 SD。正答率の「T=1.0 平均 ± SD」は 5 シードの正答率の平均と不偏標準偏差である。</p>
+
+<h2>4.1 損失</h2>
+<h3>4.1.1 TinyCodes 損失（学習分布・コード）</h3>
+<table style="table-layout:fixed">
+<colgroup><col style="width:15%"><col style="width:10%"><col style="width:12%"><col style="width:11%"><col style="width:11%"><col style="width:12%"><col style="width:29%"></colgroup>
+<thead><tr>
+<th class="">モデル</th>
+<th class="c">窓数</th>
+<th class="c">トークン数</th>
+<th class="c">NLL</th>
+<th class="c">PPL</th>
+<th class="c">窓間 SD</th>
+<th class="c">bootstrap 95% CI</th>
+</tr></thead><tbody>
+<tr>
+<td class="">事前学習</td>
+<td class="c">10,458</td>
+<td class="c">2,677,248</td>
+<td class="c">0.4494</td>
+<td class="c">1.567</td>
+<td class="c">0.0643</td>
+<td class="c">[0.4482, 0.4507]</td>
+</tr>
+<tr>
+<td class="">SFT</td>
+<td class="c">10,458</td>
+<td class="c">2,677,248</td>
+<td class="c">1.6089</td>
+<td class="c">4.997</td>
+<td class="c">0.2859</td>
+<td class="c">[1.6037, 1.6144]</td>
+</tr>
+<tr>
+<td class="">GRPO</td>
+<td class="c">10,458</td>
+<td class="c">2,677,248</td>
+<td class="c">1.6455</td>
+<td class="c">5.183</td>
+<td class="c">0.2881</td>
+<td class="c">[1.6402, 1.6509]</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表1. TinyCodes の非重複 256 トークン窓すべてに対する平均 NLL（学習分布上の損失。TinyCodes は事前学習の学習データそのもの）。</div>
+<figure><img src="assets/fig1_tinycodes_loss.png" style="width:72%"><figcaption>図1. TinyCodes 損失。誤差棒は窓間の不偏 SD。数値は平均 NLL と PPL。</figcaption></figure>
+<p>TinyCodes 損失は <strong>事前学習 0.449（PPL 1.57）&lt; SFT 1.609（PPL 5.00）・GRPO 1.645（PPL 5.18）</strong> であり、SFT と GRPO は事前学習より悪化した。3 モデルの bootstrap 95% CI は重ならない（表1）。窓間 SD は pretrain 0.064、SFT 0.286、GRPO 0.288 で、窓によるばらつきに対してモデル間差は十分大きい。チャットデータと算術課題への追加学習により、コード言語モデルとしての損失が悪化した（破滅的忘却）と解釈できる。ただし事前学習モデルは TinyCodes 全件で学習済みであり、この値は学習分布上の損失であって真の汎化損失ではない。</p>
+
+<h3>4.1.2 応答トークンの教師強制損失（学習内・学習外）</h3>
+<table style="table-layout:fixed">
+<colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+<thead><tr>
+<th class="">評価セット</th>
+<th class="c">事前学習</th>
+<th class="c">SFT</th>
+<th class="c">GRPO</th>
+</tr></thead><tbody>
+<tr>
+<td class="">SFT 全件（対話・学習内）</td>
+<td class="c">4.041 <span class='small'>(±2.15)</span></td>
+<td class="c">0.028 <span class='small'>(±0.20)</span></td>
+<td class="c">0.028 <span class='small'>(±0.32)</span></td>
+</tr>
+<tr>
+<td class="">足し算 81 問（学習内）</td>
+<td class="c">9.037 <span class='small'>(±1.86)</span></td>
+<td class="c">0.407 <span class='small'>(±0.28)</span></td>
+<td class="c">0.459 <span class='small'>(±0.96)</span></td>
+</tr>
+<tr>
+<td class="">足し算 33 問（学習外）</td>
+<td class="c">8.240 <span class='small'>(±0.72)</span></td>
+<td class="c">3.166 <span class='small'>(±1.50)</span></td>
+<td class="c">5.403 <span class='small'>(±1.93)</span></td>
+</tr>
+<tr>
+<td class="">コード output 14 件（学習内）</td>
+<td class="c">5.766 <span class='small'>(±1.58)</span></td>
+<td class="c">0.001 <span class='small'>(±0.00)</span></td>
+<td class="c">0.001 <span class='small'>(±0.00)</span></td>
+</tr>
+<tr>
+<td class="">コード課題 60 件（学習内）</td>
+<td class="c">2.678 <span class='small'>(±2.00)</span></td>
+<td class="c">0.034 <span class='small'>(±0.22)</span></td>
+<td class="c">0.034 <span class='small'>(±0.22)</span></td>
+</tr>
+<tr>
+<td class="">コード output 未知語 6 件（学習外）</td>
+<td class="c">6.621 <span class='small'>(±0.93)</span></td>
+<td class="c">1.415 <span class='small'>(±0.68)</span></td>
+<td class="c">1.562 <span class='small'>(±0.53)</span></td>
+</tr>
+<tr>
+<td class="">コード関数課題 12 件（学習外）</td>
+<td class="c">1.957 <span class='small'>(±0.72)</span></td>
+<td class="c">2.043 <span class='small'>(±0.88)</span></td>
+<td class="c">2.074 <span class='small'>(±0.91)</span></td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表2. 応答トークン（終端トークン含む）の教師強制 NLL。プロンプトは -100 でマスク。括弧内は項目ごとの平均 NLL の不偏 SD。SFT 全件は公開モデルにとって学習データそのもの。</div>
+<figure><img src="assets/fig2_response_loss.png" style="width:100%"><figcaption>図2. 応答トークンの教師強制損失（プール平均）。縦軸は対数。</figcaption></figure>
+<p>応答トークン損失では、学習の有無によってモデル間の優劣が入れ替わる。<strong>SFT 全件（対話形式）</strong>では SFT 0.028・GRPO 0.028 が pretrain 4.041 より大幅に低い。一方、<strong>コード OOD 12 問の正解コード</strong>に対しては pretrain 1.957 が最小である。事前学習モデルは指示形式のチャットは扱えないが、コードの続きとしては TinyCodes 分布に沿って正解コードへ確率を置けている。逆に <strong>output 14 件（学習内）</strong>は pretrain 5.766 が最も悪く、SFT 0.001・GRPO 0.001 が低い。</p>
+<p><strong>足し算</strong>では、学習内 81 問の応答損失が SFT 0.407・GRPO 0.459・pretrain 9.037 であるのに対し、学習外 33 問は SFT 3.166・GRPO 5.403・pretrain 8.240 と大きく上昇する（SFT で 2.76 nats/token 増、GRPO で 4.94 nats/token 増）。SFT・GRPO は学習外の正解トークンにほとんど確率を置けていない。項目間 SD は SFT 全件で pretrain 2.15・SFT 0.20・GRPO 0.32 と大きく、平均値だけでは項目による偏りを表しきれない。OOD コード関数課題では GRPO の損失が 2.074 と SFT 2.043 より高い。</p>
+
+<h2>4.2 足し算 81 問（1+1〜9+9・学習内）</h2>
+<figure><img src="assets/fig3_addition_accuracy.png" style="width:100%"><figcaption>図3. 足し算の正答率。左: 学習内 81 問、右: 学習外 33 問。棒は温度 1.0 サンプリングの平均 ± SD（5 シード）、菱形は貪欲法。数値はサンプリング平均。</figcaption></figure>
+<table style="table-layout:fixed">
+<colgroup><col style="width:14%"><col style="width:9%"><col style="width:13%"><col style="width:15%"><col style="width:12%"><col style="width:11%"><col style="width:13%"><col style="width:13%"></colgroup>
+<thead><tr>
+<th class="">モデル</th>
+<th class="c">貪欲法 正答率</th>
+<th class="c">Wilson 95% CI</th>
+<th class="c">T=1.0 平均 ± SD</th>
+<th class="c">最小–最大</th>
+<th class="c">厳密一致率（貪欲法）</th>
+<th class="c">整数応答率（貪欲法）</th>
+<th class="c">EOS 率（貪欲法）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">事前学習</td>
+<td class="c">0/81 (0.0%)</td>
+<td class="c">[0.0%, 4.5%]</td>
+<td class="c">0.0% ± 0.0%</td>
+<td class="c">0.0%–0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">4.9%</td>
+<td class="c">95.1%</td>
+</tr>
+<tr>
+<td class="">SFT</td>
+<td class="c">44/81 (54.3%)</td>
+<td class="c">[43.5%, 64.7%]</td>
+<td class="c">49.4% ± 5.7%</td>
+<td class="c">43.2%–54.3%</td>
+<td class="c">54.3%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class="">GRPO</td>
+<td class="c">67/81 (82.7%)</td>
+<td class="c">[73.1%, 89.4%]</td>
+<td class="c">83.0% ± 0.6%</td>
+<td class="c">82.7%–84.0%</td>
+<td class="c">82.7%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表3. 学習内 81 問の足し算正答率。正答 = 応答中の最後の整数が答えと一致。厳密一致 = 応答全体が答えの数字のみ。EOS 率は終端トークンで停止した割合。</div>
+<p>貪欲法では <strong>pretrain 0/81（0.0%、Wilson 95% CI [0.0%, 4.5%]）</strong>、<strong>SFT 44/81（54.3%、[43.5%, 64.7%]）</strong>、<strong>GRPO 67/81（82.7%、[73.1%, 89.4%]）</strong> であった。事前に予測した「SFT ≒ GRPO ≒ 100%」は支持されない。pretrain は EOS 率 95.1% で、貪欲法の応答 81 件のうち 73 件が空（残りも TinyCodes のコメント片 "# Username: John" 等）であり、整数応答率は 4.9% にとどまる。SFT は 81 問すべてで終端トークンまで整数だけの応答（整数応答率 100.0%・厳密一致率 54.3%）を返すが、正答は 44/81 にとどまる。GRPO は形式を保ったまま 67/81 に改善したが、14 問の誤答が残る。</p>
+<p>SFT と GRPO の貪欲法の正誤を問題単位で突き合わせると、GRPO は SFT が誤答した 37 問のうち 29 問を正答に変えた一方、SFT が正答していた 6 問を新たに誤答にし、両者に共通する誤答が 8 問残った。誤りの方向は、SFT では答えとの差が −1（17 問）と +1（16 問）にほぼ二分されるのに対し、GRPO では −1 が 9 問と多く（例: 3+5=→7、4+4=→7、5+5=→9）、1 小さい方向に偏る。GRPO は 500 iters の報酬最適化で未学習の対応を多く解消したが、完全な暗記・完全な正答には至っていない。</p>
+<p>温度 1.0 のサンプリングでは、SFT が <strong>49.4% ± 5.7%</strong>（最小–最大 43.2%–54.3%）、GRPO が <strong>83.0% ± 0.6%</strong>（82.7%–84.0%）であった。プール正答率（81 問×5 シード）は SFT 49.4%、GRPO 83.0%。5 シードを通じた問題単位の正誤を見ると、SFT は常に正答 20 問・常に誤答 16 問・シードで正誤が変わる問題 45 問であるのに対し、GRPO は常に正答 67 問・常に誤答 13 問・変化する問題は 1 問（4+4= のみ）であった。GRPO は正答率を上げると同時に、サンプリングの揺れを大きく減らし、誤答もほぼ確定的な少数の問題に集約した。</p>
+
+<h2>4.3 学習外の足し算 33 問</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:14%"><col style="width:9%"><col style="width:13%"><col style="width:15%"><col style="width:12%"><col style="width:11%"><col style="width:13%"><col style="width:13%"></colgroup>
+<thead><tr>
+<th class="">モデル</th>
+<th class="c">貪欲法 正答率</th>
+<th class="c">Wilson 95% CI</th>
+<th class="c">T=1.0 平均 ± SD</th>
+<th class="c">最小–最大</th>
+<th class="c">厳密一致率（貪欲法）</th>
+<th class="c">整数応答率（貪欲法）</th>
+<th class="c">EOS 率（貪欲法）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">事前学習</td>
+<td class="c">1/33 (3.0%)</td>
+<td class="c">[0.5%, 15.3%]</td>
+<td class="c">0.6% ± 1.4%</td>
+<td class="c">0.0%–3.0%</td>
+<td class="c">0.0%</td>
+<td class="c">3.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class="">SFT</td>
+<td class="c">0/33 (0.0%)</td>
+<td class="c">[0.0%, 10.4%]</td>
+<td class="c">0.0% ± 0.0%</td>
+<td class="c">0.0%–0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class="">GRPO</td>
+<td class="c">0/33 (0.0%)</td>
+<td class="c">[0.0%, 10.4%]</td>
+<td class="c">0.0% ± 0.0%</td>
+<td class="c">0.0%–0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">97.0%</td>
+<td class="c">97.0%</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表3a. 学習外 33 問（0 を含む 5 問・10 を含む 18 問・2 桁/混合 10 問）の正答率。</div>
+<figure><img src="assets/fig5_addition_ood_categories.png" style="width:72%"><figcaption>図5. 学習外の足し算：カテゴリ別の貪欲法正答率（棒の上は正解数/問数）。</figcaption></figure>
+<table style="table-layout:fixed">
+<colgroup><col style="width:24%"><col style="width:16%"><col style="width:28%"><col style="width:32%"></colgroup>
+<thead><tr>
+<th class="">カテゴリ</th>
+<th class="">モデル</th>
+<th class="c">貪欲法 正答率</th>
+<th class="c">T=1.0 平均 ± SD</th>
+</tr></thead><tbody>
+<tr>
+<td class="">0 を含む (5 問)</td>
+<td class="c">事前学習</td>
+<td class="c">1/5 (20.0%)</td>
+<td class="c">4.0% ± 8.9%</td>
+</tr>
+<tr>
+<td class="">0 を含む (5 問)</td>
+<td class="c">SFT</td>
+<td class="c">0/5 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">0 を含む (5 問)</td>
+<td class="c">GRPO</td>
+<td class="c">0/5 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">10 を含む (18 問)</td>
+<td class="c">事前学習</td>
+<td class="c">0/18 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">10 を含む (18 問)</td>
+<td class="c">SFT</td>
+<td class="c">0/18 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">10 を含む (18 問)</td>
+<td class="c">GRPO</td>
+<td class="c">0/18 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">2 桁・混合 (10 問)</td>
+<td class="c">事前学習</td>
+<td class="c">0/10 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">2 桁・混合 (10 問)</td>
+<td class="c">SFT</td>
+<td class="c">0/10 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">2 桁・混合 (10 問)</td>
+<td class="c">GRPO</td>
+<td class="c">0/10 (0.0%)</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表3b. 学習外の足し算のカテゴリ別正答率。</div>
+<p>学習内 81 問から学習外 33 問に移ると、貪欲法の正答率は pretrain 0.0% → 3.0%、SFT 54.3% → 0.0%、GRPO 82.7% → 0.0% と全モデルで大きく低下した。SFT と GRPO の学習内–学習外の差はそれぞれ 54.3 ポイント、82.7 ポイントであり、学習外 33 問は 3 モデルとも正答 0 に近い（pretrain の 1/33 は 0+1= に対する "# Username: John\n1\n" の末尾の数字 1 が偶然一致したもので、演算による正答ではない）。カテゴリ別では、SFT と GRPO は 0 を含む 5 問・10 を含む 18 問・2 桁/混合 10 問のすべてで貪欲法 0 問、サンプリングも全シード 0% であった（表3b）。</p>
+<p>興味深いのは、学習外でも応答の形式は崩れない点である。貪欲法の整数応答率は SFT 100.0%（33/33）、GRPO 97.0%（32/33、残り 1 件は 0+0= に対する通常会話文）で、両モデルとも「整数を 1 つ返す」形式は保っている。しかしその値は正答に結びつかない。SFT の応答は 0+0=→10、0+1=→2、0+9=→13、1+0=→2、9+0=→13、10+1=〜10+3=→10、10+4=〜10+6=→11、10+7=〜10+9=→13 のように、学習済みの小数の答え（2, 10, 11, 13 など）へ崩れる。GRPO では 0+1=→2、0+9=→18、9+0=→15、10+1=→8 と 1+10=→8、10+2=→9 と 2+10=→9 のように、被演算子の順序を入れ替えても同じ値を返す対称的な傾向が見られるが、いずれも誤答であり、2 桁同士でも 11+11=→2、12+12=→3、19+19=→10 など 1 桁の答えに潰れる。応答損失は SFT が 81 問 0.407 → 33 問 3.166、GRPO が 0.459 → 5.403 と上昇し、学習外の正解トークンに確率を置けていない。特に GRPO は SFT より OOD 損失が 2.24 高い。</p>
+<p>生成例（貪欲法）:</p>
+<ul>
+<li><strong>SFT</strong>: <span class='mono'>0+0=</span> → 「10」（正解 0）</li><li><strong>SFT</strong>: <span class='mono'>0+1=</span> → 「2」（正解 1）</li><li><strong>SFT</strong>: <span class='mono'>0+9=</span> → 「13」（正解 9）</li>
+<li><strong>GRPO</strong>: <span class='mono'>0+0=</span> → 「What else done. Would you like to t」（正解 0）</li><li><strong>GRPO</strong>: <span class='mono'>0+1=</span> → 「2」（正解 1）</li><li><strong>GRPO</strong>: <span class='mono'>0+9=</span> → 「18」（正解 9）</li>
+<li><strong>pretrain</strong>: <span class='mono'>0+0=</span> → 「# Username: John Doe\n」（正解 0）</li><li><strong>pretrain</strong>: <span class='mono'>0+9=</span> → 「# Username: John Doe\n」（正解 9）</li>
+</ul>
+
+<h2>4.4 生成コードの構文正答率</h2>
+<figure><img src="assets/fig4_code_syntax.png" style="width:74%"><figcaption>図4. 生成コードの構文正答率（compile 成功）。上段: 学習内、下段: 学習外。棒は温度 1.0 サンプリングの平均 ± SD、菱形は貪欲法。空応答は不正解として分母に含む。</figcaption></figure>
+<table style="table-layout:fixed">
+<colgroup><col style="width:16%"><col style="width:9%"><col style="width:20%"><col style="width:11%"><col style="width:9%"><col style="width:9%"><col style="width:12%"><col style="width:14%"></colgroup>
+<thead><tr>
+<th class="">評価セット</th>
+<th class="">モデル</th>
+<th class="c">貪欲法 構文正答率 [Wilson 95% CI]</th>
+<th class="c">T=1.0 平均 ± SD</th>
+<th class="c">最小–最大</th>
+<th class="c">空応答率（貪欲法）</th>
+<th class="c">参照と完全一致（貪欲法）</th>
+<th class="c">EOS 率（貪欲法）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">output 14 件（学習内）</td>
+<td class="c">事前学習</td>
+<td class="c">1/14 (7.1%) [1.3%, 31.5%]</td>
+<td class="c">18.6% ± 24.5%</td>
+<td class="c">0.0%–57.1%</td>
+<td class="c">92.9%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">SFT</td>
+<td class="c">14/14 (100.0%) [78.5%, 100.0%]</td>
+<td class="c">100.0% ± 0.0%</td>
+<td class="c">100.0%–100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">GRPO</td>
+<td class="c">14/14 (100.0%) [78.5%, 100.0%]</td>
+<td class="c">100.0% ± 0.0%</td>
+<td class="c">100.0%–100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class="">コード課題 60 件（学習内）</td>
+<td class="c">事前学習</td>
+<td class="c">23/60 (38.3%) [27.1%, 51.0%]</td>
+<td class="c">23.3% ± 19.0%</td>
+<td class="c">0.0%–46.7%</td>
+<td class="c">33.3%</td>
+<td class="c">0.0%</td>
+<td class="c">75.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">SFT</td>
+<td class="c">60/60 (100.0%) [94.0%, 100.0%]</td>
+<td class="c">99.3% ± 0.9%</td>
+<td class="c">98.3%–100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">78.3%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">GRPO</td>
+<td class="c">60/60 (100.0%) [94.0%, 100.0%]</td>
+<td class="c">99.7% ± 0.7%</td>
+<td class="c">98.3%–100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">80.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class="">output 未知語 6 件（学習外）</td>
+<td class="c">事前学習</td>
+<td class="c">0/6 (0.0%) [0.0%, 39.0%]</td>
+<td class="c">13.3% ± 18.3%</td>
+<td class="c">0.0%–33.3%</td>
+<td class="c">100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">SFT</td>
+<td class="c">6/6 (100.0%) [61.0%, 100.0%]</td>
+<td class="c">100.0% ± 0.0%</td>
+<td class="c">100.0%–100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">GRPO</td>
+<td class="c">6/6 (100.0%) [61.0%, 100.0%]</td>
+<td class="c">100.0% ± 0.0%</td>
+<td class="c">100.0%–100.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class="">関数課題 12 件（学習外）</td>
+<td class="c">事前学習</td>
+<td class="c">8/12 (66.7%) [39.1%, 86.2%]</td>
+<td class="c">35.0% ± 32.0%</td>
+<td class="c">0.0%–75.0%</td>
+<td class="c">16.7%</td>
+<td class="c">0.0%</td>
+<td class="c">83.3%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">SFT</td>
+<td class="c">7/12 (58.3%) [32.0%, 80.7%]</td>
+<td class="c">61.7% ± 13.9%</td>
+<td class="c">50.0%–83.3%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+</tr>
+<tr>
+<td class=""></td>
+<td class="c">GRPO</td>
+<td class="c">7/12 (58.3%) [32.0%, 80.7%]</td>
+<td class="c">53.3% ± 12.6%</td>
+<td class="c">33.3%–66.7%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">100.0%</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表4. 生成コードの構文正答率ほか。評価セットの並びは上から学習内 output 14 件、学習内コード 60 件、学習外 output 未知語 6 件、学習外関数課題 12 件。</div>
+<p>事前学習モデルは、同じ <span class="mono">### Instruction</span> プロンプトに対して、短い <span class="mono">output X</span> 指示ではほぼ空応答になる（output 14 件の貪欲法で構文正答率 7.1%（1/14）、空応答率 92.9%、EOS 率 100.0%、未知語 6 件は 0/6・空応答 100%）。しかし関数課題文（"write a function ..."）では TinyCodes 風のコードを生成し、貪欲法の構文正答率は 66.7%（8/12）、サンプリングは 35.0% ± 32.0%（シード間 0–75%）に達する。ただしその 8 件は <span class="mono">class Employee</span> やコメントなど課題と無関係なコードで、対象関数名を含む応答は 0/12 であった。学習内コード 60 件でも pretrain は貪欲法 38.3%（23/60、空応答 20 件）と、プロンプトの見た目によって構文正答率が大きく変わる。</p>
+<p>SFT と GRPO は、学習内の <span class="mono">output 14</span> 件で貪欲法・サンプリングとも 14/14（構文 100%、参照と完全一致 100%）、学習内コード 60 件で貪欲法 60/60（T=1.0 の構文 99.3% ± 0.9%・99.7% ± 0.7%）と高い。ただし参照応答との完全一致率はコード 60 件で SFT 78.3%（47/60）・GRPO 80.0%（48/60）であり、学習内でも逐語的な暗記ではなく、構文が通る別のコードを返す場合がある。学習外の <span class="mono">output</span> 未知語 6 件は SFT・GRPO とも貪欲法 6/6・T=1.0 100% で構文は保たれるが、<strong>生成された文字列は正しい語ではない</strong>（SFT の例: output jazz → <span class="mono">print('ze')</span>、output quince → <span class="mono">print('quality')</span>、output quartz → <span class="mono">print('quart')</span>、output onyx → <span class="mono">print('test')</span>）。正しい語を含む応答は 0/6、参照との完全一致も 0/6 である。学習したテンプレートの表層（<span class="mono">print('...')</span>）は未知語に転移するが、語そのものは転移しない。</p>
+<p>学習外の関数課題 12 件では、貪欲法の構文正答率は pretrain 66.7%（8/12）、SFT 58.3%（7/12）、GRPO 58.3%（7/12）、T=1.0 では pretrain 35.0% ± 32.0%、SFT 61.7% ± 13.9%、GRPO 53.3% ± 12.6% であった。SFT と GRPO の構文正答率は学習内の 100% から約 58%（貪欲法）に低下し、GRPO はサンプリング平均で SFT より 8.3 ポイント低いが、SD は 13.9% と 12.6% で重なる（12 問・5 シードの小標本）。さらに、構文が通ることと指示に従うことは別である。対象関数名を含む応答は pretrain 0/12、SFT 2/12、GRPO 2/12 で、構文成功かつ関数名を含むものは SFT・GRPO とも 1/12（<span class="mono">flatten_nested</span> の 1 件のみ）であった。SFT の構文正例の多くは <span class="mono">kebab_to_snake</span> に対して <span class="mono">def factorial_iter(n)</span> を返す等、構文は正しいが課題に答えていないコードである。pretrain の 8/12 もすべて無関係なコードであり、<strong>構文正答率だけでは指示追従や意味的正しさを測れない</strong>。</p>
+
+<h2>4.5 ばらつき（温度 1.0・5 シード）</h2>
+<figure><img src="assets/fig6_seed_variability.png" style="width:100%"><figcaption>図6. シードごとの正答率（点）と平均（横線）。左列は足し算（上: 81 問、下: 33 問）、右列はコード構文（上: コード 60 件、下: 関数 12 件）。</figcaption></figure>
+<table style="table-layout:fixed">
+<colgroup><col style="width:18%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:17%"></colgroup>
+<thead><tr>
+<th class="">課題</th>
+<th class="">モデル</th>
+<th class="c">20261217</th>
+<th class="c">20261218</th>
+<th class="c">20261219</th>
+<th class="c">20261220</th>
+<th class="c">20261221</th>
+<th class="c">平均 ± SD</th>
+</tr></thead><tbody>
+<tr>
+<td class="">足し算 81（内）</td>
+<td class="c">事前学習</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">足し算 81（内）</td>
+<td class="c">SFT</td>
+<td class="c">54.3%</td>
+<td class="c">43.2%</td>
+<td class="c">43.2%</td>
+<td class="c">54.3%</td>
+<td class="c">51.9%</td>
+<td class="c">49.4% ± 5.7%</td>
+</tr>
+<tr>
+<td class="">足し算 81（内）</td>
+<td class="c">GRPO</td>
+<td class="c">82.7%</td>
+<td class="c">84.0%</td>
+<td class="c">82.7%</td>
+<td class="c">82.7%</td>
+<td class="c">82.7%</td>
+<td class="c">83.0% ± 0.6%</td>
+</tr>
+<tr>
+<td class="">足し算 33（外）</td>
+<td class="c">事前学習</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">3.0%</td>
+<td class="c">0.6% ± 1.4%</td>
+</tr>
+<tr>
+<td class="">足し算 33（外）</td>
+<td class="c">SFT</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">足し算 33（外）</td>
+<td class="c">GRPO</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">output 14（内）</td>
+<td class="c">事前学習</td>
+<td class="c">28.6%</td>
+<td class="c">0.0%</td>
+<td class="c">57.1%</td>
+<td class="c">0.0%</td>
+<td class="c">7.1%</td>
+<td class="c">18.6% ± 24.5%</td>
+</tr>
+<tr>
+<td class="">output 14（内）</td>
+<td class="c">SFT</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">output 14（内）</td>
+<td class="c">GRPO</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">コード 60（内）</td>
+<td class="c">事前学習</td>
+<td class="c">23.3%</td>
+<td class="c">10.0%</td>
+<td class="c">46.7%</td>
+<td class="c">0.0%</td>
+<td class="c">36.7%</td>
+<td class="c">23.3% ± 19.0%</td>
+</tr>
+<tr>
+<td class="">コード 60（内）</td>
+<td class="c">SFT</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">98.3%</td>
+<td class="c">100.0%</td>
+<td class="c">98.3%</td>
+<td class="c">99.3% ± 0.9%</td>
+</tr>
+<tr>
+<td class="">コード 60（内）</td>
+<td class="c">GRPO</td>
+<td class="c">98.3%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">99.7% ± 0.7%</td>
+</tr>
+<tr>
+<td class="">未知語 6（外）</td>
+<td class="c">事前学習</td>
+<td class="c">33.3%</td>
+<td class="c">0.0%</td>
+<td class="c">33.3%</td>
+<td class="c">0.0%</td>
+<td class="c">0.0%</td>
+<td class="c">13.3% ± 18.3%</td>
+</tr>
+<tr>
+<td class="">未知語 6（外）</td>
+<td class="c">SFT</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">未知語 6（外）</td>
+<td class="c">GRPO</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0%</td>
+<td class="c">100.0% ± 0.0%</td>
+</tr>
+<tr>
+<td class="">関数 12（外）</td>
+<td class="c">事前学習</td>
+<td class="c">33.3%</td>
+<td class="c">8.3%</td>
+<td class="c">58.3%</td>
+<td class="c">0.0%</td>
+<td class="c">75.0%</td>
+<td class="c">35.0% ± 32.0%</td>
+</tr>
+<tr>
+<td class="">関数 12（外）</td>
+<td class="c">SFT</td>
+<td class="c">58.3%</td>
+<td class="c">66.7%</td>
+<td class="c">83.3%</td>
+<td class="c">50.0%</td>
+<td class="c">50.0%</td>
+<td class="c">61.7% ± 13.9%</td>
+</tr>
+<tr>
+<td class="">関数 12（外）</td>
+<td class="c">GRPO</td>
+<td class="c">33.3%</td>
+<td class="c">58.3%</td>
+<td class="c">66.7%</td>
+<td class="c">50.0%</td>
+<td class="c">58.3%</td>
+<td class="c">53.3% ± 12.6%</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表5. シード別の正答率・構文正答率（温度 1.0）。</div>
+<p>貪欲法は乱数を使わないためシードに依存せず、再現性テストでも同じ出力が得られた。温度 1.0 のサンプリングでは、同じプロンプト・同じモデルでもシードによって結果が変動した。シード間 SD は足し算 81 問で SFT 5.7%・GRPO 0.6%、足し算 33 問で SFT 0.0%・GRPO 0.0%（いずれも全問不正解のため 0）、コード 60 件の構文で SFT 0.9%・GRPO 0.7%、output 14 件で SFT・GRPO とも 0.0%、未知語 6 件で SFT・GRPO とも 0.0%、関数 12 件で SFT 13.9%・GRPO 12.6% であった。</p>
+<p>重要なのは、同じ温度 1.0 でもばらつきの大きさがモデルと課題で大きく異なる点である。SFT の足し算 81 問は 5 シードを通じて常に正答 20 問・常に誤答 16 問・正誤が入れ替わる問題 45 問（例: 1+6= の応答が 4,4,4,7,4）で、SD 5.7% と揺れる。GRPO では常に正答 67 問・常に誤答 13 問・変化する問題は 1 問のみで、SD は 0.6% と小さい。逆に SFT/GRPO の学習内コード（60 件）は構文がほぼ常に正しく、SD は 1% 未満である。事前学習モデルは、関数課題文などの長いプロンプトで「即 EOS で空」か「コードを生成するか」がシードで分かれ、output 14 件の構文正答率はシード間で 0.0%–57.1%（SD 24.5%）、関数 12 件では 0.0%–75.0%（SD 32.0%）と大きなシード依存を示した。テスト件数が小さいセット（6 件・12 件・14 件）では 1 件の正誤が 7〜17 ポイントの変動になるため、SD の大きさだけで安定性を比較できない点に注意する。</p>
+
+<h2>4.6 生成例（貪欲法・抜粋）</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:15%"><col style="width:10%"><col style="width:75%"></colgroup>
+<thead><tr>
+<th class="">課題</th>
+<th class="">モデル</th>
+<th class="">入力 → 応答（抜粋）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">足し算 1+1=（内）</td>
+<td class="c">事前学習</td>
+<td class="c">1+1= → （空・不正解）</td>
+</tr>
+<tr>
+<td class="">足し算 1+1=（内）</td>
+<td class="c">SFT</td>
+<td class="c">1+1= → 「2」</td>
+</tr>
+<tr>
+<td class="">足し算 1+1=（内）</td>
+<td class="c">GRPO</td>
+<td class="c">1+1= → 「2」</td>
+</tr>
+<tr>
+<td class="">足し算 OOD（外）</td>
+<td class="c">事前学習</td>
+<td class="c">0+0= → 「# Username: John Doe\n」（正解 0）</td>
+</tr>
+<tr>
+<td class="">足し算 OOD（外）</td>
+<td class="c">SFT</td>
+<td class="c">0+0= → 「10」（正解 0）</td>
+</tr>
+<tr>
+<td class="">足し算 OOD（外）</td>
+<td class="c">GRPO</td>
+<td class="c">0+0= → 「What else done. Would you like to t」（正解 0）</td>
+</tr>
+<tr>
+<td class="">output 14（内）</td>
+<td class="c">事前学習</td>
+<td class="c">output info → 「# Foxe\n」</td>
+</tr>
+<tr>
+<td class="">output 14（内）</td>
+<td class="c">SFT</td>
+<td class="c">output welcome → 「print(&#x27;welcome&#x27;)」</td>
+</tr>
+<tr>
+<td class="">output 14（内）</td>
+<td class="c">GRPO</td>
+<td class="c">output welcome → 「print(&#x27;welcome&#x27;)」</td>
+</tr>
+<tr>
+<td class="">関数 12（外）・構文正例（内容は要確認）</td>
+<td class="c">SFT</td>
+<td class="c">write a function kebab_to_snake(s) that conv… → 「def factorial_iter(n):\n    result = 1\n    for i in range(1, n+1):\n        result *= i\n    r…」</td>
+</tr>
+<tr>
+<td class="">関数 12（外）・構文不正例</td>
+<td class="c">SFT</td>
+<td class="c">write a function isosceles_area(base, height… → 「Area(1, base case). Use sorted() or maps.」</td>
+</tr>
+<tr>
+<td class="">関数 12（外）・構文正例（内容は要確認）</td>
+<td class="c">GRPO</td>
+<td class="c">write a function kebab_to_snake(s) that conv… → 「remove_duplicates = set()」</td>
+</tr>
+<tr>
+<td class="">関数 12（外）・構文不正例</td>
+<td class="c">GRPO</td>
+<td class="c">write a function rhombus_area(d1, d2) that r… → 「def area(s):\n    s = (s+ d1)*(s-c)\n    return s *.rhr-left」</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表6. 代表的な生成例。改行は \\n で表示。参照応答・詳細は generations_*.jsonl と examples.json を参照。</div>
+
+
+<h1 class="newpage">5. 考察</h1>
+<h2>5.1 学習段階による違い（事前学習 → SFT → GRPO）</h2>
+<p><strong>事前学習モデル</strong>は、コード言語モデルとしては 3 モデル中最も良い。TinyCodes NLL は 0.449（PPL 1.57）で最小、関数 OOD 12 問の正解コードへの応答損失も 1.957 で最小であった。一方、同じ <span class="mono">### Instruction</span> プロンプトでは、足し算 81 問の貪欲法正答率 0/81（EOS 率 95.1%）、output 14 件は 13/14 が空応答（構文 7.1%）、未知語 output 6 件は空応答 100%（構文 0/6）と、短いテンプレート系プロンプトでは終端トークンを即座に出す。しかし関数課題文（"write a function ..."）では TinyCodes 風のコードを生成し、貪欲法の構文正答率 66.7%（8/12）に達した。ただしそのすべては課題と無関係なコード（<span class="mono">class Employee</span>、コメント、別の関数など）で、対象関数名を含むものは 0/12 であった。つまり pretrain の低成績は、単純な「コードが書けない」ではなく、①チャット形式（短い output 指示）を知らないことによる形式のミスマッチ、②長い課題文にはコードの続きとして反応するが指示には追従しないこと、の 2 面からなる。公式 <span class="mono">ch03/02_generate.py</span> の素の <span class="mono">def</span> プロンプトで自然なコードが生成されること、応答損失が output 14 件で最も悪く（5.766）関数 OOD の正解コードで最も良い（1.957）ことが、この解釈と整合する。</p>
+<p><strong>SFT モデル</strong>は、チャット形式と学習データ内のタスクを獲得した。SFT 全件の応答損失は 0.028（pretrain 4.041）、output 14 件は構文 14/14・完全一致 14/14（応答損失 0.001）、学習内コード 60 件は構文 60/60・完全一致 47/60（応答損失 0.034）である。しかし 81 問の応答損失は 0.407 と output 14 件の 0.001 よりはるかに高く、貪欲法の正答率は 44/81（54.3%）にとどまる。同じ 81 問が学習データに含まれるのに 100% ではないのは、81 問が同一テンプレートで答えだけが異なる多対多の対応であり、500 iters・batch 32 の学習では全問を確実に区別しきれていないためと解釈できる。誤りの多くは答えとの差が ±1（−1 が 17 問、+1 が 16 問）で、近い答えの混同である。学習外では足し算 33 問が貪欲法 0/33（応答損失 3.166）、output 未知語 6 件は構文 6/6 だが正しい語は 0/6（完全一致 0/6）、関数課題 12 件は構文 7/12 で構文と関数名の両方が正しいのは 1/12 にとどまった。その代償として TinyCodes NLL が 1.609（PPL 5.00、pretrain の 1.57 から悪化）となり、コード言語モデルとしての忘却が起きた。つまり SFT は「学習した対話形式と学習内の出力テンプレート」には強く適合するが、学習内の 81 問ですら完全には覚えきれず、学習外への汎化は表層テンプレートの範囲にとどまる。</p>
+<p><strong>GRPO モデル</strong>は、SFT からの追加学習で報酬（81 問の最後の整数一致）を最適化した。81 問の貪欲法正答率は 67/81（82.7%、Wilson 95% CI [73.1%, 89.4%]）で SFT の 44/81 から 23 問改善し、温度 1.0 の平均は 83.0% ± 0.6%（SFT 49.4% ± 5.7%）と揺れも大きく減った。問題単位では SFT の誤答 37 問中 29 問を修正したが、SFT が正答していた 6 問を新たに誤答にし、共通の誤答 8 問が残る。誤答は −1 方向に偏り（14 問中 9 問）、完全な暗記・正答には至っていない。一方、範囲外 33 問は貪欲法 0/33・サンプリングも 0% で、応答損失は 5.403 と SFT（3.166）より 2.24 悪化した。コードは SFT とほぼ同じ（output 14/14、コード 60/60、未知語 6/6 構文だが語は不一致、関数 OOD は構文 7/12・T=1.0 53.3% ± 12.6% で SFT より平均がやや低い）、TinyCodes NLL は 1.645 と SFT よりわずかに悪化した。GRPO は「報酬が与えられた 81 問を正しく答える」方向には明確に効いたが、報酬の与えられていない範囲外では正解確率を下げており、報酬への過適合が起きている。</p>
+
+<h2>5.2 学習データ内と学習データ外の違い</h2>
+<p>本実験の最も明確な結果は、<strong>学習内と学習外で成績が大きく異なる</strong>ことである。足し算では、学習内 81 問の貪欲法正答率が SFT 54.3%・GRPO 82.7% であるのに対し、学習外 33 問では SFT 0.0%・GRPO 0.0% に落ちる。応答損失も 81 問から 33 問で SFT 0.407 → 3.166、GRPO 0.459 → 5.403 と増える。正答率だけでなく、正解トークンに確率を置けていない点でも汎化の欠如が確認できる。さらに、学習外でも SFT は 33/33・GRPO は 32/33 で整数形式の応答を返しており、「形式だけが学習内から転移し、正しい値は転移しない」ことが分かる。</p>
+<p>コードでは、学習外でも <span class="mono">output</span> テンプレートの未知語 6 件は SFT 6/6・GRPO 6/6 の構文正答が得られた。しかし生成された文字列は <span class="mono">print('ze')</span>、<span class="mono">print('quality')</span>、<span class="mono">print('test')</span> などで、正しい語を含む応答は 0/6、完全一致も 0/6 である。学習したテンプレート（<span class="mono">output X → print('X')</span>）の<strong>表層的な構文</strong>は未知語に転移するが、語の内容は転移しない。未知の関数名・課題を求める 12 件では SFT 7/12・GRPO 7/12 と構文正答率が低下し、さらに構文が通っても対象関数名を含む有効な応答は SFT・GRPO とも 1/12（<span class="mono">flatten_nested</span> のみ）であった。SFT の構文正例には <span class="mono">kebab_to_snake</span> に対して <span class="mono">def factorial_iter(n)</span> を返す例、<span class="mono">collatz_steps</span> に対して <span class="mono">def count_words(s)</span> を返す例など、構文は正しいが課題と無関係なコードが多く含まれる。OOD 関数課題の参照コード（著者作成の正解）への応答損失も、SFT 2.043・GRPO 2.074 で pretrain 1.957 より高く、モデルが正しいコードのトークン列に確率を置けていないことが分かる。</p>
+<p>なお、学習内の数値は公開モデルがそのデータで学習済みであることに強く依存する。特に SFT の 81 件、GRPO の 81 問は完全な学習対象である。それでも SFT の 81 問が 44/81、GRPO が 67/81 にとどまることは、学習データ内であっても単純な丸暗記ではなく、学習の進行（500 iters）や最適化の程度に依存することを示している。一方、output 14 件（応答損失 0.001・完全一致 100%）や GRPO の 81 問の一部はほぼ確実に記憶しており、学習内成績を汎化性能の推定値として扱うことはできない。</p>
+
+<h2>5.3 足し算 81 問の正答率が示すもの</h2>
+<div class="callout warn"><div class="h">結論</div>足し算 81 問（1+1〜9+9）の正答率は、<strong>「足し算ができるか」ではなく「学習データ内の 81 問とその答えをどれだけ記憶・最適化したか」</strong>を測っている。SFT の学習データ 1,092 件のうち 81 件は <span class="mono">i+j=</span> に対する答えそのものであり、GRPO は同じ 81 問を報酬で学習している。貪欲法の正答率は SFT 44/81（54.3%）・GRPO 67/81（82.7%）で、範囲外 33 問では SFT 0/33・GRPO 0/33 に落ちる。特に GRPO は 81 問のうち 67 問だけを確実に正答できる状態で、範囲外への正答は 1 問もない。学習内・外の落差が、この正答率の意味を直接示している。</div>
+<p>この点は評価設計に実務的な含意を持つ。配布モデルの足し算 81 問の正答率を「算術能力」の指標として報告すると、SFT/GRPO については学習集合上の記憶・報酬最適化の成績を能力と誤認するおそれがある。少なくとも、(a) 81 問が学習データに含まれるかどうかを明記する、(b) 範囲外（0、10 以上、2 桁）の足し算を必ず併記する、(c) 正答率だけでなく応答損失・厳密一致率・ばらつきを見る、ことが必要である。本実験では、SFT・GRPO とも範囲外で 0/33 でありながら、整数応答率は SFT 100.0%・GRPO 97.0% と形式だけは保たれていた。また GRPO は 81 問で厳密一致率 82.7%（SFT 54.3%）と全問数字のみで答えており、報酬の定義「最後の整数」に沿った応答形式が徹底されている。ただし GRPO の範囲外の応答（0+1=→2、10+1=→8、1+10=→8 など）は被演算子を入れ替えても同じ値を返す対称的な崩れ方をしており、学習した 1..9 の答えの表から外挿しているわけではない。81 問は 1 桁同士の足し算に限られ、桁上がりや 0・10 以上への外挿は起きていない。</p>
+
+<h2>5.4 仮説の検証</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:22%"><col style="width:66%"><col style="width:12%"></colgroup>
+<thead><tr>
+<th class="">仮説</th>
+<th class="">結果</th>
+<th class="c">判定</th>
+</tr></thead><tbody>
+<tr>
+<td class="">H1a TinyCodes 損失 pretrain 最小</td>
+<td class="c">NLL: pretrain 0.449 / SFT 1.609 / GRPO 1.645。bootstrap 95% CI は 3 モデルで重ならない。</td>
+<td class="c">支持</td>
+</tr>
+<tr>
+<td class="">H1b 対話形式損失 SFT/GRPO ≪ pretrain</td>
+<td class="c">SFT 全件: pretrain 4.041 / SFT 0.028 / GRPO 0.028。</td>
+<td class="c">支持</td>
+</tr>
+<tr>
+<td class="">H1c 81 問損失 GRPO ≲ SFT ≪ pretrain</td>
+<td class="c">81 問: SFT 0.407 / GRPO 0.459 / pretrain 9.037。≪ pretrain は支持。GRPO ≲ SFT は不支持（GRPO の方が高く、項目間 SD も 0.96 対 0.28）。</td>
+<td class="c">部分支持</td>
+</tr>
+<tr>
+<td class="">H1d OOD 損失は全モデルで高い・GRPO は改善しない</td>
+<td class="c">OOD 33 問: SFT 3.166 / GRPO 5.403 / pretrain 8.240。GRPO は SFT より悪化し、予測どおり。</td>
+<td class="c">支持</td>
+</tr>
+<tr>
+<td class="">H2 81 問 貪欲法ほぼ 100%（SFT/GRPO）・pretrain 0%・サンプリングで低下・ばらつき</td>
+<td class="c">貪欲法: SFT 44/81（54.3%）・GRPO 67/81（82.7%）で SFT/GRPO ≒100% は不支持。pretrain 0/81 は支持。T=1.0: SFT 49.4%±5.7%、GRPO 83.0%±0.6%。GRPO が SFT より高く安定という予測は支持。</td>
+<td class="c">部分支持</td>
+</tr>
+<tr>
+<td class="">H3 範囲外 33 問で大幅低下・81 問は学習内記憶</td>
+<td class="c">貪欲法 OOD: pretrain 1/33（偶然）・SFT 0/33・GRPO 0/33。SFT の学習内–外差 54.3pt、GRPO 82.7pt。整数形式は SFT 100.0%・GRPO 97.0% で保たれる（GRPO のみが保ちやすいという予測は不支持）。</td>
+<td class="c">支持（形式面は部分支持）</td>
+</tr>
+<tr>
+<td class="">H4 構文: pretrain ≈ 0%・学習内高・OOD 低下・GRPO やや低下</td>
+<td class="c">pretrain は output 14 件 7.1%・未知語 0/6 で予測どおりだが、関数 12 件は構文 66.7%（対象関数名 0/12）で「≈0%」は一般的には不支持。SFT/GRPO は学習内 100%、未知語は構文 6/6 だが語一致 0/6、関数 OOD は構文 58.3%（SFT/GRPO とも）。GRPO の T=1.0 は 53.3% 対 SFT 61.7% で低いが SD 重複。</td>
+<td class="c">部分支持</td>
+</tr>
+<tr>
+<td class="">H5 貪欲法は決定的・サンプリングはばらつく・コードの方がばらつきやすい</td>
+<td class="c">貪欲法の決定性は支持。SD: 足し算81 SFT 5.7% / GRPO 0.6%、コード60 SFT 0.9% / GRPO 0.7%、関数 OOD SFT 13.9% / GRPO 12.6%、pretrain output14 24.5%。ばらつきは課題・モデル依存で「コードの方が大きい」は一概には不支持。</td>
+<td class="c">部分支持</td>
+</tr>
+</tbody></table>
+<div class="tbl-note">表7. 仮説と結果の照合。判定は事前の予測の向きと結果の照合であり、差の大きさは信頼区間・SD と併せて解釈する。</div>
+
+<h2>5.5 測定の妥当性と限界</h2>
+<ul>
+<li><strong>学習データとの重複</strong>: 公開モデルは TinyCodes 全件・SFT 全件で学習済みであり、学習内セットは真のテストセットではない。本稿はこれを明示し、外部に作った OOD セット（足し算 33 問、コード 12＋6 問）で補っている。OOD コードは識別子・指示文の完全一致 0 件、8-gram 重複 0 件を検査したが、<strong>語彙的に未見であることと概念的に未見であることは異なる</strong>。たとえば <span class="mono">flatten_nested</span> は SFT に「flatten nested list」→ <span class="mono">def flatten(nested)</span> という類似の概念があり、<span class="mono">dedupe_preserve_order</span> も重複除去の概念が SFT に存在する。実際に構文と関数名の両方が一致した 1 件は <span class="mono">flatten_nested</span> であった。したがって本稿の「学習外コード」は厳密な概念 OOD ではない。</li>
+<li><strong>標本の大きさ</strong>: OOD セットは足し算 33 問、コードは 12 件・6 件・14 件と小さく、1 件の正誤が数 %〜十数 % を動かす。Wilson 95% CI とシード間 SD を併記したが、数 % の差を有意な差と断定できない。特に関数 12 件の SFT 61.7% ± 13.9% と GRPO 53.3% ± 12.6% の差は、SD が重なるため優劣の断定はできない。</li>
+<li><strong>指標の妥当性</strong>: 正答判定は GRPO の報酬と同じ「最後の整数」規則であり、モデルが途中に別の整数を出しても最後が合えば正答となる。厳密一致率を併記して補っている。構文正答率は <span class="mono">compile</span> 成功のみで、意味的な正しさ（実行テスト）は測っていない。実際に、学習外関数課題では構文が通っても対象関数名を含む有効な応答は 1/12 しかなく、SFT の構文正例のかなりの部分は課題と無関係なコードであった。また <span class="mono">output</span> 未知語 6 件は構文 100% でも正しい語は 0/6 であり、<strong>構文正答率は指示追従・内容の正しさを保証しない</strong>。補助指標として照合した「対象関数名・期待語を含むか」は正規表現による文字列一致であり、意味的正しさの完全な判定ではない。</li>
+<li><strong>条件の限界</strong>: 評価は 1 種類のプロンプト形式・生成長上限・温度設定・シード列で行った。プロンプトを変えた感度、温度 0.5 などの中間温度、多数決生成は未検証である。モデルは 1 つの学習済みチェックポイントのみで、学習途中の推移は見ていない。CPU 版 torch で実行しており、浮動小数点の差異により他環境でサンプリング結果が完全一致しない可能性はある（設定・シード・環境は記録済み）。</li>
+<li><strong>測定の正しさの担保</strong>: 公式の <span class="mono">generate</span>・<span class="mono">SFTDataset</span> との一致、手計算との一致、パディング不変性、リーク検査、シード再現性を 30 件のテストで確認した。評価コードと生データ（全生成結果・項目別損失・窓別損失）を実行ディレクトリに保存しており、再集計できる。</li>
+</ul>
+
+
+<h1>6. 各自の担当</h1>
+<p>本実験・レポート・発表資料は 1 名で実施した（班名・氏名は仮表記: group1 / 発表者。提出前に正式名称へ変更すること）。班で実施する場合は下表の氏名・分担を実際のものに差し替え、口頭試問（12/22）で各自が担当範囲を説明できるようにする。</p>
+<table>
+<thead><tr><th style="width:30%">担当範囲</th><th style="width:22%">担当者</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>実験設計・仮説</td><td class="c">発表者（仮）</td><td>評価セットの設計（学習内／学習外、OOD のリーク検査方針）、指標定義、仮説 H1〜H5 の事前記述。</td></tr>
+<tr><td>評価コード実装・テスト</td><td class="c">発表者（仮）<br>（AI 支援: Claude Code）</td><td><span class="mono">common.py</span>, <span class="mono">build_datasets.py</span>, <span class="mono">evaluate.py</span>, <span class="mono">test_eval.py</span> の実装と単体テスト 30 件の実行。</td></tr>
+<tr><td>本評価の実行・記録</td><td class="c">発表者（仮）</td><td>環境構築、モデル取得、<span class="mono">group1 / main_20261217</span> の実行、設定・環境・SHA256・生データの保存。</td></tr>
+<tr><td>集計・図表・考察</td><td class="c">発表者（仮）</td><td>損失・正答率・構文正答率・ばらつきの集計、図表作成、仮説検証と考察の執筆。</td></tr>
+<tr><td>発表資料・レポート作成</td><td class="c">発表者（仮）<br>（AI 支援: Claude Code）</td><td>スライド（PPTX/PDF）、レポート（PDF）、結果の表（XLSX/CSV/Markdown）の生成と校正。</td></tr>
+</tbody>
+</table>
+<p class="small">全工程の最終確認・提出・口頭試問での説明は発表者が行う。AI は環境構築の相談、コード実装の支援、テスト作成、図表・文書の生成支援に使用した（第7章）。</p>
+
+
+<h1>7. AI の利用記録</h1>
+<p>利用した AI: <strong>Claude Code</strong>（Anthropic のターミナル向けコーディングエージェント）、セッション日時 2026-12-17（日本時間）。対話の全文は Claude Code のセッションログに保存されている。詳細な記録（依頼内容、作業の流れ、生成・変更ファイル一覧、テスト内容、AI の誤りと修正、人間が確認すべき点）は <span class="mono">experiments/AI_LOG.md</span> に残した。以下に要約する。</p>
+<table>
+<thead><tr><th style="width:20%">利用場面</th><th style="width:28%">AI に依頼・生成させた内容</th><th>確認方法・人間の関与</th></tr></thead>
+<tbody>
+<tr><td>環境構築の調査</td><td>Python / torch / GPU の確認、<span class="mono">uv sync</span> の実行、Box 同期フォルダで遅い venv を Box 外へ移す対処、モデルのダウンロード。</td><td>AI が実行し結果を記録。モデルは SHA256 を保存し、公式 <span class="mono">ch03/02_generate.py</span> の実行で動作確認。ユーザーが課題文の修正版 <span class="mono">download.sh</span> を提示。</td></tr>
+<tr><td>データ・評価設計の補助</td><td>SFT データの構造調査（81 問が学習内であることの発見）、OOD 候補語彙の出現回数調査、評価セット案とリーク検査の実装。</td><td>AI_LOG.md に調査手順を記録。リーク検査はテストで強制（識別子・指示文 0 件、8-gram 0 件）。仮説は <span class="mono">HYPOTHESIS.md</span> に本実験前に記述。</td></tr>
+<tr><td>評価コードの実装</td><td><span class="mono">common.py</span>, <span class="mono">build_datasets.py</span>, <span class="mono">evaluate.py</span> などのコード生成、単体テスト 30 件の作成。</td><td>「生成したコードはテストで確かめる」に従い 30 テストを実行し全件 OK。公式 <span class="mono">generate</span>・<span class="mono">SFTDataset</span> との一致、手計算との一致を検証。</td></tr>
+<tr><td>本評価の実行</td><td>3 モデルの損失・生成評価の実行と、結果の保存（実行ごとのディレクトリ分離）。</td><td>実行ログ・設定・環境・SHA256・生データを保存。AI が実行し、結果の数値は <span class="mono">metrics.json</span> から表・図に自動反映。</td></tr>
+<tr><td>集計・図表・文書</td><td>表の整形、図の生成、スライド（PPTX→PDF）とレポート（HTML→PDF）の生成支援。</td><td>数値は <span class="mono">metrics.json</span> から取得。文書は AI の草案であり、提出前に発表者が内容・数値・表現を確認すること。</td></tr>
+</tbody>
+</table>
+<p><strong>AI の誤りと修正（記録）</strong>: ①プロジェクト内 <span class="mono">.venv</span> の構築が Box 同期で極端に遅くなった → Box 外に venv を作成。② <span class="mono">uv sync</span> が <span class="mono">uv.lock</span> を書き換えた → バージョンを変えないよう元に戻した。③構文判定を最初 <span class="mono">ast.parse</span> としていたが関数外 <span class="mono">return</span> を不正と判定しなかった → <span class="mono">compile</span> に変更。④テスト側のパディング・import・浮動小数点許容の誤りを修正。⑤ <span class="mono">HYPOTHESIS.md</span> の誤字を修正。</p>
+<p><strong>注意（人間が確認すべき点）</strong>: 仮説は環境確認用の数例のスモークテスト後に記述した（<span class="mono">HYPOTHESIS.md</span> に明記）。配布モデルは公開データで学習済みであり、厳密な未見テストセットは存在しない。コードの意味的な正しさは未評価。OOD セットは小規模。GitHub への push、班名・氏名の正式表記への変更、提出前の最終確認は発表者が行う。</p>
+
+
+<h1 class="newpage">付録A 成果物一覧・参照ファイル</h1>
+<table style="table-layout:fixed">
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<thead><tr>
+<th class="">成果物</th>
+<th class="">パス（experiments/ 以下）</th>
+</tr></thead><tbody>
+<tr>
+<td class="">課題1 発表資料（PPTX / PDF）</td>
+<td class="c"><span class='mono'>report/slides.pptx</span>, <span class='mono'>report/slides.pdf</span></td>
+</tr>
+<tr>
+<td class="">課題1 実験コード</td>
+<td class="c"><span class='mono'>src/</span>（common.py, build_datasets.py, evaluate.py, summarize_results.py, make_figures.py, make_xlsx.py, extract_examples.py, slidekit.py, build_slides.py, build_report.py）、<span class='mono'>tests/test_eval.py</span></td>
+</tr>
+<tr>
+<td class="">課題1 結果の表</td>
+<td class="c"><span class='mono'>report/result_tables.xlsx</span>, <span class='mono'>report/result_tables.md</span>, <span class='mono'>results/group1/main_20261217/tables/*.csv</span></td>
+</tr>
+<tr>
+<td class="">課題2 レポート（PDF / HTML）</td>
+<td class="c"><span class='mono'>report/report.pdf</span>, <span class='mono'>report/report.html</span></td>
+</tr>
+<tr>
+<td class="">仮説（実験前）</td>
+<td class="c"><span class='mono'>HYPOTHESIS.md</span></td>
+</tr>
+<tr>
+<td class="">AI 利用記録</td>
+<td class="c"><span class='mono'>AI_LOG.md</span></td>
+</tr>
+<tr>
+<td class="">評価コードのテスト結果</td>
+<td class="c"><span class='mono'>tests/last_test_output.txt</span>（30 件 OK）</td>
+</tr>
+<tr>
+<td class="">評価データとリーク検査</td>
+<td class="c"><span class='mono'>data/*.json</span>, <span class='mono'>data/manifest.json</span></td>
+</tr>
+<tr>
+<td class="">実行結果（記録一式）</td>
+<td class="c"><span class='mono'>results/group1/main_20261217/</span>（config.json, env.json, run.log, generations_*.jsonl, loss_items_*.jsonl, tinycodes_window_losses_*.npy, metrics.json, tables.md, figures/, examples.json）</td>
+</tr>
+<tr>
+<td class="">リポジトリ URL</td>
+<td class="c"><span class='mono'>https://github.com/Makoto-O-holo/deep-learning-from-scratch-6/tree/main/experiments</span>（提出前に push が必要）</td>
+</tr>
+</tbody></table>
+
+<h1>付録B 参考文献・データ</h1>
+<ul>
+<li>斎藤康毅『ゼロから作る Deep Learning ❻ —LLM編』オライリー・ジャパン（サポートリポジトリ: <span class="mono">https://github.com/oreilly-japan/deep-learning-from-scratch-6</span>）。3章 CodeBot のコード <span class="mono">codebot/model.py, tokenizer.py, utils.py</span>, <span class="mono">ch03/01_pretrain.py, 02_generate.py, 03_sft.py, 04_chat.py, 09_grpo.py</span>。</li>
+<li>配布モデル・データ: Hugging Face <span class="mono">https://huggingface.co/datasets/koki0702/zero-llm-data</span>（<span class="mono">codebot/model_pretrain.pt</span>, <span class="mono">model_sft.pt</span>, <span class="mono">model_grpo.pt</span>）。</li>
+<li>リポジトリ同梱データ: <span class="mono">codebot/tiny_codes.txt</span>, <span class="mono">tiny_codes.bin</span>, <span class="mono">tiny_codes_sft.json</span>, <span class="mono">merge_rules.pkl</span>。</li>
+<li>ソフトウェア: PyTorch 2.9.1+cpu、NumPy 1.26.4、Python 3.12.3、uv。文書生成に python-pptx, openpyxl, PyMuPDF（確認用）、Microsoft PowerPoint（PPTX→PDF 変換）、Microsoft Edge（HTML→PDF 変換）。</li>
+</ul>
+<p class="small">本レポートの数値はすべて <span class="mono">experiments/results/group1/main_20261217/metrics.json</span> から生成した。表・図の元データ（CSV/PNG）と生成スクリプトを同じリポジトリに含める。</p>
+</body></html>
